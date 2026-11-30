@@ -10,10 +10,10 @@ build:
 
 # The MkDocs NG + Sumi build (mkdocs.yml, mkdocs/README.md)
 sumi:
-	python3 mkdocs/convert.py && mkdocs build
+	mkdocs build
 
 sumi-serve:
-	python3 mkdocs/convert.py && mkdocs serve
+	mkdocs serve
 
 # Install dependencies for translation
 install-deps:

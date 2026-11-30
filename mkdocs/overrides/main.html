@@ -6,7 +6,33 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&family=Noto+Serif+SC:wght@400;600;700&display=swap">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ '/favicon-32x32.png' }}">
-<link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ '/favicon-16x16.png' }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ '/apple-touch-icon.png' }}">
+<link rel="manifest" href="{{ '/site.webmanifest' }}">
+{%- if config.extra.google_site_verification %}<meta name="google-site-verification" content="{{ config.extra.google_site_verification }}">{% endif %}
+{%- for s in config.extra.header_social or [] %}<link rel="me" href="{{ s.link }}">{% endfor %}
+{%- if page and page.meta and page.meta.date and page.meta.section %}
+{%- for tag in page.meta.tags or [] %}<meta property="article:tag" content="{{ tag | e }}">{% endfor %}
+{%- if page.meta.updated %}<meta property="article:modified_time" content="{{ page.meta.updated }}">{% endif %}
+{%- endif %}
+{%- if page and page.meta and page.meta.date and page.meta.section %}
+{#- Blowfish's schema.org Article for search engines. -#}
+{%- set d = page.meta.date | string %}
+{%- set m = (page.meta.updated or page.meta.date) | string %}
+<script type="application/ld+json">{{ [{
+  "@context": "https://schema.org", "@type": "Article",
+  "articleSection": ("随笔" if page.meta.section == "misc" else "文章") if (sumi_language or '').startswith('zh') else ("Essays" if page.meta.section == "misc" else "Posts"),
+  "name": page.title, "headline": page.title,
+  "inLanguage": "zh-cn" if (sumi_language or '').startswith('zh') else "en",
+  "url": page.canonical_url, "mainEntityOfPage": page.canonical_url,
+  "author": {"@type": "Person", "name": config.site_author, "image": (config.site_url | replace("zh-cn/", "")) ~ "img/sxp.jpg",
+             "sameAs": (config.extra.header_social or []) | map(attribute="link") | list},
+  "copyrightYear": d[:4], "dateCreated": d[:10] ~ "T00:00:00+00:00", "datePublished": d[:10] ~ "T00:00:00+00:00",
+  "dateModified": m[:10] ~ "T00:00:00+00:00",
+  "keywords": page.meta.tags or []
+}] | tojson }}</script>
+{%- endif %}
+{%- include "partials/analytics.html" %}
 {%- if config.extra.rss %}<link rel="alternate" type="application/rss+xml" href="{{ 'index.xml' | url }}" title="{{ config.site_name | e }}">{% endif %}
 <script>
   /* custom.css styles the dark appearance with Blowfish's `.dark` class on

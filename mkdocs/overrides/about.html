@@ -1,6 +1,8 @@
 {#- The About page: layouts/about/single.html of the Hugo site. -#}
 {% extends "main.html" %}
 {% block layout %}
+{#- The phone drawer that the menu button opens (Sumi removes the button without it). -#}
+{%- include "partials/sidebar.html" %}
 {%- set p = page.meta %}
 <main id="content" class="sxp-page">
 <article class="about">
@@ -24,7 +26,7 @@
     </aside>
     {%- endif %}
     <div class="about-main">
-      <section class="prose sumi-prose"><div class="article-content">{{ page.content }}</div></section>
+      <section class="prose dark:prose-invert sumi-prose"><div class="article-content">{{ page.content }}</div></section>
       {% include "partials/comments.html" %}
     </div>
   </div>

@@ -1,10 +1,11 @@
 # The blog on MkDocs NG + Sumi, built from the same content/ as Hugo.
 #
 #   pip install -r mkdocs/requirements.txt
-#   python mkdocs/convert.py && mkdocs build     # or: make sumi / make sumi-serve
+#   mkdocs build          # or mkdocs serve
 #
-# mkdocs/convert.py writes .mkdocs/docs/ from content/; mkdocs/hooks.py and
-# mkdocs/overrides/ keep the URLs, lists and pages of the Hugo site.
+# mkdocs/hooks.py first runs mkdocs/convert.py, which writes .mkdocs/docs/
+# from content/ (see that file for why); the hooks and mkdocs/overrides/ keep
+# the URLs, lists and pages of the Hugo site.
 
 site_name: Xianpeng Shen
 site_url: https://shenxianpeng.dev/
@@ -17,6 +18,12 @@ repo_url: https://github.com/shenxianpeng/blog
 edit_uri: edit/main/content/
 docs_dir: .mkdocs/docs
 site_dir: site
+watch:
+  - content
+  - data
+  - static
+  - assets
+  - mkdocs
 
 languages:
   en:
@@ -56,6 +63,11 @@ theme:
 
 extra:
   rss: true
+  author_email: xianpeng.shen@gmail.com   # in the feeds, as Hugo's params.author.email
+  # Google Analytics 4, sent only from shenxianpeng.dev (not from previews or
+  # `mkdocs serve`), and the Search Console verification of the Hugo site.
+  google_analytics: G-LDW3BHJTTW
+  google_site_verification: 2E2Cl6XpgMYdmYe_jdwSrs6XdeFCzHgFhOBisOn9hbs
   header_social:
     - {icon: brand-x, link: "https://x.com/xianpengshen", name: X}
     - {icon: brand-github, link: "https://github.com/shenxianpeng", name: GitHub}
@@ -66,6 +78,7 @@ extra:
 
 extra_css:
   - assets/css/schemes/evergreen.css
+  - assets/css/blowfish-prose.css
   - assets/css/custom.css
   - assets/css/sumi-evergreen.css
 
@@ -75,11 +88,16 @@ markdown_extensions:
   - footnotes
   - tables
   - toc:
-      permalink: true
+      permalink: "#"
   - pymdownx.highlight
   - pymdownx.superfences
   - pymdownx.details
   - admonition
+  # Hugo's typographer: curly quotes, en and em dashes, ellipses.
+  - smarty
+  # CommonMark's lists: a list keeps its first number (3. starts at 3), and
+  # a bullet list and a numbered one next to each other stay two lists.
+  - sane_lists
 
 plugins:
   - search

@@ -1,9 +1,15 @@
 """Turn the Hugo site in content/ into an MkDocs NG docs directory.
 
+`mkdocs build` and `mkdocs serve` run this first (mkdocs/hooks.py,
+on_config), so there is no separate step. It can also be run by hand:
+
     python mkdocs/convert.py            # writes .mkdocs/docs/
 
-The Hugo content stays the source of truth while both builds exist. This
-script only renames and rewrites copies:
+Why it exists: while Hugo still builds the live site, both builds read the
+same content/, and the two disagree on file names. In Hugo `index.md` is
+the Chinese page (a content mount says so); in MkDocs NG an unsuffixed file
+belongs to the default language, English. This script only renames and
+rewrites copies, so content/ and the Hugo build stay untouched:
 
   index.md / _index.md        (Chinese)  ->  index.zh-cn.md
   index.en.md / _index.en.md  (English)  ->  index.md
@@ -37,8 +43,11 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / 'content'
 OUT = ROOT / '.mkdocs' / 'docs'
+KEEP = OUT / '.keep'  # committed, so that docs_dir exists before this runs
 LANGS = {'en': '', 'zh-cn': '.zh-cn'}  # language -> suffix in the output
 TODAY = dt.date.today()
+SITE = 'https://shenxianpeng.dev/'
+
 
 # `fig.en.png` would be read by MkDocs NG as the English version of `fig.png`.
 IMG_EN_RE = re.compile(r'\.en\.(png|jpe?g|gif|svg|webp|avif)\b', re.I)
@@ -82,10 +91,8 @@ def as_date(value) -> dt.date | None:
 
 # --- shortcodes ---------------------------------------------------------------
 
-PIPELINE = yaml.safe_load((ROOT / 'data' / 'pipeline.yaml').read_text(encoding='utf-8'))
-
-
 def pipeline_html(lang: str) -> str:
+    PIPELINE = yaml.safe_load((ROOT / 'data' / 'pipeline.yaml').read_text(encoding='utf-8'))
     label = PIPELINE['label'].get(lang) or PIPELINE['label']['en']
     steps = []
     for s in PIPELINE['stages']:
@@ -112,9 +119,60 @@ def shortcodes(body: str, lang: str) -> str:
     return body
 
 
+
+# --- lists ------------------------------------------------------------------------
+
+LIST_RE = re.compile(r'^( *)(\d{1,9}[.)]|[-*+])( +|$)(.*)$')
+FENCE_RE = re.compile(r'^ *(```|~~~)')
+
+
+def reindent_lists(body: str) -> str:
+    """Hugo (CommonMark) nests by the width of the list marker: text under
+    `1. ` sits 3 columns in, a list under `- ` 2 columns in. Python-Markdown
+    wants 4 columns a level, so it closed such lists early (numbering
+    restarted at 1, nested lists came out flat). Re-indent list content to
+    4 columns a level and leave everything else as written."""
+    out = []
+    stack: list[int] = []   # the source column where each open item's content starts
+    fence = None            # the fence while inside a code block
+    prev_blank = True
+    for line in body.split('\n'):
+        if not line.strip():
+            out.append(line)
+            prev_blank = True
+            continue
+        n = len(line) - len(line.lstrip(' '))
+        m = None if fence else LIST_RE.match(line)
+        if m and (stack or n < 4):
+            # CommonMark lets a list start right under a paragraph (an ordered
+            # one only from 1); Python-Markdown needs a blank line first.
+            if not stack and not prev_blank and m.group(4) and (not m.group(2)[0].isdigit() or m.group(2)[:-1] == '1'):
+                out.append('')
+            while stack and n < stack[-1]:
+                stack.pop()
+            depth = len(stack)
+            spaces = len(m.group(3)) if m.group(4) else 1
+            stack.append(n + len(m.group(2)) + (spaces if spaces <= 4 else 1))
+            out.append(' ' * (4 * depth) + m.group(2) + ' ' + m.group(4))
+        elif stack and n >= stack[-1]:
+            out.append(' ' * (4 * len(stack) + n - stack[-1]) + line.lstrip(' '))
+        elif stack and not prev_blank and not fence and not m:
+            out.append(' ' * (4 * len(stack)) + line.lstrip(' '))   # a lazy continuation line
+        else:
+            while stack and n < stack[-1]:
+                stack.pop()
+            out.append(' ' * (4 * len(stack) + n - stack[-1]) + line.lstrip(' ') if stack else line)
+        f = FENCE_RE.match(line)
+        if f:
+            fence = None if fence and line.strip().startswith(fence) else (fence or f.group(1))
+        prev_blank = False
+    return '\n'.join(out)
+
+
 # --- pages ----------------------------------------------------------------------
 
-def convert_page(src: Path, dest: Path, lang: str, section: str) -> dict | None:
+def convert_page(src: Path, lang: str, section: str) -> tuple[dict, str | None] | None:
+    """The page's new front matter and body; body None for a portfolio entry."""
     meta, body = split_front_matter(src.read_text(encoding='utf-8'))
     if meta.get('draft'):
         return None
@@ -123,9 +181,15 @@ def convert_page(src: Path, dest: Path, lang: str, section: str) -> dict | None:
         return None  # buildFuture = false
     build = meta.get('build') or {}
     if isinstance(build, dict) and str(build.get('render')).lower() in ('false', 'never'):
-        return meta  # portfolio entries: data, not pages
+        return meta, None  # portfolio entries: data, not pages
 
     out = dict(meta)
+    # The real file in content/, for "Edit this page" (the copy is renamed).
+    out['source'] = src.relative_to(CONTENT).as_posix()
+    # Hugo's Related indexes `authors` only; `author: x` (some essays) does
+    # not count there, though it is shown. Keep which one the page had.
+    if meta.get('authors'):
+        out['related_authors'] = [a for a in meta['authors'] if a]
     if 'summary' in out:
         out['description'] = str(out.pop('summary')).strip()
     if 'author' in out and 'authors' not in out:
@@ -143,20 +207,33 @@ def convert_page(src: Path, dest: Path, lang: str, section: str) -> dict | None:
         out['updated'] = lastmod
     if section in ('posts', 'misc'):
         out['section'] = section
+    # The cover is the picture on shared links (og:image), as with Hugo.
+    cover = next((c for c in ('featured.jpg', 'featured.png', 'featured.webp') if (src.parent / c).exists()), None)
+    if cover and 'image' not in out:
+        rel = src.parent.relative_to(CONTENT).as_posix()
+        out['image'] = f"{SITE}{'zh-cn/' if lang == 'zh-cn' else ''}{rel}/{cover}"
     # Hugo display switches with no meaning here.
     for k in list(out):
         if k.startswith('show') or k in ('sharingLinks', 'translate', 'build', 'lastmod'):
             out.pop(k, None)
+    return out, IMG_EN_RE.sub(r'_en.\1', shortcodes(reindent_lists(body), lang))
+
+
+def write_text(dest: Path, text: str) -> None:
+    """Write only what changed, so that `mkdocs serve` does not see its own
+    output as an edit and rebuild for ever."""
+    if dest.exists() and dest.read_text(encoding='utf-8') == text:
+        return
     dest.parent.mkdir(parents=True, exist_ok=True)
-    body = IMG_EN_RE.sub(r'_en.\1', shortcodes(body, lang))
-    dest.write_text(dump(out, body), encoding='utf-8')
-    return out
+    dest.write_text(text, encoding='utf-8')
 
 
 def link_or_copy(src: Path, dest: Path) -> None:
-    dest.parent.mkdir(parents=True, exist_ok=True)
     if dest.exists():
+        if os.path.samefile(src, dest):
+            return
         dest.unlink()
+    dest.parent.mkdir(parents=True, exist_ok=True)
     try:
         os.link(src, dest)
     except OSError:
@@ -164,9 +241,8 @@ def link_or_copy(src: Path, dest: Path) -> None:
 
 
 def main() -> int:
-    if OUT.exists():
-        shutil.rmtree(OUT)
-    OUT.mkdir(parents=True)
+    pages: dict[Path, tuple[dict, str]] = {}  # output path -> front matter, body
+    files: dict[Path, Path] = {}              # output path -> source file
     portfolio: dict[str, list[dict]] = {lang: [] for lang in LANGS}
 
     for src in sorted(CONTENT.rglob('*')):
@@ -178,14 +254,19 @@ def main() -> int:
         if section == 'authors' or (section == 'tags' and not src.name.startswith('_index')):
             continue  # generated by the hooks
         if src.suffix != '.md':
-            link_or_copy(src, OUT / rel.parent / IMG_EN_RE.sub(r'_en.\1', src.name))
+            files[OUT / rel.parent / IMG_EN_RE.sub(r'_en.\1', src.name)] = src
             continue
         stem, lang = lang_of(src.name)
         if stem == '_index':
             stem = 'index'
         dest = OUT / rel.parent / f'{stem}{LANGS[lang]}.md'
-        meta = convert_page(src, dest, lang, section)
-        if meta is not None and section == 'portfolio' and len(parts) == 3 and not dest.exists():
+        result = convert_page(src, lang, section)
+        if result is None:
+            continue
+        meta, body = result
+        if body is not None:
+            pages[dest] = (meta, body)
+        elif section == 'portfolio' and len(parts) == 3:
             entry = {k: meta.get(k) for k in ('title', 'stage', 'weight', 'externalUrl', 'label', 'summary')}
             entry['summary'] = str(entry.get('summary') or '').strip()
             portfolio[lang].append(entry)
@@ -196,32 +277,39 @@ def main() -> int:
     for stem, template in templates.items():
         for suffix in LANGS.values():
             page = OUT / f'{stem}{suffix}.md'
-            if page.exists():
-                meta, body = split_front_matter(page.read_text(encoding='utf-8'))
-                meta['template'] = template
-                page.write_text(dump(meta, body), encoding='utf-8')
+            if page in pages:
+                pages[page][0]['template'] = template
 
     # The Projects page gets its entries as front matter.
     for lang, items in portfolio.items():
-        page = OUT / 'portfolio' / f'index{LANGS[lang]}.md'
-        meta, body = split_front_matter(page.read_text(encoding='utf-8'))
+        meta = pages[OUT / 'portfolio' / f'index{LANGS[lang]}.md'][0]
         meta['template'] = 'projects.html'
         meta['projects'] = sorted(items, key=lambda e: (e.get('weight') or 0, e.get('title') or ''))
-        page.write_text(dump(meta, body), encoding='utf-8')
 
     # Hugo's assets/ and static/.
     for src in (ROOT / 'assets' / 'img').rglob('*'):
         if src.is_file():
-            link_or_copy(src, OUT / 'img' / src.relative_to(ROOT / 'assets' / 'img'))
+            files[OUT / 'img' / src.relative_to(ROOT / 'assets' / 'img')] = src
     for name in ('custom.css', 'schemes/evergreen.css'):
-        link_or_copy(ROOT / 'assets' / 'css' / name, OUT / 'assets' / 'css' / name)
+        files[OUT / 'assets' / 'css' / name] = ROOT / 'assets' / 'css' / name
     for src in (ROOT / 'static').rglob('*'):
         if src.is_file():
-            link_or_copy(src, OUT / src.relative_to(ROOT / 'static'))
+            files[OUT / src.relative_to(ROOT / 'static')] = src
     for src in (ROOT / 'mkdocs' / 'assets').rglob('*'):
         if src.is_file():
-            link_or_copy(src, OUT / 'assets' / src.relative_to(ROOT / 'mkdocs' / 'assets'))
-    print(f'Wrote {OUT.relative_to(ROOT)}')
+            files[OUT / 'assets' / src.relative_to(ROOT / 'mkdocs' / 'assets')] = src
+
+    for dest, (meta, body) in pages.items():
+        write_text(dest, dump(meta, body))
+    for dest, src in files.items():
+        link_or_copy(src, dest)
+    # Remove what no longer has a source (a deleted post, a renamed image).
+    keep = set(pages) | set(files) | {KEEP}
+    for path in sorted(OUT.rglob('*'), reverse=True):
+        if path.is_file() and path not in keep:
+            path.unlink()
+        elif path.is_dir() and not any(path.iterdir()):
+            path.rmdir()
     return 0
 
 

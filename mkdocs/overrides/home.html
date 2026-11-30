@@ -3,6 +3,8 @@
     front matter in content/_index.en.md and content/_index.md. -#}
 {% extends "main.html" %}
 {% block layout %}
+{#- The phone drawer that the menu button opens (Sumi removes the button without it). -#}
+{%- include "partials/sidebar.html" %}
 {%- set p = page.meta %}
 <main id="content" class="sxp-page sxp-home-page">
 <article class="home">

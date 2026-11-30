@@ -4,7 +4,7 @@
 # instead of Hugo, so the two can be compared page by page. Production keeps
 # building with Hugo until the switch.
 [build]
-  command = "pip install -r mkdocs/requirements.txt && python mkdocs/convert.py && mkdocs build"
+  command = "pip install -r mkdocs/requirements.txt && mkdocs build"
   publish = "site"
 
 [build.environment]

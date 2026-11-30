@@ -2,6 +2,8 @@
     entries are front matter (`projects`), folded in by mkdocs/convert.py. -#}
 {% extends "main.html" %}
 {% block layout %}
+{#- The phone drawer that the menu button opens (Sumi removes the button without it). -#}
+{%- include "partials/sidebar.html" %}
 {%- set zh = blog.lang == 'zh-cn' %}
 {%- set names = {'oss': '开源项目，按交付阶段' if zh else 'Open source, by delivery stage', 'products': '产品' if zh else 'Products', 'more': '其他' if zh else 'also'} %}
 <main id="content" class="sxp-page">

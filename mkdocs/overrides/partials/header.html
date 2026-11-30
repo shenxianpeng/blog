@@ -1,7 +1,15 @@
 {%- import "partials/macros.html" as m with context -%}
+{#- The 404 page has no page for Sumi to resolve the links against: give it
+    the links from mkdocs.yml, from the site's root. -#}
+{%- if not header_links and config.theme.header_links %}
+{%- set ns = namespace(links=[]) %}
+{%- set root = '/zh-cn/' if (sumi_language or '').startswith('zh') else '/' %}
+{%- for l in config.theme.header_links %}{% set ns.links = ns.links + [{'text': l.text, 'href': root ~ l.link}] %}{% endfor %}
+{%- set header_links = ns.links %}
+{%- endif %}
 <header class="sumi-header{% if header_links %} sumi-header--links{% endif %}">
   <div class="sumi-header-inner">
-    {%- if side_items or drawer_items or drawer_tabs or drawer_links %}
+    {%- if side_items or drawer_items or drawer_tabs or drawer_links or header_links %}
     <button class="sumi-icon-btn sumi-menu-btn" type="button" aria-label="{{ t('menu') }}" aria-expanded="false">{{ icon('menu') }}</button>
     {%- endif %}
     <a class="sumi-brand" href="{{ nav.homepage.url | url if nav.homepage else base_url ~ '/' }}" aria-label="{{ config.site_name }}">

@@ -1,5 +1,9 @@
 """MkDocs hooks that keep the Sumi build of the blog in step with the Hugo one.
 
+Before anything else (on_config) the converter, mkdocs/convert.py, writes
+.mkdocs/docs/ from content/, so `mkdocs build` and `mkdocs serve` are the
+whole build. mkdocs.yml watches content/ for `mkdocs serve`.
+
 What Sumi does not do (yet), and what this file adds:
 
 * Posts are page bundles: posts/2026/agent8/index.md, with their images next
@@ -18,8 +22,10 @@ from __future__ import annotations
 
 import datetime as dt
 import html
+import importlib.util
 import os
 import posixpath
+import shutil
 import re
 import unicodedata
 from collections import Counter, defaultdict
@@ -33,6 +39,16 @@ from mkdocs_sumi import plugin as sumi_plugin
 ROOT = Path(__file__).resolve().parent.parent
 DATA = {name: yaml.safe_load((ROOT / 'data' / f'{name}.yaml').read_text(encoding='utf-8'))
         for name in ('postfooter', 'pipeline')}
+
+def on_config(config):
+    # Loaded afresh each time, so that `mkdocs serve` picks up an edited
+    # data/pipeline.yaml as well as edited posts.
+    spec = importlib.util.spec_from_file_location('sxp_convert', ROOT / 'mkdocs' / 'convert.py')
+    convert = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(convert)
+    convert.main()
+    return config
+
 
 _POST_RE = re.compile(r'^(posts|misc)/.+/index\.md$')
 
@@ -69,6 +85,17 @@ def urlize(text: str) -> str:
     text = unicodedata.normalize('NFC', str(text)).strip().lower()
     text = re.sub(r'\s+', '-', text)
     return re.sub(r'[^\w\-.~\u0080-￿+#]', '', text)
+
+
+def hugo_title(text: str) -> str:
+    """How Hugo shows a tag: each word, and each part of a hyphenated word,
+    starts with a capital (gitstats -> Gitstats, pre-commit -> Pre-Commit,
+    macOS -> MacOS). Checked against every tag on the live site."""
+    return ' '.join('-'.join(x[:1].upper() + x[1:] for x in w.split('-')) for w in str(text).strip().split(' '))
+
+
+def _tag_slugs(p) -> set[str]:
+    return {urlize(t) for t in p.tags}
 
 
 def _lang(config) -> str:
@@ -118,7 +145,7 @@ def on_files(files, config):
     if files.get_file_from_path('tags/index.md') is None:
         add('tags/index.md', {'title': s['tags'], 'template': 'tags.html'})
     for slug, name in tags.items():
-        add(f'tags/{slug}/index.md', {'title': name, 'template': 'list.html', 'filter_tag': name})
+        add(f'tags/{slug}/index.md', {'title': hugo_title(name), 'template': 'list.html', 'filter_tag': slug})
     add('series/index.md', {'title': s['series'], 'template': 'list.html'})
     for slug, name in series.items():
         add(f'series/{slug}/index.md', {'title': name, 'template': 'list.html', 'filter_series': name})
@@ -149,11 +176,13 @@ def on_env(env, config, files):
 # --- template data -------------------------------------------------------------------
 
 def _posts(config):
-    return sorted(config.plugins['sumi'].posts, key=lambda p: p.date, reverse=True)
+    """Newest first; posts of the same day by title, as Hugo orders pages."""
+    posts = sorted(config.plugins['sumi'].posts, key=lambda p: (p.title or '').lower())
+    return sorted(posts, key=lambda p: p.date, reverse=True)
 
 
 def _row(p):
-    return {'title': p.title, 'url': p.url, 'date': p.date, 'tag': (p.tags or [''])[0],
+    return {'title': p.title, 'url': p.url, 'date': p.date, 'tag': hugo_title((p.tags or [''])[0]),
             'section': p.page.meta.get('section', 'posts')}
 
 
@@ -167,6 +196,10 @@ def _by_year(posts):
 
 
 def on_page_context(context, page, config, nav):
+    # "Edit this page" (the share line and Sumi's page menu) opens the file in
+    # content/, as on the Hugo site, not the renamed copy built from.
+    source = page.meta.get('source')
+    page.edit_url = f"{config.repo_url.rstrip('/')}/tree/main/content/{source}" if source else None
     lang = _lang(config)
     posts = _posts(config)
     meta = page.meta
@@ -184,7 +217,7 @@ def on_page_context(context, page, config, nav):
                             'url': other + '/',
                             'count': sum(1 for p in posts if p.page.meta.get('section') == other)}
         elif meta.get('filter_tag'):
-            chosen = [p for p in posts if meta['filter_tag'] in p.tags]
+            chosen = [p for p in posts if meta['filter_tag'] in _tag_slugs(p)]
         elif meta.get('filter_category'):
             chosen = [p for p in posts if meta['filter_category'] in (p.page.meta.get('categories') or [])]
         elif meta.get('filter_series'):
@@ -194,8 +227,13 @@ def on_page_context(context, page, config, nav):
         blog['total'] = len(chosen)
         blog['years'] = _by_year(chosen)
     elif template == 'tags.html':
-        counts = Counter(t for p in posts for t in p.tags)
-        ranked = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0].lower()))
+        # One tag per address, whatever the case it was written in.
+        counts = Counter(slug for p in posts for slug in _tag_slugs(p))
+        names = {}
+        for p in posts:
+            for t in p.tags:
+                names.setdefault(urlize(t), hugo_title(t))
+        ranked = sorted(((names[k], c) for k, c in counts.items()), key=lambda kv: (-kv[1], kv[0].lower()))
         most = ranked[0][1] if ranked else 1
         blog['top'] = [{'name': n, 'url': f'tags/{urlize(n)}/', 'count': c, 'share': round(c * 100 / most)}
                        for n, c in ranked if c >= 5]
@@ -206,7 +244,13 @@ def on_page_context(context, page, config, nav):
     post = next((p for p in posts if p.page is page), None)
     if post is not None:
         blog['post'] = post
-        blog['tag_links'] = [{'name': t, 'url': f'tags/{urlize(t)}/'} for t in post.tags]
+        # Previous and next within the post's own section (Posts or Essays),
+        # as Hugo's PrevInSection / NextInSection; Sumi's run across both.
+        mine = [p for p in posts if p.page.meta.get('section') == post.page.meta.get('section')]
+        i = mine.index(post)
+        blog['newer'] = mine[i - 1] if i > 0 else None
+        blog['older'] = mine[i + 1] if i + 1 < len(mine) else None
+        blog['tag_links'] = [{'name': hugo_title(t), 'url': f'tags/{urlize(t)}/'} for t in post.tags]
         names = meta.get('series') or []
         if names:
             name = names[0]
@@ -224,15 +268,46 @@ def on_page_context(context, page, config, nav):
     return context
 
 
+def _heading_ids(page) -> set[str]:
+    """The page's heading anchors as Hugo writes them (GitHub style)."""
+    ids, stack = set(), list(page.toc or [])
+    while stack:
+        item = stack.pop()
+        stack.extend(item.children)
+        text = html.unescape(re.sub(r'<[^>]+>', '', item.title)).strip().lower()
+        text = re.sub(r'[^\w\- ]', '', text).replace(' ', '-')
+        if text:
+            ids.add(text)
+    return ids
+
+
 def _related(post, posts):
-    """Hugo's Related with the site's indices (tags 100, series 50, authors 20),
-    as layouts/partials/related.html uses it: the six best, newest three."""
+    """Hugo's site.RegularPages.Related with the site's [related] config
+    (config/_default/hugo.toml): tags and categories 100, series 50,
+    authors 20, the year 10, each shared heading anchor 10; case-sensitive
+    (toLower = false); only pages no newer than this one (includeNewer is
+    off); ties go to the newer page. layouts/partials/related.html then
+    takes the first six and shows the newest three."""
+    def keys(p, name):
+        v = p.page.meta.get(name) or []
+        return {str(x) for x in (v if isinstance(v, list) else [v])}
+
+    mine = {name: keys(post, name) for name in ('tags', 'categories', 'series', 'related_authors')}
+    frags = _heading_ids(post.page)
+
     def score(other):
-        s = 100 * len(set(post.tags) & set(other.tags))
-        s += 50 * len(set(post.page.meta.get('series') or []) & set(other.page.meta.get('series') or []))
+        s = sum(w * len(mine[n] & keys(other, n))
+                for n, w in (('tags', 100), ('categories', 100), ('series', 50), ('related_authors', 20)))
+        s += 10 * (other.date.year == post.date.year)
+        s += 10 * len(frags & _heading_ids(other.page))
         return s
-    ranked = sorted((p for p in posts if p is not post and score(p) > 0), key=lambda p: (-score(p), -p.date.toordinal()))
-    return [_row(p) for p in sorted(ranked[:6], key=lambda p: p.date, reverse=True)[:3]]
+
+    scored = [(score(p), p) for p in posts if p is not post and p.date <= post.date]
+    ranked = sorted((sp for sp in scored if sp[0] > 0), key=lambda sp: (-sp[0], -sp[1].date.toordinal()))
+    # .ByDate.Reverse: a stable sort by date, then the whole list reversed,
+    # so of two posts on the same day the lower-ranked one comes first.
+    by_date = sorted((p for _, p in ranked[:6]), key=lambda p: p.date)
+    return [_row(p) for p in reversed(by_date)][:3]
 
 
 def _post_footer(post, lang, page):
@@ -275,40 +350,65 @@ def _redirect(site_dir: str, path: str, target: str) -> None:
                  f'<meta http-equiv="refresh" content="0; url={t}"></head></html>')
 
 
-def _rss(config, posts, path: str = '') -> str:
+def _rss(config, posts, path: str, title: str, root_title: str = '') -> str:
+    """RSS 2.0 as Hugo writes it: "<list> on <site>", the post's cover as
+    media:content, the author, copyright and last build date."""
     site = config.site_url.rstrip('/') + '/'
+    who = f"{config.extra.get('author_email')} ({config.site_author})"
     items = []
     for p in posts:
         link = site + p.url
         desc = p.page.meta.get('description') or ''
+        image = p.page.meta.get('image')
         items.append(
             f'<item><title>{html.escape(p.title)}</title><link>{link}</link>'
             f'<pubDate>{p.date.strftime("%a, %d %b %Y %H:%M:%S +0000")}</pubDate>'
-            f'<guid>{link}</guid><description>{html.escape(str(desc))}</description></item>')
+            f'<author>{html.escape(who)}</author>'
+            f'<guid>{link}</guid><description>{html.escape(str(desc))}</description>'
+            + (f'<media:content xmlns:media="http://search.yahoo.com/mrss/" url="{html.escape(image)}"/>' if image else '')
+            + '</item>')
     lang = _lang(config)
+    name = html.escape(config.site_name)
+    newest = max((p.date for p in posts), default=None)
     return ('<?xml version="1.0" encoding="utf-8" standalone="yes"?>\n'
             '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
-            f'<title>{html.escape(config.site_name)}</title><link>{site}</link>'
-            f'<description>{html.escape(config.site_description or "")}</description>'
+            f'<title>{name if not path else html.escape(title) + " on " + name}</title><link>{site}{path}</link>'
+            f'<description>Recent content in {html.escape(root_title if not path else title)} on {name}</description>'
             f'<language>{lang}</language>'
-            f'<atom:link href="{site}{path}index.xml" rel="self" type="application/rss+xml"/>'
+            f'<managingEditor>{html.escape(who)}</managingEditor><webMaster>{html.escape(who)}</webMaster>'
+            f'<copyright>{html.escape(config.copyright or "")}</copyright>'
+            + (f'<lastBuildDate>{newest.strftime("%a, %d %b %Y %H:%M:%S +0000")}</lastBuildDate>' if newest else '')
+            + f'<atom:link href="{site}{path}index.xml" rel="self" type="application/rss+xml"/>'
             + ''.join(items) + '</channel></rss>')
 
 
 def on_post_build(config):
     lang = _lang(config)
     posts = _posts(config)
-    feeds = {'': posts}
-    for section in ('posts', 'misc'):
-        feeds[f'{section}/'] = [p for p in posts if p.page.meta.get('section') == section]
-    for tag in {t for p in posts for t in p.tags}:
-        feeds[f'tags/{urlize(tag)}/'] = [p for p in posts if tag in p.tags]
+    home = _front_matter(str(ROOT / 'content' / ('_index.en.md' if lang == 'en' else '_index.md')))
+    feeds = {'': ('', posts)}
+    for section, key in (('posts', 'posts'), ('misc', 'essays')):
+        feeds[f'{section}/'] = (STRINGS[lang][key], [p for p in posts if p.page.meta.get('section') == section])
+    titles = {}
+    for p in posts:
+        for t in p.tags:
+            titles.setdefault(urlize(t), hugo_title(t))
+    for slug, name in titles.items():
+        feeds[f'tags/{slug}/'] = (name, [p for p in posts if slug in _tag_slugs(p)])
     for name in {s for p in posts for s in (p.page.meta.get('series') or [])}:
-        feeds[f'series/{urlize(name)}/'] = [p for p in posts if name in (p.page.meta.get('series') or [])]
-    for path, chosen in feeds.items():
+        feeds[f'series/{urlize(name)}/'] = (name, [p for p in posts if name in (p.page.meta.get('series') or [])])
+    for path, (title, chosen) in feeds.items():
         os.makedirs(os.path.join(config.site_dir, path), exist_ok=True)
         with open(os.path.join(config.site_dir, path, 'index.xml'), 'w', encoding='utf-8') as fh:
-            fh.write(_rss(config, chosen, path))
+            fh.write(_rss(config, chosen, path, title, home.get('title', '')))
+    # The English feed and sitemap at their addresses from before English moved
+    # to the root (the Hugo site's Pages workflow copied the feed by hand).
+    if lang == 'en':
+        os.makedirs(os.path.join(config.site_dir, 'en'), exist_ok=True)
+        for name in ('index.xml', 'sitemap.xml'):
+            src = os.path.join(config.site_dir, name)
+            if os.path.exists(src):
+                shutil.copyfile(src, os.path.join(config.site_dir, 'en', name))
 
     root = config.site_dir if lang == 'en' else os.path.dirname(config.site_dir.rstrip(os.sep))
     prefix = '' if lang == 'en' else 'zh-cn/'

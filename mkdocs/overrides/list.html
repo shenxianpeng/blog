@@ -2,6 +2,8 @@
     of the Hugo site. Ruled rows grouped by year, with the years to jump to. -#}
 {% extends "main.html" %}
 {% block layout %}
+{#- The phone drawer that the menu button opens (Sumi removes the button without it). -#}
+{%- include "partials/sidebar.html" %}
 {%- set zh = blog.lang == 'zh-cn' %}
 <main id="content" class="sxp-page">
 <div class="post-list">
