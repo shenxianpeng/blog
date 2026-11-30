@@ -18,6 +18,8 @@ On November 25, a developer named Nikita posted a Claude Artifact called [The La
 
 When you open it, it's a very plain slide. After a moment it starts editing itself: new layout, new copy, new colors, changing as it talks. The topic is the intelligence explosion. [More than 8 million people](https://mactokyo.com/journal/last-boring-slide-claude-opus-5-6/) saw it within a day. (It's called "the last boring slide", and it is not boring at all.)
 
+![The opening of The Last Boring Slide: a plain Agenda slide deletes its own title, then turns into one stylised "Better" after another (captured from a mirror of the Claude Artifact by @fluxxrider)](last-boring-slide.gif)
+
 He said it was made with an unreleased Opus 5.6, but Anthropic has never shipped a model by that name. [Someone else](https://substack.com/@ruben/note/c-397319157) pasted the same prompt into today's Opus 5.5 and got it working too. So let's leave the model question aside.
 
 What I find most interesting is the prompt. It doesn't tell the AI what design rules to follow or which colors to use, and there's no Skill. It's one short paragraph, roughly: "Make a presentation on the future of AI and the intelligence explosion, the most amazing one you've ever made." The last line is: Good luck, Claude.

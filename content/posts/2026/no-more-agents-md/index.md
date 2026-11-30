@@ -18,6 +18,8 @@ date: 2026-11-30
 
 刚点开是一张很普通的幻灯片。过一会儿，它开始自己改自己，重新排版、改文案、换配色，一边讲一边改，讲的是智能爆炸。一天就有 [800 多万人](https://mactokyo.com/journal/last-boring-slide-claude-opus-5-6/)看过。（名字叫「最后一张无聊的幻灯片」，结果一点都不无聊）
 
+![The Last Boring Slide 开头一段：普通的 Agenda 页，标题被删掉，然后一路变成各种风格的 Better（画面来自 @fluxxrider 的 Claude Artifact 镜像）](last-boring-slide.gif)
+
 他说用的是还没发布的 Opus 5.6，可 Anthropic 没发过这个型号。倒是[有人](https://substack.com/@ruben/note/c-397319157)用现在的 Opus 5.5 贴同样的提示词，也做出来了。所以型号咱先不管。
 
 我觉得最有意思的是这个提示词。它没告诉 AI 设计规范是什么、用什么配色，更没有 Skill，就一小段话，大概是：「做一个关于 AI 未来和智能爆炸的演示，做成你做过最惊艳的那种。」最后一句是 Good luck, Claude.
