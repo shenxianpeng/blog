@@ -1,0 +1,115 @@
+{#- A post or an essay: Blowfish's single.html as the Hugo site draws it.
+    The crumb, the title, one line of meta (date, reading time, tags), the
+    series card, the text with Sumi's page actions (Copy with formatting for
+    WeChat), then the post footer, the share line and the comments. -#}
+{% extends "main.html" %}
+{% block content %}
+{%- set zh = blog.lang == 'zh-cn' %}
+{%- set post = blog.post %}
+{%- set section = page.meta.section or 'posts' %}
+<article class="sumi-article sumi-post sxp-post">
+  <div class="sumi-article-top">
+    <nav class="sxp-crumbs"><a href="{{ (section ~ '/') | url }}">{{ blog.strings.essays if section == 'misc' else blog.strings.posts }}</a> /</nav>
+    {% include "partials/page-actions.html" %}
+  </div>
+  <header class="sxp-post-header">
+    <h1 class="sxp-post-title">{{ page.title }}</h1>
+    {%- if post %}
+    <div class="post-meta"><div class="post-meta-items">
+      <span><time datetime="{{ post.date.strftime('%Y-%m-%d') }}">{{ post.date.strftime('%Y-%m-%d') }}</time></span>
+      {%- if post.updated %}<span>{{ '更新于' if zh else 'Updated:' }} {{ post.updated.strftime('%Y-%m-%d') }}</span>{% endif %}
+      <span>{{ ('%d 分钟读完' if zh else '%d min read') | format(post.reading_time) }}</span>
+      {%- if blog.tag_links %}<span class="post-meta-tags">{% for t in blog.tag_links %}<a href="{{ t.url | url }}">{{ t.name }}</a>{% endfor %}</span>{% endif %}
+    </div></div>
+    {%- endif %}
+  </header>
+  {%- if show_toc %}
+  <details class="toc-inside sxp-toc-inline">
+    <summary>{{ '目录' if zh else 'Table of Contents' }}</summary>
+    <div class="sxp-toc-inline-body">{% include "partials/toc.html" %}</div>
+  </details>
+  {%- endif %}
+  {%- if blog.series %}
+  <details class="post-series">
+    <summary class="post-series-summary">
+      <span class="post-series-label">{{ '系列' if zh else 'Series' }}</span>
+      <span class="post-series-name">{{ blog.series.name }}</span>
+      <span class="post-series-more">{{ '全部篇目' if zh else 'All parts' }}</span>
+    </summary>
+    <ol class="post-series-list">
+      {%- for s in blog.series.parts %}
+      <li{% if s.current %} class="is-current" aria-current="page"{% endif %}>
+        <span class="post-series-part">{{ '§' if zh else 'Part' }} {{ s.order }}</span>
+        {%- if s.current %}<span>{{ s.title }}</span>{% else %}<a href="{{ s.url | url }}">{{ s.title }}</a>{% endif %}
+      </li>
+      {%- endfor %}
+    </ol>
+  </details>
+  {%- endif %}
+  <div class="sumi-content sumi-prose article-content">{{ page.content }}</div>
+
+  {%- set f = blog.footer %}
+  {%- if f %}
+  <aside class="post-footer">
+    <section class="post-footer-block" data-ga-placement="post_footer">
+      <h2 class="post-footer-label">{{ f.labels.projects }}</h2>
+      <div class="post-footer-cards">
+        {%- for pr in f.projects %}
+        <a class="post-footer-card" data-ga-project="{{ pr.id }}" href="{{ pr.url }}">
+          <span class="post-footer-name">{{ pr.name }}</span>
+          <span class="post-footer-desc">{{ pr.text }}</span>
+          <span class="post-footer-more">{{ f.labels.more }} ›</span>
+        </a>
+        {%- endfor %}
+      </div>
+    </section>
+    <section class="post-footer-block post-footer-follow" data-ga-placement="post_footer">
+      <h2 class="post-footer-label">{{ f.labels.follow }}</h2>
+      <div class="post-footer-follow-body">
+        {%- if zh %}<img class="post-footer-qr" src="{{ '/img/qrcode.jpg' }}" width="120" alt="{{ f.labels.qrAlt }}" loading="lazy">{% endif %}
+        <div>
+          <p class="post-footer-follow-text">{{ f.labels.followText }}</p>
+          <p class="post-footer-follow-links">{% for l in f.follow %}<a href="{{ l.url }}" data-ga-follow="{{ l.method }}">{{ l.label }}</a>{% endfor %}</p>
+        </div>
+      </div>
+    </section>
+  </aside>
+  {%- endif %}
+  {%- set share = page.canonical_url | urlencode %}
+  {%- set title = page.title | urlencode %}
+  <section class="post-share">
+    <span class="post-share-label">{{ '分享' if zh else 'Share' }}</span>
+    <a target="_blank" rel="noopener" href="https://x.com/intent/tweet/?text={{ title }}&url={{ share }}">X</a>
+    <a target="_blank" rel="noopener" href="https://www.linkedin.com/shareArticle?mini=true&url={{ share }}&title={{ title }}">LinkedIn</a>
+    <a target="_blank" rel="noopener" href="https://t.me/share/url?url={{ share }}&text={{ title }}">Telegram</a>
+    <a target="_blank" rel="noopener" href="mailto:?body={{ share }}&subject={{ title }}">{{ '邮件' if zh else 'Email' }}</a>
+    {%- if page.edit_url %}<a class="post-share-edit" target="_blank" rel="noopener noreferrer" href="{{ page.edit_url }}">{{ '编辑本页' if zh else 'Edit this page' }}</a>{% endif %}
+  </section>
+  {%- if blog.related %}
+  <section class="post-related">
+    <h2 class="post-footer-label">{{ '相关文章' if zh else 'Related' }}</h2>
+    <div class="home-posts">
+      {%- for r in blog.related %}
+      <a class="home-post" href="{{ r.url | url }}">
+        <time class="home-meta" datetime="{{ r.date.strftime('%Y-%m-%d') }}">{{ r.date.strftime('%Y-%m-%d') }}</time>
+        <span class="home-post-title">{{ r.title }}</span>
+      </a>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+  <footer class="sxp-post-end">
+    {%- if sumi.newer or sumi.older %}
+    <div class="sxp-pager">
+      {%- if sumi.older %}
+      <span class="sxp-pager-item"><a href="{{ sumi.older.url | url }}"><span aria-hidden="true">&larr;</span>&ensp;{{ sumi.older.title }}</a><time>{{ sumi.older.date.strftime('%Y-%m-%d') }}</time></span>
+      {%- else %}<span></span>{% endif %}
+      {%- if sumi.newer %}
+      <span class="sxp-pager-item sxp-pager-next"><a href="{{ sumi.newer.url | url }}">{{ sumi.newer.title }}&ensp;<span aria-hidden="true">&rarr;</span></a><time>{{ sumi.newer.date.strftime('%Y-%m-%d') }}</time></span>
+      {%- endif %}
+    </div>
+    {%- endif %}
+    {% include "partials/comments.html" %}
+  </footer>
+</article>
+{% endblock %}

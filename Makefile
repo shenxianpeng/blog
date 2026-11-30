@@ -8,6 +8,13 @@ b: build
 build:
 	hugo build
 
+# The MkDocs NG + Sumi build (mkdocs.yml, mkdocs/README.md)
+sumi:
+	python3 mkdocs/convert.py && mkdocs build
+
+sumi-serve:
+	python3 mkdocs/convert.py && mkdocs serve
+
 # Install dependencies for translation
 install-deps:
 	pip3 install -r requirements.txt
@@ -33,6 +40,8 @@ help:
 	@echo "Available targets:"
 	@echo "  dev               Serve the site with Hugo (including future content)"
 	@echo "  build             Build the site with Hugo"
+	@echo "  sumi              Build the site with MkDocs NG + Sumi into site/"
+	@echo "  sumi-serve        Serve the MkDocs NG + Sumi build"
 	@echo "  install-deps      Install dependencies for translation"
 	@echo "  translate         Auto translate Chinese posts to English (requires Gemini API key)"
 	@echo "  checkpoint        Create a git checkpoint with a timestamp"

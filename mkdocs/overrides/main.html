@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{#- Fonts of the Evergreen design (DESIGN.md): Geist, Newsreader, Geist Mono, Noto Serif SC. -#}
+{% block extrahead %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ '/favicon-32x32.png' }}">
+<link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' }}">
+{%- if config.extra.rss %}<link rel="alternate" type="application/rss+xml" href="{{ 'index.xml' | url }}" title="{{ config.site_name | e }}">{% endif %}
+<script>
+  /* custom.css styles the dark appearance with Blowfish's `.dark` class on
+     <html>; Sumi marks it with data-theme. Keep the two in step. */
+  (function () {
+    var d = document.documentElement;
+    var sync = function () { d.classList.toggle('dark', d.dataset.theme === 'dark'); };
+    sync();
+    new MutationObserver(sync).observe(d, { attributes: true, attributeFilter: ['data-theme'] });
+  })();
+</script>
+{% endblock %}

@@ -1,0 +1,78 @@
+{#- Posts, Essays, a tag, a series, an author: layouts/partials/post-rows.html
+    of the Hugo site. Ruled rows grouped by year, with the years to jump to. -#}
+{% extends "main.html" %}
+{% block layout %}
+{%- set zh = blog.lang == 'zh-cn' %}
+<main id="content" class="sxp-page">
+<div class="post-list">
+<header class="post-list-head">
+  <div class="post-list-titlerow">
+    <h1 class="post-list-title">{{ page.title }}</h1>
+    {%- if blog.also %}
+    <a class="post-list-also" href="{{ blog.also.url | url }}">{{ blog.also.title }} ({{ blog.also.count }}) →</a>
+    {%- endif %}
+  </div>
+  <p class="post-list-count">{{ ('共 %d 篇' if zh else '%d posts') | format(blog.total) }}</p>
+  {%- if page.content | striptags | trim %}<div class="post-list-intro">{{ page.content }}</div>{% endif %}
+</header>
+{%- if blog.years | length > 1 %}
+<nav class="post-list-years" aria-label="{{ '年份' if zh else 'Years' }}">
+  <span class="post-list-years-label" aria-hidden="true">{{ '按年份' if zh else 'Jump to year' }}</span>
+  {%- for g in blog.years %}
+  <a href="#y{{ g.year }}"{% if loop.first %} class="is-current"{% endif %}>
+    <span>{{ g.year }}</span>
+    <span class="post-list-years-bar" style="--share:{{ g.share }}%"></span>
+    <span class="post-list-years-count">{{ g.posts | length }}</span>
+  </a>
+  {%- endfor %}
+</nav>
+{%- endif %}
+<div class="post-list-body">
+  {%- for g in blog.years %}
+  <section class="post-list-year" id="y{{ g.year }}">
+    <h2 class="post-list-year-title">{{ g.year }}<span class="post-list-year-count">{{ g.posts | length }}</span></h2>
+    <div class="home-posts">
+      {%- for r in g.posts %}
+      <a class="home-post" href="{{ r.url | url }}">
+        <time class="home-meta" datetime="{{ r.date.strftime('%Y-%m-%d') }}">{{ r.date.strftime('%m-%d') }}</time>
+        <span class="home-post-title">{{ r.title }}</span>
+        <span class="home-meta home-post-tag">{{ r.tag }}</span>
+      </a>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- else %}
+  <p class="post-list-count">{{ '这里还没有文章。' if zh else 'There are no articles to list here yet.' }}</p>
+  {%- endfor %}
+</div>
+</div>
+</main>
+{%- if blog.years | length > 1 %}
+<script>
+  (function () {
+    var nav = document.querySelector('.post-list-years');
+    var years = document.querySelectorAll('.post-list-year');
+    if (!nav || !years.length) return;
+    var current = nav.querySelector('.is-current');
+    function mark() {
+      var line = nav.getBoundingClientRect().height < 80 ? nav.getBoundingClientRect().bottom + 24 : 140;
+      var id = years[0].id;
+      for (var i = 0; i < years.length; i++) {
+        if (years[i].getBoundingClientRect().top <= line) id = years[i].id;
+      }
+      var next = nav.querySelector('a[href="#' + id + '"]');
+      if (!next || next === current) return;
+      if (current) { current.classList.remove('is-current'); current.removeAttribute('aria-current'); }
+      next.classList.add('is-current');
+      next.setAttribute('aria-current', 'location');
+      current = next;
+      if (nav.scrollWidth > nav.clientWidth) {
+        nav.scrollTo({ left: next.offsetLeft - (nav.clientWidth - next.offsetWidth) / 2, behavior: 'smooth' });
+      }
+    }
+    window.addEventListener('scroll', mark, { passive: true });
+    mark();
+  })();
+</script>
+{%- endif %}
+{% endblock %}

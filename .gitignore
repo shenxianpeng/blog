@@ -14,3 +14,7 @@ resources/
 
 **/*/__pycache__/
 .gstack/
+
+# MkDocs NG build (mkdocs/convert.py, mkdocs build)
+.mkdocs/
+site/

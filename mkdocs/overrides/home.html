@@ -1,0 +1,142 @@
+{#- The home page: layouts/partials/home/landing.html, layouts/index.html and
+    recent-articles/main.html of the Hugo site, ported to Jinja. All copy is
+    front matter in content/_index.en.md and content/_index.md. -#}
+{% extends "main.html" %}
+{% block layout %}
+{%- set p = page.meta %}
+<main id="content" class="sxp-page sxp-home-page">
+<article class="home">
+  <section class="home-hero">
+    <div class="home-hero-top">
+      <div class="home-hero-text">
+        {%- if p.heroRole %}
+        <a class="home-id" href="{{ 'about/' | url }}">
+          <img class="home-id-photo" src="{{ 'img/sxp.jpg' | url }}" width="56" height="56" alt="">
+          <span class="home-id-text">
+            <span class="home-id-name">{{ config.site_author_display or config.site_author }}</span>
+            <span class="home-id-role">{{ p.heroRole }}</span>
+          </span>
+        </a>
+        {%- endif %}
+        <h1 class="home-title">{{ (p.heroTitle or page.title) | safe }}</h1>
+        {%- if p.heroLead %}<p class="home-lead">{{ p.heroLead | markdownify }}</p>{% endif %}
+        {%- if p.heroButtons %}
+        <div class="home-actions">
+          {%- for b in p.heroButtons %}
+          <a class="home-btn{% if b.style == 'outline' %} home-btn-outline{% endif %}" href="{{ b.url }}">{{ b.label }}</a>
+          {%- endfor %}
+        </div>
+        {%- endif %}
+      </div>
+      {%- if p.heroAlso and p.heroAlso.stages %}
+      <div class="home-stages">
+        {%- if p.heroAlso.label %}<p class="home-stages-label">{{ p.heroAlso.label }}</p>{% endif %}
+        <ol class="home-stages-list">
+          {%- for s in p.heroAlso.stages %}
+          <li class="home-stage">
+            <span class="home-stage-name">{{ s.stage }}</span>
+            <span class="home-stage-body">
+              <span class="home-stage-projects">{% for l in s.links %}{% if not loop.first %}, {% endif %}<a href="{{ l.url }}">{{ l.label }}</a>{% if l.tag %} <span class="home-stage-tag">{{ l.tag }}</span>{% endif %}{% endfor %}</span>
+              {%- if s.note %}<span class="home-stage-note">{{ s.note }}</span>{% endif %}
+            </span>
+          </li>
+          {%- endfor %}
+        </ol>
+      </div>
+      {%- endif %}
+    </div>
+    {%- if p.proof %}
+    <div class="home-proof">
+      {%- if p.proof.stats %}
+      <dl class="home-stats">
+        {%- for s in p.proof.stats %}
+        <div class="home-stat"><dt class="home-stat-label">{{ s.label }}</dt><dd class="home-stat-value">{{ s.value }}</dd></div>
+        {%- endfor %}
+      </dl>
+      {%- endif %}
+      {%- if p.proof.users %}
+      <div class="home-users">
+        {%- if p.proof.usersLabel %}<p class="home-users-label">{{ p.proof.usersLabel }}</p>{% endif %}
+        <p class="home-users-list">{% for u in p.proof.users %}<span>{{ u }}</span>{% endfor %}</p>
+      </div>
+      {%- endif %}
+    </div>
+    {%- endif %}
+  </section>
+
+  {%- macro band(item, cls) %}
+    <section class="home-band {{ cls }}{% if item.flip %} home-feature-flip{% endif %}">
+      <div class="{{ cls }}-text">
+        {%- if item.label %}<p class="{{ cls }}-label">{{ item.label }}</p>{% endif %}
+        <h2 class="home-band-title">{{ item.title }}</h2>
+        {%- if item.text %}<p class="home-band-text">{{ item.text }}</p>{% endif %}
+        {%- if item.chips %}
+        <ul class="home-chips">{% for c in item.chips %}<li{% if c == item.chipActive %} class="is-active"{% endif %}>{{ c }}</li>{% endfor %}</ul>
+        {%- endif %}
+        {%- if item.links %}
+        <p class="home-links">{% for l in item.links %}<a href="{{ l.url }}">{{ l.label }} ›</a>{% endfor %}</p>
+        {%- endif %}
+      </div>
+      {%- if item.demo %}{% include "partials/home/demo-" ~ item.demo ~ ".html" %}{% endif %}
+    </section>
+  {%- endmacro %}
+  {%- if p.flagship %}{{ band(p.flagship, 'home-flagship') }}{% endif %}
+  {%- for f in p.features or [] %}{{ band(f, 'home-feature') }}{% endfor %}
+
+  {%- if p.products %}
+  {%- set pr = p.products %}
+  {%- set more = pr.moreLabel or 'Learn more' %}
+  <section class="home-section home-products">
+    <div class="home-section-intro">
+      <h2 class="home-band-title">{{ pr.title }}</h2>
+      {%- if pr.text %}<p class="home-band-text">{{ pr.text }}</p>{% endif %}
+    </div>
+    <div class="home-cards">
+      {%- for item in pr['items'] if item.style == 'card' %}
+      <a class="home-tile home-tile-card{% if item.tone %} home-tile-{{ item.tone }}{% endif %}" href="{{ item.url }}">
+        {%- if item.label %}<span class="home-tile-label">{{ item.label }}</span>{% endif %}
+        <span class="home-tile-name">{{ item.name }}</span>
+        <span class="home-tile-desc">{{ item.text }}</span>
+        {%- if item.preview %}{% include "partials/home/preview-" ~ item.preview ~ ".html" %}{% endif %}
+        <span class="home-tile-more">{{ more }} ›</span>
+      </a>
+      {%- endfor %}
+    </div>
+    {%- if pr.also %}<p class="home-products-also">{{ pr.also | markdownify }}</p>{% endif %}
+  </section>
+  {%- endif %}
+</article>
+
+<section class="home-section home-writing">
+  <div class="home-section-head">
+    <div>
+      <h2 class="home-band-title">{{ p.writing.title if p.writing else 'Writing.' }}</h2>
+      {%- if p.writing and p.writing.text %}<p class="home-band-text">{{ p.writing.text }}</p>{% endif %}
+    </div>
+    <a class="home-more" href="{{ 'posts/' | url }}">{{ '全部文章' if blog.lang == 'zh-cn' else 'All posts' }} ›</a>
+  </div>
+  <div class="home-posts">
+    {%- for r in blog.recent %}
+    <a class="home-post" href="{{ r.url | url }}">
+      <time class="home-meta" datetime="{{ r.date.strftime('%Y-%m-%d') }}">{{ r.date.strftime('%Y-%m-%d') }}</time>
+      <span class="home-post-title">{{ r.title }}</span>
+      <span class="home-meta home-post-tag">{{ r.tag }}</span>
+    </a>
+    {%- endfor %}
+  </div>
+</section>
+
+{%- if page.content | striptags | trim %}
+<section class="home-section home-body prose sumi-prose">{{ page.content }}</section>
+{%- endif %}
+
+{%- if p.sponsor %}
+<section class="home-band home-sponsor">
+  <p class="home-sponsor-text">{{ p.sponsor.text | markdownify }} <a class="home-sponsor-link" href="{{ p.sponsor.url }}">{{ p.sponsor.label }} ›</a></p>
+  <nav class="home-sponsor-nav" aria-label="Footer">
+    {%- for l in config.extra.footer_menu or [] %}<a href="{{ l.link }}">{{ l.text }}</a>{% endfor %}
+  </nav>
+</section>
+{%- endif %}
+</main>
+{% endblock %}
