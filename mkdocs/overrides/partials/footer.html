@@ -1,0 +1,11 @@
+{#- The Hugo site's footer: the footer menu (Essays, Tags, RSS), then the
+    copyright. The home page closes with its sponsor band instead, which
+    carries the same menu. -#}
+{%- if not (page and page.meta and page.meta.template == 'home.html') %}
+<footer id="site-footer" class="sumi-footer sxp-footer">
+  <nav class="sxp-footer-menu" aria-label="Footer">
+    {%- for l in config.extra.footer_menu or [] %}<a href="{{ l.link }}">{{ l.text }}</a>{% endfor %}
+  </nav>
+  {%- if config.copyright %}<p class="sumi-copyright">{{ config.copyright }}</p>{% endif %}
+</footer>
+{%- endif %}

@@ -1,0 +1,125 @@
+# The blog on MkDocs NG + Sumi, built from the same content/ as Hugo.
+#
+#   pip install -r mkdocs/requirements.txt
+#   mkdocs build          # or mkdocs serve
+#
+# mkdocs/hooks.py first runs mkdocs/convert.py, which writes .mkdocs/docs/
+# from content/ (see that file for why); the hooks and mkdocs/overrides/ keep
+# the URLs, lists and pages of the Hugo site.
+
+site_name: Xianpeng Shen
+site_url: https://shenxianpeng.dev/
+site_author: Xianpeng Shen
+site_description: >-
+  Xianpeng Shen builds open-source guardrails for software delivery: cpp-linter,
+  commit standards, and CI/CD automation. Writing on AI, DevOps, and open source.
+copyright: Copyright © 2017–2026 Xianpeng Shen. All rights reserved.
+repo_url: https://github.com/shenxianpeng/blog
+edit_uri: edit/main/content/
+docs_dir: .mkdocs/docs
+site_dir: site
+watch:
+  - content
+  - data
+  - static
+  - assets
+  - mkdocs
+
+languages:
+  en:
+    name: English
+  zh-cn:
+    name: 简体中文
+    fallback: false
+    site_name: 沈显鹏
+    site_author: 沈显鹏
+    site_description: 沈显鹏的个人网站：维护 cpp-linter 等开源工具，给软件交付做护栏；写 AI、DevOps、CI/CD 与开源。
+    theme:
+      locale: zh
+      header_links:
+        - {text: 文章, link: posts/}
+        - {text: 作品, link: portfolio/}
+        - {text: 关于, link: about/}
+    extra:
+      footer_menu:
+        - {text: 随笔, link: /zh-cn/misc/}
+        - {text: 标签, link: /zh-cn/tags/}
+        - {text: RSS, link: /zh-cn/index.xml}
+
+theme:
+  name: sumi
+  custom_dir: mkdocs/overrides
+  palette: auto
+  accent: {light: "#1D6A4B", dark: "#4FB88A"}
+  favicon: favicon-32x32.png
+  social_image: img/social-card.png
+  credit: false
+  hide: [sidebar, breadcrumbs]
+  navigation_tabs: false
+  header_links:
+    - {text: Posts, link: posts/}
+    - {text: Projects, link: portfolio/}
+    - {text: About, link: about/}
+
+extra:
+  rss: true
+  author_email: xianpeng.shen@gmail.com   # in the feeds, as Hugo's params.author.email
+  # Google Analytics 4, sent only from shenxianpeng.dev (not from previews or
+  # `mkdocs serve`), and the Search Console verification of the Hugo site.
+  google_analytics: G-LDW3BHJTTW
+  google_site_verification: 2E2Cl6XpgMYdmYe_jdwSrs6XdeFCzHgFhOBisOn9hbs
+  header_social:
+    - {icon: brand-x, link: "https://x.com/xianpengshen", name: X}
+    - {icon: brand-github, link: "https://github.com/shenxianpeng", name: GitHub}
+  footer_menu:
+    - {text: Essays, link: /misc/}
+    - {text: Tags, link: /tags/}
+    - {text: RSS, link: /index.xml}
+
+extra_css:
+  - assets/css/schemes/evergreen.css
+  - assets/css/blowfish-prose.css
+  - assets/css/custom.css
+  - assets/css/sumi-evergreen.css
+
+markdown_extensions:
+  - attr_list
+  - md_in_html
+  - footnotes
+  - tables
+  - toc:
+      permalink: "#"
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.details
+  - admonition
+  # Hugo's typographer: curly quotes, en and em dashes, ellipses.
+  - smarty
+  # CommonMark's lists: a list keeps its first number (3. starts at 3), and
+  # a bullet list and a numbered one next to each other stay two lists.
+  - sane_lists
+
+plugins:
+  - search
+  - sumi:
+      blog:
+        dir: posts
+        feed_items: 20
+        authors:
+          shenxianpeng:
+            name: Xianpeng Shen
+            avatar: /img/sxp.jpg
+            url: https://github.com/shenxianpeng
+
+hooks:
+  - mkdocs/hooks.py
+
+validation:
+  links:
+    absolute_links: ignore
+    unrecognized_links: ignore
+    anchors: ignore
+  omitted_files: ignore
+  nav:
+    omitted_files: ignore
+    not_found: ignore

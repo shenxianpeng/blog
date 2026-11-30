@@ -1,0 +1,33 @@
+{#- The Tags page: layouts/tags/terms.html of the Hugo site. -#}
+{% extends "main.html" %}
+{% block layout %}
+{#- The phone drawer that the menu button opens (Sumi removes the button without it). -#}
+{%- include "partials/sidebar.html" %}
+{%- set zh = blog.lang == 'zh-cn' %}
+<main id="content" class="sxp-page">
+<div class="post-list tags-page">
+  <header class="post-list-head">
+    <h1 class="post-list-title">{{ page.title }}</h1>
+    <p class="post-list-count">{{ ('共 %d 个标签' if zh else '%d tags') | format(blog.total) }}</p>
+    {%- if page.content | striptags | trim %}<div class="post-list-intro">{{ page.content }}</div>{% endif %}
+  </header>
+  <div class="tags-top">
+    {%- for t in blog.top %}
+    <a class="tags-row" href="{{ t.url | url }}">
+      <span class="tags-name">{{ t.name }}</span>
+      <span class="tags-bar" style="--share:{{ t.share }}%"></span>
+      <span class="tags-count">{{ t.count }}</span>
+    </a>
+    {%- endfor %}
+  </div>
+  {%- if blog.rest %}
+  <details class="tags-rest">
+    <summary>{{ ('另外 %d 个标签，每个不到 5 篇' if zh else '%d more tags with fewer than 5 posts each') | format(blog.rest | length) }}</summary>
+    <div class="tags-rest-list">
+      {%- for t in blog.rest %}<a href="{{ t.url | url }}">{{ t.name }}<span>{{ t.count }}</span></a>{% endfor %}
+    </div>
+  </details>
+  {%- endif %}
+</div>
+</main>
+{% endblock %}

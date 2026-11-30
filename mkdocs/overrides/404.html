@@ -1,0 +1,54 @@
+{#- The Hugo site's layouts/404.html. GitHub Pages serves the one file at the
+    root (the English one) for every missing address, Chinese ones too, so it
+    speaks both languages; and it sends old addresses on:
+    /en/<path> to /<path>, and a Hexo post /YYYY/MM/slug/ that has no alias to
+    the post with the same year and slug, if there is one. Styles .notfound-*
+    in custom.css. -#}
+{% extends "main.html" %}
+{% block htmltitle %}<title>{{ '找不到页面' if (sumi_language or '').startswith('zh') else 'Page not found' }} · {{ config.site_name }}</title>{% endblock %}
+{% block layout %}
+{%- set zh = (sumi_language or '').startswith('zh') %}
+{#- The phone drawer, with the menu's links from the site's root. -#}
+{%- set ns = namespace(links=[]) %}
+{%- for l in config.theme.header_links or [] %}{% set ns.links = ns.links + [{'text': l.text, 'href': ('/zh-cn/' if zh else '/') ~ l.link}] %}{% endfor %}
+{%- set header_links = ns.links %}
+{%- set drawer_links = header_links %}
+{%- include "partials/sidebar.html" %}
+<script>
+  (function () {
+    var p = location.pathname;
+    if (p.indexOf("/en/") === 0) {
+      location.replace(p.slice(3) + location.search + location.hash);
+      return;
+    }
+    var m = p.match(/^\/(\d{4})\/\d{2}\/([^\/]+?)\/?$/);
+    if (!m || !window.fetch) return;
+    var year = m[1], slug = m[2], base = slug.replace(/-(cn|zh|en)$/, "");
+    var zh = "/zh-cn/posts/" + year + "/", en = "/posts/" + year + "/";
+    var tries = /-en$/.test(slug)
+      ? [en + base + "/", zh + base + "/"]
+      : [zh + slug + "/", zh + base + "/", en + base + "/"];
+    (function next(i) {
+      if (i >= tries.length) return;
+      fetch(tries[i], { method: "HEAD" })
+        .then(function (r) { if (r.ok) location.replace(tries[i] + location.hash); else next(i + 1); })
+        .catch(function () { next(i + 1); });
+    })(0);
+  })();
+</script>
+<main class="sxp-page" id="content">
+  <div class="post-list notfound">
+    <p class="notfound-code">404</p>
+    <h1 class="post-list-title">{{ '找不到页面' if zh else 'Page not found' }}</h1>
+    <p class="notfound-text">
+      {%- if zh %}<span lang="zh-cn">这个页面不存在，或者已经搬家。</span><br><span lang="en">This page does not exist, or it has moved.</span>
+      {%- else %}<span lang="en">This page does not exist, or it has moved.</span><br><span lang="zh-cn">这个页面不存在，或者已经搬家。</span>{% endif %}
+    </p>
+    <div class="notfound-actions">
+      <a class="home-btn{% if zh %} home-btn-outline{% endif %}" href="/" lang="en">English home</a>
+      <a class="home-btn{% if not zh %} home-btn-outline{% endif %}" href="/zh-cn/" lang="zh-cn">中文主页</a>
+      <button type="button" class="notfound-search" data-sumi-palette>{{ '搜索全站' if zh else 'Search the site' }}</button>
+    </div>
+  </div>
+</main>
+{% endblock %}

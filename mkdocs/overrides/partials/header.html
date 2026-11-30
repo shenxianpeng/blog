@@ -1,0 +1,86 @@
+{%- import "partials/macros.html" as m with context -%}
+{#- The 404 page has no page for Sumi to resolve the links against: give it
+    the links from mkdocs.yml, from the site's root. -#}
+{%- if not header_links and config.theme.header_links %}
+{%- set ns = namespace(links=[]) %}
+{%- set root = '/zh-cn/' if (sumi_language or '').startswith('zh') else '/' %}
+{%- for l in config.theme.header_links %}{% set ns.links = ns.links + [{'text': l.text, 'href': root ~ l.link}] %}{% endfor %}
+{%- set header_links = ns.links %}
+{%- endif %}
+<header class="sumi-header{% if header_links %} sumi-header--links{% endif %}">
+  <div class="sumi-header-inner">
+    {%- if side_items or drawer_items or drawer_tabs or drawer_links or header_links %}
+    <button class="sumi-icon-btn sumi-menu-btn" type="button" aria-label="{{ t('menu') }}" aria-expanded="false">{{ icon('menu') }}</button>
+    {%- endif %}
+    <a class="sumi-brand" href="{{ nav.homepage.url | url if nav.homepage else base_url ~ '/' }}" aria-label="{{ config.site_name }}">
+      {%- if config.theme.logo and config.theme.logo_dark %}
+      <img class="sumi-logo sumi-when-light" src="{{ config.theme.logo | url }}" alt="">
+      <img class="sumi-logo sumi-when-dark" src="{{ config.theme.logo_dark | url }}" alt="">
+      {%- elif config.theme.logo %}
+      <img class="sumi-logo" src="{{ config.theme.logo | url }}" alt="">
+      {%- else %}
+      {% include "partials/logo.html" %}
+      {%- endif %}
+      <span class="sumi-brand-name">{{ config.theme.brand or config.site_name }}</span>
+    </a>
+    {%- if header_links %}
+    <nav class="sumi-header-links" aria-label="{{ config.site_name }}">
+      {%- for l in header_links %}
+      <a class="sumi-header-link{% if l.active %} is-active{% endif %}" href="{{ l.href }}"{% if l.active %} aria-current="true"{% endif %}{% if l.external %} rel="noopener"{% endif %}>{{ l.text }}</a>
+      {%- endfor %}
+    </nav>
+    {%- endif %}
+    {%- if tabs_on %}
+    <nav class="sumi-tabs-nav" aria-label="{{ t('navigation') }}">
+      {%- for item in nav.items if not (item.is_page and item.is_homepage) %}
+      {%- set href = m.first_url(item) | trim %}
+      <a class="sumi-tab-link{% if item.active %} is-active{% endif %}" href="{{ href }}"{% if item.active %} aria-current="page"{% endif %}{% if item.is_link and item.url.startswith('http') %} target="_blank" rel="noopener"{% endif %}>{{ item.title }}</a>
+      {%- endfor %}
+    </nav>
+    {%- endif %}
+    {#- Blog: X and GitHub as icons after the links, as on the Hugo site. -#}
+    {%- if config.extra.header_social %}
+    <nav class="sxp-header-social" aria-label="Social">
+      {%- for s in config.extra.header_social %}
+      <a class="sumi-icon-btn" href="{{ s.link }}" rel="noopener" aria-label="{{ s.name }}" title="{{ s.name }}">{{ m.social_icon(s.icon) }}</a>
+      {%- endfor %}
+    </nav>
+    {%- endif %}
+    <div class="sumi-header-tools">
+      {%- if config.theme.version_provider %}
+      <div class="sumi-menu sumi-version-menu" hidden>
+        <button class="sumi-chip-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="{{ t('version') }}">{{ icon('git-branch') }}<span class="sumi-version-current"></span>{{ icon('chevron-down', 'sumi-chevron') }}</button>
+        <ul class="sumi-menu-list" role="menu"></ul>
+      </div>
+      {%- endif %}
+      {%- if versions and not config.theme.version_provider %}
+      <div class="sumi-menu sumi-version-menu">
+        <button class="sumi-chip-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="{{ t('version') }}">{{ icon('git-branch') }}<span class="sumi-version-current">{{ vns.current.title }}</span>{{ icon('chevron-down', 'sumi-chevron') }}</button>
+        <ul class="sumi-menu-list" role="menu">
+          {%- for v in versions %}
+          <li role="none"><a role="menuitem" href="{{ (v.path or './') | url }}"{% if v is sameas vns.current %} aria-current="true"{% endif %}>{{ v.title }}{% if loop.first %} <span class="sumi-menu-note">{{ t('latest') }}</span>{% endif %}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endif %}
+      {%- if config.extra.alternate %}
+      <div class="sumi-menu sumi-lang-menu">
+        <button class="sumi-icon-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="{{ t('language') }}" title="{{ t('language') }}">{{ icon('languages') }}<span class="sxp-lang-name">{{ 'EN' if sumi_language == 'en' else '简体中文' }}</span></button>
+        <ul class="sumi-menu-list" role="menu">
+          {%- for alt in config.extra.alternate %}
+          <li role="none"><a role="menuitem" href="{{ alt.link | url }}" hreflang="{{ alt.lang }}" data-lang-link{% if alt.lang == sumi_language or alt.lang == sumi_language[:2] %} aria-current="true"{% endif %}>{{ alt.name }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endif %}
+      <button class="sumi-icon-btn sumi-theme-btn" type="button" data-sumi-theme aria-label="{{ t('toggle_theme') }}" title="{{ t('toggle_theme') }}">{{ icon('sun', 'sumi-when-light') }}{{ icon('moon', 'sumi-when-dark') }}</button>
+      <button class="sumi-search-btn" type="button" data-sumi-palette aria-label="{{ t('search') }}">
+        {{ icon('search') }}<span class="sumi-search-label">{{ t('search') }}</span><kbd class="sumi-search-kbd" data-mod>Ctrl K</kbd>
+      </button>
+      {#- Blog: no repository button; GitHub is among the social icons. #}
+      {%- if header_button %}
+      <a class="sumi-header-button" href="{{ header_button.href }}"{% if header_button.external %} rel="noopener"{% endif %}>{{ header_button.text }}</a>
+      {%- endif %}
+    </div>
+  </div>
+</header>

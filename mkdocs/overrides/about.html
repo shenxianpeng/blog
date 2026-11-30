@@ -1,0 +1,35 @@
+{#- The About page: layouts/about/single.html of the Hugo site. -#}
+{% extends "main.html" %}
+{% block layout %}
+{#- The phone drawer that the menu button opens (Sumi removes the button without it). -#}
+{%- include "partials/sidebar.html" %}
+{%- set p = page.meta %}
+<main id="content" class="sxp-page">
+<article class="about">
+  <header class="about-head" data-ga-placement="about">
+    <img class="about-photo" src="{{ 'img/sxp.jpg' | url }}" width="72" height="72" alt="">
+    <div class="about-id">
+      <h1 class="about-name">{{ config.site_author }}</h1>
+      {%- if p.role %}<p class="about-role"><span class="about-role-parts">{% for part in p.role.split(' · ') %}<span>{{ part }}</span>{% endfor %}</span></p>{% endif %}
+    </div>
+    {%- if p.links %}
+    <div class="about-links">
+      {%- for l in p.links %}<a class="about-link{% if l.primary %} about-link-primary{% endif %}" href="{{ l.url }}">{{ l.label }}</a>{% endfor %}
+    </div>
+    {%- endif %}
+  </header>
+  <div class="about-body">
+    {%- if p.facts %}
+    <aside class="about-facts">
+      <h2 class="about-facts-label">{{ p.facts.label }}</h2>
+      <dl>{% for f in p.facts['items'] %}<div class="about-fact"><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endfor %}</dl>
+    </aside>
+    {%- endif %}
+    <div class="about-main">
+      <section class="prose dark:prose-invert sumi-prose"><div class="article-content">{{ page.content }}</div></section>
+      {% include "partials/comments.html" %}
+    </div>
+  </div>
+</article>
+</main>
+{% endblock %}

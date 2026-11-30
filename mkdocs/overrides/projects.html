@@ -1,0 +1,39 @@
+{#- The Projects page: layouts/portfolio/list.html of the Hugo site. The
+    entries are front matter (`projects`), folded in by mkdocs/convert.py. -#}
+{% extends "main.html" %}
+{% block layout %}
+{#- The phone drawer that the menu button opens (Sumi removes the button without it). -#}
+{%- include "partials/sidebar.html" %}
+{%- set zh = blog.lang == 'zh-cn' %}
+{%- set names = {'oss': '开源项目，按交付阶段' if zh else 'Open source, by delivery stage', 'products': '产品' if zh else 'Products', 'more': '其他' if zh else 'also'} %}
+<main id="content" class="sxp-page">
+<div class="post-list projects">
+  <header class="post-list-head">
+    <h1 class="post-list-title">{{ page.title }}</h1>
+    {%- if page.content | striptags | trim %}<div class="post-list-intro">{{ page.content }}</div>{% endif %}
+  </header>
+  {%- for group, stages in [('oss', ['commit', 'review', 'build', 'release', 'more']), ('products', ['product'])] %}
+  <section class="projects-group">
+    <h2 class="post-list-year-title">{{ names[group] }}</h2>
+    {%- for stage in stages %}
+    {%- set rows = page.meta.projects | selectattr('stage', 'equalto', stage) | list %}
+    {%- if rows %}
+    <div class="projects-stage">
+      {%- if group != 'products' %}<span class="projects-stage-name">{{ names.more if stage == 'more' else stage }}</span>{% endif %}
+      <div class="projects-rows">
+        {%- for r in rows %}
+        <a class="projects-row" href="{{ r.externalUrl }}" rel="noopener">
+          {%- if r.label %}<span class="home-meta projects-label">{{ r.label }}</span>{% endif %}
+          <span class="projects-name">{{ r.title }}{% if r.externalUrl %}<span class="projects-host"> {{ r.externalUrl.split('/')[2] | replace('www.', '') }} ↗</span>{% endif %}</span>
+          <span class="projects-desc">{{ r.summary | striptags }}</span>
+        </a>
+        {%- endfor %}
+      </div>
+    </div>
+    {%- endif %}
+    {%- endfor %}
+  </section>
+  {%- endfor %}
+</div>
+</main>
+{% endblock %}

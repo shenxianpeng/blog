@@ -1,0 +1,98 @@
+{#- Google Analytics 4 as the Hugo site sends it (layouts/partials/analytics/ga.html
+    and extend-footer.html; AGENTS.md, "Analytics"):
+    - only from the production host, as Hugo sent it only from production builds;
+    - traffic_type "internal" after ?internal=1, webdriver on every hit;
+    - project_click and follow_click from link clicks. -#}
+{%- set ga = config.extra.google_analytics %}
+{%- if ga %}
+<script>
+  if (location.hostname === 'shenxianpeng.dev') {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    (function () {
+      var params = { webdriver: navigator.webdriver ? 'true' : 'false' };
+      try {
+        var flag = new URLSearchParams(location.search).get('internal');
+        if (flag === '1') localStorage.setItem('sxp-internal', '1');
+        else if (flag === '0') localStorage.removeItem('sxp-internal');
+        if (localStorage.getItem('sxp-internal') === '1') params.traffic_type = 'internal';
+      } catch (e) {}
+      gtag('config', '{{ ga }}', params);
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id={{ ga }}';
+      document.head.appendChild(s);
+    })();
+  }
+</script>
+<script>
+  (function () {
+    var PROJECTS = [
+      ['cpp-linter.github.io', '', 'cpp-linter'],
+      ['github.com', '/cpp-linter', 'cpp-linter'],
+      ['conventionalbranch.org', '', 'conventional-branch'],
+      ['github.com', '/conventional-branch', 'conventional-branch'],
+      ['commit-check.com', '', 'commit-check'],
+      ['github.com', '/commit-check', 'commit-check'],
+      ['keelapps.app', '', 'keelapps'],
+      ['keelhaven.app', '', 'keelhaven'],
+      ['keelinfra.io', '', 'keelinfra'],
+      ['gitstats.readthedocs.io', '', 'gitstats'],
+      ['github.com', '/shenxianpeng/gitstats', 'gitstats']
+    ];
+
+    function under(path, prefix) {
+      return !prefix || path === prefix || path.indexOf(prefix + '/') === 0;
+    }
+
+    function projectOf(url) {
+      var host = url.hostname.replace(/^www\./, '');
+      for (var i = 0; i < PROJECTS.length; i++) {
+        var p = PROJECTS[i];
+        if ((host === p[0] || host.slice(-p[0].length - 1) === '.' + p[0]) && under(url.pathname, p[1])) return p[2];
+      }
+      return '';
+    }
+
+    function followOf(url) {
+      var host = url.hostname.replace(/^www\./, '');
+      var path = url.pathname.replace(/\/+$/, '');
+      if (url.protocol === 'mailto:') return url.pathname.indexOf('xianpeng.shen@') === 0 ? 'email' : '';
+      if (host === location.hostname && /\/index\.xml$/.test(url.pathname)) return 'rss';
+      if (host === 'github.com' && path === '/shenxianpeng') return 'github';
+      if ((host === 'x.com' || host === 'twitter.com') && path === '/xianpengshen') return 'x';
+      return '';
+    }
+
+    function placementOf(a) {
+      var marked = a.closest('[data-ga-placement]');
+      if (marked) return marked.getAttribute('data-ga-placement');
+      if (a.closest('.home')) return 'home';
+      if (/^\/(zh-cn\/)?portfolio\//.test(location.pathname)) return 'portfolio';
+      if (a.closest('.article-content')) return 'post_body';
+      if (a.closest('.author')) return 'author';
+      if (a.closest('#site-footer')) return 'site_footer';
+      if (a.closest('.sumi-header, body > header, header')) return 'header';
+      return 'other';
+    }
+
+    document.addEventListener('click', function (event) {
+      if (typeof window.gtag !== 'function' || !event.target.closest) return;
+      var a = event.target.closest('a[href]');
+      if (!a) return;
+      var url;
+      try { url = new URL(a.getAttribute('href'), location.href); } catch (e) { return; }
+      var project = a.getAttribute('data-ga-project') || projectOf(url);
+      if (project) {
+        window.gtag('event', 'project_click', { project: project, placement: placementOf(a), link_url: url.href });
+        return;
+      }
+      var method = a.getAttribute('data-ga-follow') || followOf(url);
+      if (method) {
+        window.gtag('event', 'follow_click', { method: method, placement: placementOf(a), link_url: url.href });
+      }
+    }, true);
+  })();
+</script>
+{%- endif %}

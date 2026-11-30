@@ -14,3 +14,11 @@ resources/
 
 **/*/__pycache__/
 .gstack/
+
+# MkDocs NG build: .mkdocs/docs/ is written by mkdocs/convert.py; only the
+# empty marker is kept, so that the directory exists before the build.
+.mkdocs/*
+!.mkdocs/docs/
+.mkdocs/docs/*
+!.mkdocs/docs/.keep
+site/
