@@ -52,7 +52,7 @@ OpenAI's [prompting guide](https://developers.openai.com/api/docs/guides/prompt-
 
 Anthropic's own [blog](https://claude.com/blog/improving-skill-creator-test-measure-and-refine-agent-skills) puts it this way: if the model passes your evals without the skill loaded, the skill isn't broken, it's just no longer necessary.
 
-My releases work like this too. When I released [mkdocs-ng](https://github.com/mkdocs-ng/mkdocs) I used to write a draft of the release notes myself first. Now I don't write them at all.
+My releases work like this too. When I released [mkdocs-ng](https://github.com/mkdocs-ng/mkdocs) I used to write a draft of the release notes skill and use it to create release notes. Now I don't write them at all.
 
 Sometimes I don't even press the release button. I just tell it which version to ship, and it prepares the release notes and everything that has to happen before the release. I review the PR, tell it to merge and release, and that's it. I don't even open the draft release.
 
