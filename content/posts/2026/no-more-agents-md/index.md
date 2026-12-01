@@ -52,7 +52,7 @@ OpenAI 给 GPT-5.6 写的[提示词指南](https://developers.openai.com/api/doc
 
 Anthropic 自己的[博客](https://claude.com/blog/improving-skill-creator-test-measure-and-refine-agent-skills)也写过：模型不挂 Skill 也能通过测试的话，这个 Skill 没坏，只是不再需要了。
 
-我自己发版也是这样。以前给 [mkdocs-ng](https://github.com/mkdocs-ng/mkdocs) 发版，我还会自己先起一版 release notes 的草稿，现在完全不写了。
+我自己发版也是这样。以前给 [mkdocs-ng](https://github.com/mkdocs-ng/mkdocs) 发版，我还专门写过一个生成 release notes 的 Skill，现在完全不写了。
 
 有时候发布我都不自己点，直接告诉它要发哪个版本，它会把 release notes 和发布前该做的事都准备好。我只需要看完 PR，让它合并、发布就行，draft release 我都不用点开。
 
