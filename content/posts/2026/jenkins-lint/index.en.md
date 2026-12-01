@@ -1,7 +1,7 @@
 ---
 title: Jenkins Finally Has Its Own zizmor
 summary: |
-  Dockerfiles have hadolint and GitHub Actions has zizmor, but Jenkinsfiles never had a tool that checks syntax and security without running Jenkins. jenkins-lint 2.x, rewritten in Rust, checks syntax, Declarative structure and six kinds of security problems offline, and since 2.2 it checks step parameters offline too.
+  Dockerfiles have hadolint and GitHub Actions has zizmor, but Jenkinsfiles never had a tool that checks syntax and security without connecting to Jenkins. With 2.0, jenkinsfilelint started over: renamed jenkins-lint, rewritten in Rust, and offline by default.
 tags:
   - Jenkins
   - Pipeline
@@ -9,205 +9,100 @@ tags:
   - Open Source
 authors:
   - shenxianpeng
-date: 2026-12-01
+date: 2026-12-02
 ---
 
-I scanned 17,470 public Jenkinsfiles and shared library files on GitHub. 2,105 of them have a high-severity problem, and 1,460 put a secret straight into a shell command.
+If you use GitHub Actions, you've probably heard of zizmor, right?
 
-The secret itself isn't written in the file. But once the build runs, it sits in the process arguments, where anyone who runs `ps` can read it.
+zizmor is a static analysis tool written in Rust that looks specifically for security problems in GitHub Actions. I think it has become the de facto standard for static checks on GitHub Actions. So if your GitHub repositories haven't been through it yet, pick a day when you're in a good mood and give it a try.
 
-Those numbers come from jenkins-lint. Version 2.2.0 came out on December 1, and I think I can finally say it: Jenkins has its own zizmor.
+Another example: hadolint. Anyone who has written a Dockerfile knows it.
 
-![jenkins-lint checks a Jenkinsfile: it reports a syntax error and security findings, previews the fixes and applies them](demo.gif)
+Docker later shipped its own checks (`docker build --check`), but hadolint is still the de facto standard for linting Dockerfiles. Maybe it's because it came first: it had already won users' minds.
 
-## Everyone else had one
+As for me, I rarely use Docker's own checks. I'm used to hadolint, and I'm not switching.
 
-If you write Dockerfiles, you probably know [hadolint](https://github.com/hadolint/hadolint). It never builds the image. It reads the Dockerfile and tells you which line didn't pin a version and which `RUN` is wrong. (I once [packaged it for PyPI](/posts/2026/hadolint-pre-commit/), so yes, I'm a fan.)
+Also, hadolint is written in Haskell and ships as a static binary, so it's awkward to set up in CI, especially in pre-commit. The official hooks leave two options: use Docker, or install it yourself first with something like Homebrew.
 
-If you write GitHub Actions, you've likely heard of [zizmor](https://github.com/zizmorcore/zizmor) in the last couple of years. It looks for security problems in workflows, such as a pull request title or branch name, which outsiders control, put straight into `run:`. When Ultralytics was compromised in December 2024, [the way in was a branch name injection](https://snyk.io/blog/ultralytics-ai-pwn-request-supply-chain-attack/).
+That's unfriendly to users, and the [issue](https://github.com/hadolint/hadolint/issues/886) about it sat open in the official repository for three years. I eventually packaged it as a Python package, which solved the problem. I also offered to contribute it upstream, but so far they haven't said yes.
 
-And Jenkinsfiles?
+Still, my [hadolint-pre-commit](https://github.com/shenxianpeng/hadolint-pre-commit) has more or less become hadolint's default pre-commit hook. The downloads say it: [hadolint-py](https://pypi.org/project/hadolint-py/) was downloaded more than 180,000 times last month. (Upstream didn't take it, but users did.)
 
-To check one, you sent it to a Jenkins controller and used the built-in Pipeline Linter. No Jenkins, no check.
+People use it because then they don't have to keep up with upstream themselves. When upstream releases a new version, I follow.
 
-Security got even less attention. Jenkins only warns, in the build log after the build has started, that a secret was passed using Groovy string interpolation. By then the secret has already been passed. (It's like being told the car door is open after you've left the driveway.)
+Back to Jenkins. jenkins-lint is to Jenkinsfiles what:
 
-I looked around for a maintained tool that checks Jenkinsfiles offline, didn't find one, and wrote it.
+- hadolint is to Dockerfiles
+- zizmor is to GitHub Actions
 
-## From jenkinsfilelint to jenkins-lint
+## Everyone else has one. What about Jenkins?
 
-It started as jenkinsfilelint, first released in November 2025: a pre-commit hook that sent your files to your Jenkins for validation. In June this year it [moved into the Jenkins organization](/posts/2026/jenkinsfilelint/).
+Jenkins does offer a way to check a Jenkinsfile, but it has to talk to a controller every time. It asks the controller which steps it has, and reports an error when your file doesn't match.
 
-1.6.0 on November 18 added an offline mode, and 1.7.0 on November 20 added security checks. On November 27 the project was renamed jenkins-lint, and 2.0 rewrote it in Rust as one binary.
+The point is to know the Jenkinsfile is fine before you commit, rather than commit, run the job, and watch it fail.
 
-From 1.6.0 to 2.2.0 there were 8 releases in two weeks. (More often than the Jenkins weekly.)
+Security gets even less attention. If Groovy interpolation passes a secret to `sh`, Jenkins only warns that it's insecure in the build log, once the build is already running. After the warning, life goes on, and few people go back to fix it.
 
-Installing it is two lines:
+For security and best practices, a static checker that's actually good to use has always been missing.
+
+## What I did before
+
+In 2025 I built such a tool for Jenkins, called jenkinsfilelint, and wrote a post about it at the time. It was a pre-commit hook that sent your Jenkinsfile to a Jenkins controller for validation. Later the project moved into the Jenkins organization.
+
+But once it was an official Jenkins project, I felt more and more that this approach wasn't good enough, or elegant enough. It worked, but the experience wasn't great.
+
+That wasn't entirely jenkinsfilelint's fault: Jenkins itself has no static Jenkinsfile check. There used to be the Jenkinsfile Runner project, but it hasn't had a new release in more than three years.
+
+So I offered two ways:
+
+1. Connect to your own controller. That usually takes the controller's URL, a username and a token. How do you manage those credentials? You can't commit them to the repository. So for local static checks, the experience still wasn't good.
+2. Start a controller in Docker on the spot and validate against it. That has two problems: it's slow, with 20 to 40 seconds the first time, and you need Docker, which is the same problem I had solved for hadolint.
+
+So it worked, but I was never happy with it. (Who else has been embarrassed by their own tool?)
+
+## 2.0: starting over
+
+Then I had a bold idea: if Jenkinsfile Runner wasn't going to help, I'd start over with no baggage! GitHub Actions has zizmor, so why can't Jenkins have its own?
+
+So I bit the bullet and, in 2.0, dropped both of 1.x's defaults: it no longer connects to a controller by default, and Docker is gone. From 2.0 on, Docker has nothing to do with it.
+
+1.x relied mainly on a controller. 2.0 checks offline by default, and connecting to a controller is an option (`--remote`). (Maybe in 3.0 I'll drop `--remote` too and make it a pure static checker.)
+
+Also, 1.x was mostly Python, and 2.0 is Rust. Why? Rust is everywhere in this kind of static analysis tool: zizmor is written in Rust, and so are uv and ruff in the Python world. To get this to zizmor's level, a rewrite was unavoidable. Chasing a Rust linter with a Python one would be like chasing the subway on a shared bike.
+
+To make sure it gets things right, I scanned 17,470 public Jenkinsfiles and shared library files on GitHub, compared 17,373 of them with Jenkins one by one, and built the static analysis up bit by bit.
+
+Installing it takes two lines:
 
 ```bash
 pip install jenkins-lint
 jenkins-lint .
 ```
 
-No Jenkins, no Docker, no JVM. `pip` installs a prebuilt binary for Linux, macOS and Windows. Without Python, you can [download the binary or use the Docker image](https://jenkinsci.github.io/jenkins-lint/install/).
+No Jenkins, no Docker, no JVM.
 
-## Security checks
+## What it checks
 
-This part is zizmor's idea, brought to Jenkins. Every run checks for:
-
-| Rule | Finds |
-|---|---|
-| `script-injection` | A pull request title, branch name, webhook payload or build parameter interpolated into a shell step |
-| `secret-interpolation` | A secret interpolated into a shell step |
-| `controller-execution` | Steps that run on the Jenkins controller |
-| `unpinned-library` | A shared library loaded from a branch, like `@Library('lib@main')` |
-| `unpinned-image` | An image without a tag, or with `latest` (pedantic also reports a tag without a digest) |
-| `unrestricted-input` | An `input` that any user may approve (shown with `--persona pedantic`) |
-
-The most common case in Jenkins looks like this:
+In those 17,470 public files, jenkins-lint found 2,105 with a high-severity problem, and 1,460 that put a secret straight into a shell command. The most common form looks like this:
 
 ```groovy
 sh "npm publish --token ${TOKEN}"
 ```
 
-The double quotes make Groovy put `TOKEN` into the script before the shell sees it. jenkins-lint points it out:
+The double quotes make Groovy put the secret into the script, and once the build runs, it sits in the process arguments. jenkins-lint points it out, and `--fix --unsafe-fixes` can fix it for you, so that the shell reads it from the environment.
 
-```console
-high[secret-interpolation]: TOKEN is a secret, and Groovy interpolates it into the sh script: the process arguments show it, and shell metacharacters in it run. Use single quotes, as in sh '... "$TOKEN" ...', so that the shell reads it from the environment.
-  --> Jenkinsfile:13:45
-   |
-13 |                     sh "npm publish --token ${TOKEN}"
-   |                                             ^^^^^^^^
-```
+Briefly, what else it does:
 
-When the value goes through a variable first, it follows it and shows where it was read:
+- **Syntax and Declarative structure**: errors use Jenkins's own wording where it has one.
+- **Security**: branch name and pull request title injection, secret interpolation, steps that run on the controller, unpinned shared libraries and images, and `input` that anyone may approve: 6 rules in all.
+- **Step parameters**: since 2.2, give it your `plugins.txt` or a step list exported from Jenkins, and it catches typos like `junit testResultz:` offline.
+- **Old repositories**: hundreds of findings on the first run? Don't panic. `--write-baseline` records them, and from then on only new ones fail.
+- **Runs anywhere**: pre-commit, GitHub Actions, and Jenkins itself.
 
-```console
-high[script-injection]: CHANGE_BRANCH is the name of the pull request's branch, and Groovy puts it into branch and interpolates that into the sh script: ...
- --> Jenkinsfile:8:38
-  |
-7 |                     def branch = "${env.CHANGE_BRANCH}"
-  |                                   -------------------- CHANGE_BRANCH is read here, into branch
-8 |                     sh "git checkout ${branch}"
-  |                                      ^^^^^^^^^
-```
+Speed is no problem either: 17,470 files, 3.8 million lines, 13 seconds on one core.
 
-This is the same kind of problem as Ultralytics. Whoever opens the pull request picks the branch name, and they can pick anything.
+## Finally
 
-Some findings can be fixed automatically, the way ruff does it. `--diff` shows what would change, and `--fix --unsafe-fixes` changes it:
-
-```diff
--                    sh "npm publish --token ${TOKEN}"
-+                    sh 'npm publish --token "$TOKEN"'
-```
-
-These fixes can change what a pipeline does, so they're marked unsafe and only made when you ask.
-
-## Syntax checks, compared with Jenkins
-
-The worst thing an offline checker can do is say your file is wrong when Jenkins says it's fine.
-
-So the errors use Jenkins's own wording where it has one. For example, `always` misspelled as `alway` in `post`:
-
-```console
-error: Invalid condition "alway" - valid conditions are [always, changed, fixed, regression, aborted, success, unsuccessful, unstable, failure, notBuilt, cleanup]
-  --> Jenkinsfile:19:9
-   |
-19 |         alway {
-   |         ^
-```
-
-How close is it? Two sets of numbers:
-
-- On the test files of Jenkins's own validator, it passes all 287 valid files and catches all 90 invalid ones that don't depend on plugins.
-- In November I compared it with Jenkins on 17,373 public Jenkinsfiles, one by one. No false errors. On 11 files it's stricter than Jenkins on purpose, such as a file with two `pipeline` blocks. It missed 6. The [full results](https://github.com/jenkinsci/jenkins-lint/tree/main/corpus#results) are in the repository.
-
-As for speed: 17,470 files, 3.8 million lines, 13 seconds on one core. (Jenkins is probably still starting up.)
-
-## 2.2: step parameters, offline
-
-The offline check always had one gap. Step names and parameters depend on which plugins you have, and it didn't know.
-
-A typo like `junit testResultz: '...'` only showed up when the build ran.
-
-2.2.0 adds two ways to check them, neither of which connects to Jenkins:
-
-- `--plugins plugins.txt`: give it your plugin list. It has a built-in catalog of every plugin's steps, from the Pipeline Steps Reference, updated every week.
-- `--steps jenkins-steps.json`: an administrator runs an export script once in the Script Console, and you get the steps your Jenkins actually has.
-
-```console
-$ jenkins-lint --steps jenkins-steps.json Jenkinsfile
-error[invalid-step-parameter]: Invalid parameter "testResultz", did you mean "testResults"?
- --> Jenkinsfile:7:23
-  |
-7 |                 junit testResultz: 'build/test-results/*.xml'
-  |                       ^
-```
-
-`--plugins` uses the latest version of each plugin, which may not match yours, so what it finds is only a warning. For exact results, use `--steps`.
-
-For more still, `--remote` sends the files that pass offline to your own Jenkins.
-
-## Old repositories too
-
-A repository with years of Pipelines may report hundreds of problems on the first run. (Don't panic. Everyone's does.)
-
-You don't have to fix them all at once. Record a baseline first:
-
-```bash
-jenkins-lint --write-baseline .
-git add .jenkins-lint-baseline.json
-```
-
-From then on, only new findings fail the check. Syntax and structure errors never go into the baseline, so those still need fixing.
-
-## Run it anywhere
-
-pre-commit:
-
-```yaml
-repos:
-  - repo: https://github.com/jenkinsci/jenkins-lint
-    rev: v2.2.0
-    hooks:
-      - id: jenkins-lint
-```
-
-GitHub Actions, with findings on the lines of the pull request:
-
-```yaml
-- run: pipx run jenkins-lint --output-format github .
-```
-
-Or in Jenkins, checking its own Jenkinsfiles:
-
-```groovy
-pipeline {
-    agent {
-        docker { image 'ghcr.io/jenkinsci/jenkins-lint:2' }
-    }
-    stages {
-        stage('Lint') {
-            steps {
-                sh 'jenkins-lint .'
-            }
-        }
-    }
-}
-```
-
-`--output-format sarif` works with GitHub code scanning, and with the Warnings Next Generation plugin in Jenkins.
-
-By the way, since 2.2.0 jenkins-lint's own GitHub Actions workflows are checked by zizmor. (Out of respect, and a little fear of what it would find.)
-
-## What it can't do yet
-
-The offline check doesn't know the agent types and tools that plugins provide. For those you need `--remote`.
-
-It doesn't look closely at Java written inside `class` bodies, which is where most of the 6 missed errors were.
-
-The security rules can be wrong too. If one is, `// jenkins-lint: ignore[rule]` turns off that one finding, and please [open an issue](https://github.com/jenkinsci/jenkins-lint/issues) to tell me.
-
-There is a longer introduction on the [jenkins.io blog](https://www.jenkins.io/blog/2026/11/30/jenkins-lint/), and the docs are at [jenkinsci.github.io/jenkins-lint](https://jenkinsci.github.io/jenkins-lint/).
+There is an English introduction on the [jenkins.io blog](https://www.jenkins.io/blog/2026/11/30/jenkins-lint/), and every rule and option is in the [docs](https://jenkinsci.github.io/jenkins-lint/). If it gets something wrong or misses something, please [open an issue](https://github.com/jenkinsci/jenkins-lint/issues).
 
 Go run `jenkins-lint .` and see how many highs your Jenkinsfiles have.
