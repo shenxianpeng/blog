@@ -9,7 +9,7 @@ tags:
   - Open Source
 authors:
   - shenxianpeng
-date: 2026-12-02
+date: 2026-12-01
 ---
 
 I scanned 17,470 public Jenkinsfiles and shared library files on GitHub. 2,105 of them have a high-severity problem, and 1,460 put a secret straight into a shell command.

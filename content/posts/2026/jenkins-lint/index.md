@@ -9,7 +9,7 @@ tags:
   - Open Source
 authors:
   - shenxianpeng
-date: 2026-12-02
+date: 2026-12-01
 ---
 
 我扫了 GitHub 上 17,470 个公开的 Jenkinsfile 和共享库文件，有 2,105 个带高危问题，其中 1,460 个把密钥直接拼进了 shell 命令。
