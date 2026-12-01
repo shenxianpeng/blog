@@ -148,8 +148,8 @@ svg{{display:block}}
 <circle cx="250" cy="300" r="156" fill="{RULE}"/>
 <image href="{src}" x="100" y="150" width="300" height="300" clip-path="url(#c)"/>
 <text x="460" y="236" class="name">Xianpeng Shen</text>
-<text x="462" y="290" class="line">Open-source guardrails for software delivery,</text>
-<text x="462" y="332" class="line">from commit to release.</text>
+<text x="462" y="290" class="line">Keep software shipping,</text>
+<text x="462" y="332" class="line">even after upstream moves on.</text>
 {line}{''.join(nodes)}
 <text x="1100" y="590" text-anchor="end" class="url">shenxianpeng.dev</text>
 </svg></body></html>"""
