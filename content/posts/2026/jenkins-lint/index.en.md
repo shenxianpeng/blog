@@ -55,7 +55,7 @@ Now, linters. I started cpp-linter around 2022, and today I'd say it's the best 
 
 *I asked an AI where cpp-linter ranks. Its answer: #1 among clang-tidy PR-check Actions with 1,075 dependents (#2 has 527), #3 by actual usage among all C/C++ format and lint Actions, and #1 by stars and Marketplace search.*
 
-DevOps work got me into hadolint, open source got me into zizmor, Python projects got me into uv and ruff, and then Rust. From Jenkins to open source, to linters, to Rust, I've walked pretty much the whole road.
+DevOps work got me into hadolint, open source got me into zizmor, Python projects got me into uv and ruff, and then Rust. From Jenkins to open source, to linters, to Rust, they're all old friends of mine.
 
 In 2025 I had in fact already written half a Jenkins linter: its predecessor, jenkinsfilelint, written in Python and built on existing infrastructure.
 

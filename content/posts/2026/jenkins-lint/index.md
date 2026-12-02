@@ -54,7 +54,7 @@ zizmor 是一个用 Rust 写的静态检查工具，专门查 GitHub Actions 里
 
 ![cpp-linter 在 C/C++ 领域的排名](cpp-linter-ranking.png)
 
-做 DevOps 接触了 hadolint，做开源接触了 zizmor，做 Python 项目接触了 uv 和 ruff，以及 Rust。从 Jenkins 到开源、到 linter、再到 Rust，这条路我几乎都走过一遍。
+做 DevOps 接触了 hadolint，做开源接触了 zizmor，做 Python 项目接触了 uv 和 ruff，以及 Rust。从 Jenkins 到开源、到 linter、再到 Rust，这几样都算是我的老熟人了。
 
 2025 年那会儿，我其实已经写了半个 Jenkins linter，就是它的前身 jenkinsfilelint：Python 写的，靠现有的基础设施做出来的。
 
