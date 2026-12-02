@@ -32,7 +32,7 @@ Still, my [hadolint-pre-commit](https://github.com/shenxianpeng/hadolint-pre-com
 
 With it, people don't have to manage the binary themselves anymore. When upstream releases a new version, I follow, and users only need to pin a version.
 
-Back to Jenkins. jenkins-lint is to Jenkinsfiles what:
+So what about Jenkinsfiles? There really wasn't a tool like this before. Now there is: jenkins-lint. jenkins-lint is to Jenkinsfiles what:
 
 - hadolint is to Dockerfiles
 - zizmor is to GitHub Actions

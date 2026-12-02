@@ -32,7 +32,7 @@ zizmor 是一个用 Rust 写的静态检查工具，专门查 GitHub Actions 里
 
 大家用它，就不用再自己管理二进制文件了。上游一发新版本，我这边就跟上，用户只需要锁定一个版本就好。
 
-好，回到 Jenkins。jenkins-lint 其实就相当于：
+那 Jenkinsfile 呢？以前还真没有这样一个工具。现在有了，就是 jenkins-lint。它们三个的关系就是：
 
 - hadolint 之于 Dockerfile
 - zizmor 之于 GitHub Actions
