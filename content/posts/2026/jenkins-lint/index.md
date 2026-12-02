@@ -12,6 +12,8 @@ authors:
 date: 2026-12-02
 ---
 
+![jenkins-lint 检查一个目录：报出语法错误和安全问题](demo.gif)
+
 提起 zizmor，用过 GitHub Actions 的人应该都知道它，是吧？
 
 zizmor 是一个用 Rust 写的静态检查工具，专门查 GitHub Actions 里的安全问题。它已经是 GitHub Actions 安全检查的事实标准了。所以如果你的 GitHub 仓库还没跑过它，可以挑个心情好的日子试试看。
@@ -96,7 +98,7 @@ uvx jenkins-lint .
 - **老仓库**：第一次跑报几百个也别慌，`--write-baseline` 记下现有问题，之后只拦新的。
 - **在哪都能跑**：pre-commit、GitHub Actions（PR 行内标注、code scanning）、Jenkins 里都行，还有 Docker 镜像和静态二进制。
 - **顺藤摸瓜**：密钥和 PR 里的输入会顺着变量一路追到执行它的 `sh`，报错直接指回这个值是从哪来的。
-- **自动修复**：学的 ruff，每个修复都标明安全还是不安全，`--fix` 只做安全的，`--unsafe-fixes` 才动可能改变行为的。
+- **自动修复**：参考了 ruff，每个修复都标明安全还是不安全，`--fix` 只做安全的，`--unsafe-fixes` 才动可能改变行为的。
 
 速度方面也没得说。以前通过 Jenkins Controller 验证，每个文件都要走一次网络请求，用 Docker 临时起一个 Controller，第一次还得等 20 到 40 秒，现在跑 17,470 个文件、380 万行，单核只要 13 秒。
 

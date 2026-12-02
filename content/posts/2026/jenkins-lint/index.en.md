@@ -12,6 +12,8 @@ authors:
 date: 2026-12-02
 ---
 
+![jenkins-lint checking a directory and reporting syntax errors and security issues](demo.gif)
+
 If you've used GitHub Actions, you've probably heard of zizmor, right?
 
 zizmor is a static analysis tool written in Rust that looks specifically for security problems in GitHub Actions. It has become the de facto standard for security checks on GitHub Actions. So if your GitHub repositories haven't been through it yet, pick a day when you're in a good mood and give it a try.
@@ -97,7 +99,7 @@ Briefly, what it does:
 - **Old repositories**: hundreds of findings on the first run? Don't panic. `--write-baseline` records them, and from then on only new ones fail.
 - **Runs anywhere**: pre-commit, GitHub Actions (pull request annotations, code scanning), and Jenkins itself, plus a Docker image and a static binary.
 - **Follows the value**: secrets and pull request input are followed through variables to the `sh` that runs them, and the finding points back to where the value came from.
-- **Fixes, the ruff way**: every fix is marked safe or unsafe. `--fix` applies the safe ones, and `--unsafe-fixes` also applies the ones that might change behavior.
+- **Fixes, modeled on ruff**: every fix is marked safe or unsafe. `--fix` applies the safe ones, and `--unsafe-fixes` also applies the ones that might change behavior.
 
 Speed is no problem either. Validating through a Jenkins controller used to mean a network round trip per file, and starting a controller in Docker took 20 to 40 seconds the first time. Now 17,470 files, 3.8 million lines, take 13 seconds on one core.
 
