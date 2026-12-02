@@ -356,3 +356,18 @@ figure.home-qrcode { margin-left: auto; margin-right: auto; text-align: center; 
 @media (max-width: 767px) {
   :root, [data-theme="light"], [data-theme="dark"] { --sumi-header-h: 65px; }
 }
+
+/* Jump to year. Sumi already keeps anchors clear of its sticky header
+   (html scroll-padding-top: header + 20px), and custom.css's scroll-margin
+   was sized for Hugo, which has none; the two added up, so a year landed
+   below the line the rail marks from and the year before it lit up. Take
+   Sumi's padding back out so a year lands where it does on the Hugo site. */
+.post-list-year {
+  scroll-margin-top: calc(8rem - var(--sumi-header-h) - 20px);
+}
+
+@media (min-width: 1024px) {
+  .post-list-year {
+    scroll-margin-top: calc(5rem - var(--sumi-header-h) - 20px);
+  }
+}
