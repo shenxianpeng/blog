@@ -62,6 +62,11 @@
       for (var i = 0; i < years.length; i++) {
         if (years[i].getBoundingClientRect().top <= line) id = years[i].id;
       }
+      /* The last years are too short to scroll up to the line: at the
+         bottom of the page, keep the year that was picked. */
+      var hash = location.hash.slice(1);
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2 &&
+          document.getElementById(hash) && document.getElementById(hash).classList.contains('post-list-year')) id = hash;
       var next = nav.querySelector('a[href="#' + id + '"]');
       if (!next || next === current) return;
       if (current) { current.classList.remove('is-current'); current.removeAttribute('aria-current'); }
@@ -73,6 +78,7 @@
       }
     }
     window.addEventListener('scroll', mark, { passive: true });
+    window.addEventListener('hashchange', mark);
     mark();
   })();
 </script>
