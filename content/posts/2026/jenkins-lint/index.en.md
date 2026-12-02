@@ -35,6 +35,26 @@ Back to Jenkins. jenkins-lint is to Jenkinsfiles what:
 - hadolint is to Dockerfiles
 - zizmor is to GitHub Actions
 
+## Why me
+
+My history with Jenkins goes back to 2011. I was at JD.com then, and that was my first time using it. Nothing fancy: Freestyle jobs, configured by clicking around. Back then it wasn't even called Jenkins yet. It was Hudson, and it was renamed later. Plenty of people probably don't know it had an earlier name.
+
+I've used Jenkins ever since, all the way from Freestyle to Pipeline.
+
+Along the way I almost wrote a book about Jenkins. At the time there were only one or two Jenkins books in Chinese. I really wanted to write one, and I even signed a contract with a publisher. But I was too busy. Finishing it would have taken six months to a year, so in the end I told the publisher, on my own, that I couldn't do it for personal reasons. (Signing a contract and then running off: I'm still a little embarrassed about that.)
+
+The book never happened, but I never stopped using Jenkins.
+
+Now, linters. Around 2022 I created the cpp-linter organization. I think it's now the best lint workflow for C/C++ projects. Thousands of open source projects use it, plus more in private repositories that nobody can count. cpp-linter was the first hint that I'd end up building linters.
+
+Later, DevOps work got me into hadolint, open source got me into zizmor, Python projects got me into uv, and then came Rust. From Jenkins to open source, to linters, to Rust, I've walked pretty much the whole road.
+
+In 2025 I had in fact already written half a Jenkins linter: the jenkinsfilelint I'll come back to below, written in Python, built on existing infrastructure, and still needing a Jenkins server.
+
+2026 is different. AI models have become far more capable, and Rust has a natural edge for this kind of tool, so I could think big and actually build it. Put all of that together, and I think I'm the person best placed to do this.
+
+So last month, I did it.
+
 ## Everyone else has one. What about Jenkins?
 
 Jenkins does offer a way to check a Jenkinsfile, but it has to talk to a controller every time. It asks the controller which steps it has, and reports an error when your file doesn't match.
@@ -101,32 +121,12 @@ Briefly, what else it does:
 
 Speed is no problem either: 17,470 files, 3.8 million lines, 13 seconds on one core.
 
-## Why me
+## Finally
 
-My history with Jenkins goes back to 2011. I was at JD.com then, and that was my first time using it. Nothing fancy: Freestyle jobs, configured by clicking around. Back then it wasn't even called Jenkins yet. It was Hudson, and it was renamed later. Plenty of people probably don't know it had an earlier name.
-
-I've used Jenkins ever since, all the way from Freestyle to Pipeline.
-
-Along the way I almost wrote a book about Jenkins. At the time there were only one or two Jenkins books in Chinese. I really wanted to write one, and I even signed a contract with Tsinghua University Press. But I was too busy. Finishing it would have taken six months to a year, so in the end I told the publisher, on my own, that I couldn't do it for personal reasons. (Signing a contract and then running off: I'm still a little embarrassed about that.)
-
-The book never happened, but I never stopped using Jenkins.
-
-Now, linters. Around 2022 I created the cpp-linter organization. I think it's now the best lint workflow for C/C++ projects. Thousands of open source projects use it, plus more in private repositories that nobody can count. cpp-linter was the first hint that I'd end up building linters.
-
-Later, DevOps work got me into hadolint, open source got me into zizmor, Python projects got me into uv, and then came Rust. From Jenkins to open source, to linters, to Rust, I've walked pretty much the whole road.
-
-In 2025 I had in fact already written half a Jenkins linter: the jenkinsfilelint I described above, written in Python, built on existing infrastructure, and still needing a Jenkins server.
-
-2026 is different. AI models have become far more capable, and Rust has a natural edge for this kind of tool, so I could think big and actually build it. Put all of that together, and I think I'm the person best placed to do this.
-
-So last month, I did it.
+There is an English introduction on the [jenkins.io blog](https://www.jenkins.io/blog/2026/11/30/jenkins-lint/), and every rule and option is in the [docs](https://jenkinsci.github.io/jenkins-lint/). If it gets something wrong or misses something, please [open an issue](https://github.com/jenkinsci/jenkins-lint/issues).
 
 From here, I'll keep working on jenkins-lint as a long-time Jenkins user, an open source author, and the author of cpp-linter. I hope it ends up being what I said on X:
 
 > hadolint for Dockerfiles, zizmor for GitHub Actions, and now jenkins-lint for Jenkinsfiles.
-
-## Finally
-
-There is an English introduction on the [jenkins.io blog](https://www.jenkins.io/blog/2026/11/30/jenkins-lint/), and every rule and option is in the [docs](https://jenkinsci.github.io/jenkins-lint/). If it gets something wrong or misses something, please [open an issue](https://github.com/jenkinsci/jenkins-lint/issues).
 
 Go run `jenkins-lint .` and see how many highs your Jenkinsfiles have.
