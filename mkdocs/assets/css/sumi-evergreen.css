@@ -371,3 +371,30 @@ figure.home-qrcode { margin-left: auto; margin-right: auto; text-align: center; 
     scroll-margin-top: calc(5rem - var(--sumi-header-h) - 20px);
   }
 }
+
+/* Reading width (Sumi's page menu, or the - and = keys). Sumi widens its
+   own shell through --sumi-content-w, but the post above is pinned to the
+   Hugo site's measure, so the setting changed nothing. Wide gives the post
+   Sumi's wide measure (62rem), full lets it take the whole window; the
+   :not(#sxp-none) outweighs custom.css's "#single_header ~ footer". The
+   table of contents stays on the right. */
+@media (min-width: 1024px) {
+  html[data-width="wide"] body:has(.sxp-post) { max-width: 110rem; }
+  html[data-width="full"] body:has(.sxp-post) { max-width: none; }
+
+  html[data-width="wide"] .sumi-shell.sumi-shell--no-side:has(.sxp-post) {
+    grid-template-columns: minmax(0, var(--sumi-content-w)) 15rem;
+  }
+  html[data-width="full"] .sumi-shell.sumi-shell--no-side:has(.sxp-post) {
+    grid-template-columns: minmax(0, 1fr) 15rem;
+  }
+
+  html[data-width="wide"] body:not(#sxp-none) .sxp-post :is(.sxp-post-title, .article-content, details, .post-footer, .post-share, .post-related, .sxp-post-end) {
+    width: auto;
+    max-width: var(--sumi-content-w);
+  }
+  html[data-width="full"] body:not(#sxp-none) .sxp-post :is(.sxp-post-title, .article-content, details, .post-footer, .post-share, .post-related, .sxp-post-end) {
+    width: auto;
+    max-width: none;
+  }
+}
