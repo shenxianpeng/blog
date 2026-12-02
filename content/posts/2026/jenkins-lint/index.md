@@ -102,6 +102,30 @@ sh "npm publish --token ${TOKEN}"
 
 速度方面也没得说，17,470 个文件、380 万行，单核 13 秒。
 
+## 为什么是我来做
+
+我跟 Jenkins 的缘分，得从 2011 年算起。那时候我在京东，第一次用它，用法很简单，就是 Freestyle 那种点点鼠标配出来的 job。而且那会儿它还不叫 Jenkins，叫 Hudson，后来才改的名。很多人可能都不知道它还有这么个前身。
+
+之后这些年，我一直在用 Jenkins，从 Freestyle 一路用到 Pipeline。
+
+中间我还差点写了一本 Jenkins 的书。当时国内讲 Jenkins 的书不多，也就一两本，我很想写，连清华大学出版社的合同都签了。后来实在太忙，算了一下，写完得花半年到一年，最后只好单方面跟出版社说，因为个人原因不写了。（合同都签了又跑路，现在想想还有点不好意思）
+
+书没写成，Jenkins 倒是一直没断过。
+
+再说 linter。2022 年左右，我建了 cpp-linter 这个组织。我觉得它现在是 C/C++ 项目里做 lint workflow 最好用的，有数以千计的开源项目在用，还有更多私有仓库里查不到的。cpp-linter 算是我做 linter 最早埋下的伏笔。
+
+后来做 DevOps 接触了 hadolint，做开源接触了 zizmor，做 Python 项目接触了 uv，然后是 Rust。从 Jenkins 到开源、到 linter、再到 Rust，这条路我几乎都走过一遍。
+
+2025 年那会儿，我其实已经写了半个 Jenkins linter，就是前面说的 jenkinsfilelint：Python 写的，靠现成的基础设施，还得连 Jenkins 服务器。
+
+2026 年不一样了。AI 模型的能力大幅提升，Rust 在这类工具上又有天然优势，我可以很大胆地去想，再把它做出来。种种原因加在一起，我觉得我就是最适合干这件事的人。
+
+然后上个月，我就把它干了。
+
+接下来，我会以 Jenkins 老用户、开源作者、cpp-linter 作者这几重身份，继续把 jenkins-lint 做好。我希望它最后就像我在推特上发的那样：
+
+> hadolint for Dockerfiles, zizmor for GitHub Actions, and now jenkins-lint for Jenkinsfiles.
+
 ## 最后
 
 英文介绍发在了 [jenkins.io 博客](https://www.jenkins.io/blog/2026/11/30/jenkins-lint/)上，所有规则和参数在[文档](https://jenkinsci.github.io/jenkins-lint/)里。查错了或者漏了，欢迎[提 issue](https://github.com/jenkinsci/jenkins-lint/issues)。
