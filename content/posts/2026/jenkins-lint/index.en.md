@@ -59,6 +59,10 @@ In 2025 I had in fact already written half a Jenkins linter: its predecessor, je
 
 2026 is different. AI models have become far more capable, and Rust has a natural performance edge for tooling, so I could think big: no JVM, no reliance on the stalled Jenkinsfile Runner project, start from zero and build Jenkins its own zizmor with no baggage. Put all of that together, and I did it: jenkins-lint 2.0 is out.
 
+One more thing: I also made an artwork for jenkins-lint, and it's now on the Jenkins [artwork page](https://www.jenkins.io/artwork/#jenkins-lint). "Lint" is the fluff on your clothes, so the Jenkins butler is holding a lint roller.
+
+![The jenkins-lint artwork: the Jenkins butler holding a lint roller](jenkins-lint-artwork.png)
+
 So what does jenkins-lint 2.0 actually do?
 
 Mostly static checks for Jenkinsfiles, including security checks. Security used to get even less attention. If Groovy interpolation passes a secret to `sh`, Jenkins only warns that it's insecure in the build log, once the build is already running. After the warning, life goes on, and few people go back to fix it.

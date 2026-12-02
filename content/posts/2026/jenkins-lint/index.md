@@ -58,6 +58,10 @@ zizmor 是一个用 Rust 写的静态检查工具，专门查 GitHub Actions 里
 
 2026 年不一样了。AI 模型的能力大幅提升，Rust 在工具领域又有天然的性能优势，我可以很大胆地去想：不依赖 JVM，也不依赖已经停更的 Jenkinsfile Runner 项目，自己从 0 开始，没有历史包袱地打造 Jenkins 自己的 zizmor。种种原因加在一起，我就把这件事干了，正式发布了 jenkins-lint 2.0。
 
+对了，我还给 jenkins-lint 做了一个 artwork，已经收进了 Jenkins 官网的 [artwork 页面](https://www.jenkins.io/artwork/#jenkins-lint)。lint 在英文里本来就有衣服上的绒毛的意思，所以 Jenkins 管家手里拿的是一个粘毛滚筒。
+
+![jenkins-lint 的 artwork：Jenkins 管家拿着粘毛滚筒](jenkins-lint-artwork.png)
+
 那么 jenkins-lint 2.0 到底能干什么？
 
 基本就是 Jenkinsfile 的静态检查，也包括安全检查。安全这块以前更是没人管，比如 Groovy 插值把密钥传给了 `sh`，Jenkins 要等构建跑起来，才在日志里提醒一句不安全。提醒完也就过去了，很少有人回头去改。
