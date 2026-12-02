@@ -14,21 +14,21 @@ date: 2026-12-02
 
 If you've used GitHub Actions, you've probably heard of zizmor, right?
 
-zizmor is a static analysis tool written in Rust that looks specifically for security problems in GitHub Actions. It has become the de facto standard for static checks on GitHub Actions. So if your GitHub repositories haven't been through it yet, pick a day when you're in a good mood and give it a try.
+zizmor is a static analysis tool written in Rust that looks specifically for security problems in GitHub Actions. It has become the de facto standard for security checks on GitHub Actions. So if your GitHub repositories haven't been through it yet, pick a day when you're in a good mood and give it a try.
 
 Another example: hadolint. Anyone who has written a Dockerfile knows it. It's pretty much the de facto standard for linting Dockerfiles too. Docker later shipped its own checks (`docker build --check`), but maybe because hadolint came first, it had already won users' minds.
 
-As for me, I rarely use Docker's own checks. hadolint is already in a lot of my repositories that have Dockerfiles, and I can't be bothered to switch. Besides, I'm not a big fan of how Docker's checks are ignored inside the Dockerfile, like this:
+As for me, I rarely use Docker's own checks. hadolint is already in a lot of my repositories that have Dockerfiles, and I can't be bothered to switch. Besides, I'm not a big fan of how Docker's checks are ignored inside the Dockerfile: you can only skip a check for the whole file at the top, not line by line as with hadolint, like this:
 
 ```dockerfile
 # check=skip=JSONArgsRecommended,StageNameCasing
 ```
 
-Also, hadolint is written in Haskell and ships as a static binary, so it's awkward to set up in CI, especially in pre-commit. The official hooks leave two options: use Docker, or install it yourself first.
+Also, hadolint is written in Haskell and ships as a static binary, so it's awkward to use in pre-commit. The official hooks leave two options: use Docker, or install it yourself first.
 
 That's unfriendly to users, and the [issue](https://github.com/hadolint/hadolint/issues/886) about it sat open in the official repository for three years. I eventually packaged it as a Python package, which solved the problem. I also offered to contribute it upstream, but so far they haven't said yes.
 
-Still, my [hadolint-pre-commit](https://github.com/shenxianpeng/hadolint-pre-commit) has more or less become hadolint's default pre-commit hook. The downloads say it: [hadolint-py](https://pypi.org/project/hadolint-py/) was downloaded more than 180,000 times last month. (Upstream didn't take it, but users did.)
+Still, my [hadolint-pre-commit](https://github.com/shenxianpeng/hadolint-pre-commit) is what a lot of people use to run hadolint in pre-commit. The downloads say it: [hadolint-py](https://pypi.org/project/hadolint-py/) was downloaded more than 180,000 times last month. (Upstream didn't take it, but users did.)
 
 With it, people don't have to manage the binary themselves anymore. When upstream releases a new version, I follow, and users only need to pin a version.
 
@@ -39,7 +39,7 @@ Back to Jenkins. jenkins-lint is to Jenkinsfiles what:
 
 ## Why me
 
-My history with Jenkins goes back to 2011. I was at JD.com then, and that was my first time using it. Nothing fancy: Freestyle jobs, configured by clicking around. Back then it wasn't even called Jenkins yet. It was Hudson, and it was renamed later. Some of the younger folks may not know it had an earlier name.
+My history with Jenkins goes back to 2011. That was my first time using it. Nothing fancy: Freestyle jobs, configured by clicking around. Back then it wasn't even called Jenkins yet. It was Hudson, and it was renamed later. Some of the younger folks may not know it had an earlier name.
 
 I've used Jenkins ever since, from Freestyle to Pipeline, and then to Shared Libraries.
 
@@ -65,11 +65,11 @@ One more thing: I also made an artwork for jenkins-lint, and it's now on the Jen
 
 So what does jenkins-lint 2.0 actually do?
 
-Mostly static checks for Jenkinsfiles, including security checks. Security used to get even less attention. If Groovy interpolation passes a secret to `sh`, Jenkins only warns that it's insecure in the build log, once the build is already running. After the warning, life goes on, and few people go back to fix it.
+Mostly static checks for Jenkinsfiles, including security checks. Security used to get even less attention before commit. If Groovy interpolation passes a secret to `sh`, Jenkins only warns that it's insecure in the build log, once the build is already running. After the warning, life goes on, and few people go back to fix it.
 
 ## 2.0: starting over
 
-In 2.0 I dropped both of 1.x's defaults: it no longer connects to a controller by default, and Docker support is gone. From 2.0 on, checking no longer needs Docker, and I've given up on Jenkinsfile Runner for good.
+In 2.0 I dropped both of 1.x's defaults (connecting to your own controller, or starting one in Docker): it no longer connects to a controller by default, and Docker support is gone. From 2.0 on, checking no longer needs Docker, and I've given up on Jenkinsfile Runner for good.
 
 2.0 checks offline by default, and connecting to a controller is an option (`--remote`). (Maybe in 3.0 I'll drop `--remote` too and make it a pure static checker.)
 
@@ -85,7 +85,7 @@ Simple. In any project with a Jenkinsfile or other Pipeline files, run:
 uvx jenkins-lint .
 ```
 
-and you'll see whether your pipelines follow best practices.
+and you'll see whether your Pipelines have syntax errors or security problems.
 
 ## What it checks
 
@@ -95,9 +95,11 @@ Briefly, what it does:
 - **Security**: branch name and pull request title injection, secret interpolation, steps that run on the controller, unpinned shared libraries and images, and `input` that anyone may approve: 6 rules in all.
 - **Step parameters**: since 2.2, give it your `plugins.txt` or a step list exported from Jenkins, and it catches typos like `junit testResultz:` offline.
 - **Old repositories**: hundreds of findings on the first run? Don't panic. `--write-baseline` records them, and from then on only new ones fail.
-- **Runs anywhere**: pre-commit, GitHub Actions, and Jenkins itself.
+- **Runs anywhere**: pre-commit, GitHub Actions (pull request annotations, code scanning), and Jenkins itself, plus a Docker image and a static binary.
+- **Follows the value**: secrets and pull request input are followed through variables to the `sh` that runs them, and the finding points back to where the value came from.
+- **Fixes, the ruff way**: every fix is marked safe or unsafe. `--fix` applies the safe ones, and `--unsafe-fixes` also applies the ones that might change behavior.
 
-Speed is no problem either. Validating one file through a Jenkins controller used to take a few seconds. Now 17,470 files, 3.8 million lines, take 13 seconds on one core.
+Speed is no problem either. Validating through a Jenkins controller used to mean a network round trip per file, and starting a controller in Docker took 20 to 40 seconds the first time. Now 17,470 files, 3.8 million lines, take 13 seconds on one core.
 
 ## Finally
 
