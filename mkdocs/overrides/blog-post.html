@@ -77,19 +77,20 @@
   </aside>
   {%- endif %}
   {#- The links and their order come from Sumi (`theme.share` in mkdocs.yml),
-      drawn as the Hugo site's text line: same names, same addresses. -#}
+      drawn as the Hugo site's share line (layouts/partials/sharing-links.html):
+      same names, addresses, icons and markup. -#}
   <section class="post-share">
     <span class="post-share-label">{{ '分享' if zh else 'Share' }}</span>
     {%- for s in sumi.share %}
+    {%- set icon = share_icon('x' if s.id == 'twitter' else s.id) %}
     {%- if s.id == 'copy' %}
-    <a href="{{ s.href | e }}" role="button" data-share="copy" data-copied="{{ '已复制' if zh else 'Copied' }}">{{ s.name }}</a>
-    {%- elif s.id == 'email' %}
-    <a href="{{ s.href | e }}" data-share="email">{{ s.name }}</a>
+    <a href="{{ s.href | e }}" role="button" class="post-share-copy" data-share="copy" data-copied="{{ '已复制' if zh else 'Copied' }}"><span class="post-share-icon">{{ icon }}</span><span class="post-share-icon post-share-icon-done">{{ share_icon('copied') }}</span><span class="post-share-name" aria-live="polite">{{ s.name }}</span></a>
     {%- else %}
-    <a target="_blank" rel="noopener" href="{{ s.href | e }}" data-share="{{ s.id }}">{{ s.name }}</a>
+    {%- set label = ('通过电子邮件发送' if zh else 'Send via email') if s.id == 'email' else (('分享到 ' if zh else 'Share on ') ~ s.name) %}
+    <a{% if s.id != 'email' %} target="_blank" rel="noopener"{% endif %} href="{{ s.href | e }}" data-share="{{ s.id }}" aria-label="{{ label }}" title="{{ label }}">{% if icon %}<span class="post-share-icon">{{ icon }}</span>{% else %}{{ s.name }}{% endif %}</a>
     {%- endif %}
     {%- endfor %}
-    {%- if page.edit_url %}<a class="post-share-edit" target="_blank" rel="noopener noreferrer" href="{{ page.edit_url }}">{{ '编辑本页' if zh else 'Edit this page' }}</a>{% endif %}
+    {%- if page.edit_url %}<a class="post-share-edit" target="_blank" rel="noopener noreferrer" href="{{ page.edit_url }}"><span class="post-share-icon">{{ share_icon('edit') }}</span><span>{{ '编辑本页' if zh else 'Edit this page' }}</span></a>{% endif %}
   </section>
   {%- if blog.related %}
   <section class="post-related">

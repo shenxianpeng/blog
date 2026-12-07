@@ -67,6 +67,7 @@ search:
 
 sharing:
   label: "Share"
+  share_on: "Share on {{ . }}"
   name_email: "Email"
   name_weibo: "Weibo"
   copy_link: "Copy link"

@@ -57,6 +57,7 @@ search:
 
 sharing:
   label: "分享"
+  share_on: "分享到 {{ . }}"
   name_email: "邮件"
   email: "通过电子邮件发送"
   facebook: "分享到 Facebook"

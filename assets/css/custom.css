@@ -3157,15 +3157,6 @@ body:not(:has(.home)) #main-content {
   border-top: 1px solid rgb(var(--color-neutral-200));
 }
 
-.post-share-edit {
-  margin-left: auto;
-}
-
-.post-share a.post-share-edit {
-  font-weight: 400;
-  color: rgb(var(--color-neutral-500));
-}
-
 .post-related {
   margin-top: 3rem;
 }
@@ -3181,25 +3172,91 @@ body:not(:has(.home)) #main-content {
 .post-share {
   display: flex;
   flex-wrap: wrap;
-  /* Eight share links fit one line of the English measure at 0.75rem. */
-  gap: 0.25rem 0.75rem;
-  margin-top: 2rem;
-  font-size: 0.9375rem;
+  align-items: center;
+  /* Seven 2.5rem circles and the Copy link pill fit one line of the
+     English measure at 0.5rem; on a phone the pill wraps to the next. */
+  gap: 0.5rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(var(--color-neutral-200));
+  font-size: 0.875rem;
 }
 
 .post-share-label {
+  flex-basis: 100%;
+  margin-bottom: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: rgb(var(--color-neutral-500));
 }
 
-.post-share a {
-  font-weight: 600;
-  color: rgb(var(--color-primary-600));
+.post-share a[data-share] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid rgb(var(--color-neutral-200));
+  border-radius: 999px;
+  color: rgb(var(--color-neutral-600));
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+}
+
+.post-share a.post-share-copy {
+  padding: 0 1rem 0 0.85rem;
+}
+
+.post-share-icon {
+  display: inline-flex;
+}
+
+.post-share-icon svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.post-share a[data-share]:is(:hover, :focus-visible),
+.post-share a.post-share-copy.is-copied {
+  color: rgb(var(--color-primary-700));
+  border-color: rgb(var(--color-primary-300));
+  background: rgb(var(--color-primary-50));
+}
+
+.post-share a[data-share]:focus-visible {
+  outline: 2px solid rgb(var(--color-primary-600));
+  outline-offset: 2px;
+}
+
+.post-share-icon-done,
+.post-share-copy.is-copied .post-share-icon:not(.post-share-icon-done) {
+  display: none;
+}
+
+.post-share-copy.is-copied .post-share-icon-done {
+  display: inline-flex;
+}
+
+.post-share a.post-share-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+  color: rgb(var(--color-neutral-500));
   text-decoration: none;
 }
 
-.post-share a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.post-share a.post-share-edit:hover {
+  color: rgb(var(--color-primary-700));
+}
+
+.post-share-edit .post-share-icon svg {
+  width: 0.9rem;
+  height: 0.9rem;
 }
 
 @media (max-width: 767px) {
@@ -3237,7 +3294,7 @@ body:not(:has(.home)) #main-content {
   color: rgb(var(--color-neutral-300));
 }
 
-.dark :is(.post-list-years a, .post-share-label) {
+.dark :is(.post-list-years a, .post-share-label, .post-share a.post-share-edit) {
   color: rgb(var(--color-neutral-400));
 }
 
@@ -3276,7 +3333,7 @@ body:not(:has(.home)) #main-content {
   color: rgb(var(--color-neutral-400));
 }
 
-.dark :is(.post-list-years a:hover, .projects-stage-name, .post-share a) {
+.dark :is(.post-list-years a:hover, .projects-stage-name, .post-share a.post-share-edit:hover) {
   color: rgb(var(--color-primary-400));
 }
 
@@ -3296,8 +3353,24 @@ body:not(:has(.home)) #main-content {
   background: none;
 }
 
-.dark :is(.post-series-label, .post-series-more, .post-series-part, .post-share a.post-share-edit) {
+.dark :is(.post-series-label, .post-series-more, .post-series-part) {
   color: rgb(var(--color-neutral-400));
+}
+
+.dark .post-share {
+  border-top-color: rgb(var(--color-neutral-700));
+}
+
+.dark .post-share a[data-share] {
+  border-color: rgb(var(--color-neutral-700));
+  color: rgb(var(--color-neutral-300));
+}
+
+.dark .post-share a[data-share]:is(:hover, :focus-visible),
+.dark .post-share a.post-share-copy.is-copied {
+  color: rgb(var(--color-primary-300));
+  border-color: rgb(var(--color-primary-600));
+  background: rgba(var(--color-primary-900), 0.5);
 }
 
 .dark :is(.post-meta-tags a, .post-series-list a) {

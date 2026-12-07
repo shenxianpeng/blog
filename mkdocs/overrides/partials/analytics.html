@@ -80,10 +80,18 @@
 
     function copyLink(a) {
       var url = a.getAttribute('href');
+      // Only the name changes: the button also holds its icons, and the
+      // copied state swaps the link icon for a tick (.is-copied in CSS).
       var done = function () {
-        var label = a.textContent;
-        a.textContent = a.getAttribute('data-copied') || label;
-        setTimeout(function () { a.textContent = label; }, 1600);
+        var name = a.querySelector('.post-share-name') || a;
+        var label = a._label || (a._label = name.textContent);
+        clearTimeout(a._copiedTimer);
+        name.textContent = a.getAttribute('data-copied') || label;
+        a.classList.add('is-copied');
+        a._copiedTimer = setTimeout(function () {
+          name.textContent = label;
+          a.classList.remove('is-copied');
+        }, 1600);
       };
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(url).then(done, function () {});
