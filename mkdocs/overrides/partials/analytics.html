@@ -2,7 +2,8 @@
     and extend-footer.html; AGENTS.md, "Analytics"):
     - only from the production host, as Hugo sent it only from production builds;
     - traffic_type "internal" after ?internal=1, webdriver on every hit;
-    - project_click and follow_click from link clicks. -#}
+    - project_click, follow_click and share (the share line) from link clicks;
+    - "Copy link" in the share line copies the address instead of following it. -#}
 {%- set ga = config.extra.google_analytics %}
 {%- if ga %}
 <script>
@@ -77,10 +78,38 @@
       return 'other';
     }
 
+    function copyLink(a) {
+      var url = a.getAttribute('href');
+      var done = function () {
+        var label = a.textContent;
+        a.textContent = a.getAttribute('data-copied') || label;
+        setTimeout(function () { a.textContent = label; }, 1600);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(url).then(done, function () {});
+        return;
+      }
+      var ta = document.createElement('textarea');
+      ta.value = url; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { if (document.execCommand('copy')) done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
     document.addEventListener('click', function (event) {
-      if (typeof window.gtag !== 'function' || !event.target.closest) return;
+      if (!event.target.closest) return;
       var a = event.target.closest('a[href]');
       if (!a) return;
+      var shared = a.closest('.post-share') && a.getAttribute('data-share');
+      if (shared === 'copy') {
+        event.preventDefault();
+        copyLink(a);
+      }
+      if (typeof window.gtag !== 'function') return;
+      if (shared) {
+        window.gtag('event', 'share', { method: shared, content_type: 'article', item_id: location.pathname });
+        return;
+      }
       var url;
       try { url = new URL(a.getAttribute('href'), location.href); } catch (e) { return; }
       var project = a.getAttribute('data-ga-project') || projectOf(url);
