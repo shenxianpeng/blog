@@ -76,14 +76,19 @@
     </section>
   </aside>
   {%- endif %}
-  {%- set share = page.canonical_url | urlencode %}
-  {%- set title = page.title | urlencode %}
+  {#- The links and their order come from Sumi (`theme.share` in mkdocs.yml),
+      drawn as the Hugo site's text line: same names, same addresses. -#}
   <section class="post-share">
     <span class="post-share-label">{{ '分享' if zh else 'Share' }}</span>
-    <a target="_blank" rel="noopener" href="https://x.com/intent/tweet/?text={{ title }}&url={{ share }}">X</a>
-    <a target="_blank" rel="noopener" href="https://www.linkedin.com/shareArticle?mini=true&url={{ share }}&title={{ title }}">LinkedIn</a>
-    <a target="_blank" rel="noopener" href="https://t.me/share/url?url={{ share }}&text={{ title }}">Telegram</a>
-    <a target="_blank" rel="noopener" href="mailto:?body={{ share }}&subject={{ title }}">{{ '邮件' if zh else 'Email' }}</a>
+    {%- for s in sumi.share %}
+    {%- if s.id == 'copy' %}
+    <a href="{{ s.href | e }}" role="button" data-share="copy" data-copied="{{ '已复制' if zh else 'Copied' }}">{{ s.name }}</a>
+    {%- elif s.id == 'email' %}
+    <a href="{{ s.href | e }}" data-share="email">{{ s.name }}</a>
+    {%- else %}
+    <a target="_blank" rel="noopener" href="{{ s.href | e }}" data-share="{{ s.id }}">{{ s.name }}</a>
+    {%- endif %}
+    {%- endfor %}
     {%- if page.edit_url %}<a class="post-share-edit" target="_blank" rel="noopener noreferrer" href="{{ page.edit_url }}">{{ '编辑本页' if zh else 'Edit this page' }}</a>{% endif %}
   </section>
   {%- if blog.related %}

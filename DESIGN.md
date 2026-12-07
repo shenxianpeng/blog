@@ -236,7 +236,10 @@ links; the WeChat QR code on Chinese pages), within the article's measure.
 Styles `.post-footer-*` in `custom.css`.
 
 Then, in the same measure (37rem in English, 40.25rem in Chinese): one line
-of share links as text (`layouts/partials/sharing-links.html`), "Related" as
+of share links as text (`layouts/partials/sharing-links.html`: X, LinkedIn,
+Bluesky, Mastodon, Hacker News, Reddit, Email and Copy link, in
+`sharingLinks` in `params.toml`; 0.75rem apart so they fit one line, with
+"Edit this page" on the next), "Related" as
 three ruled rows of date and title (`layouts/partials/related.html`: the six
 best matches by tag, newest three), and the previous/next links. Styles
 `.post-related`, `.post-share` in `custom.css`.

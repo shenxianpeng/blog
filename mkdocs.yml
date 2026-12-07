@@ -56,6 +56,9 @@ theme:
   credit: false
   hide: [sidebar, breadcrumbs]
   navigation_tabs: false
+  # The share line under posts, in mkdocs/overrides/blog-post.html; the same
+  # list as sharingLinks in config/_default/params.toml for the Hugo build.
+  share: [x, linkedin, bluesky, mastodon, hackernews, reddit, email, copy]
   header_links:
     - {text: Posts, link: posts/}
     - {text: Projects, link: portfolio/}

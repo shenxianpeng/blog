@@ -32,7 +32,8 @@
   "keywords": page.meta.tags or []
 }] | tojson }}</script>
 {%- endif %}
-{%- include "partials/analytics.html" %}
+{#- partials/analytics.html (GA4) comes from Sumi's own `analytics` block in
+    base.html; including it here too sent every page view and click twice. -#}
 {%- if config.extra.rss %}<link rel="alternate" type="application/rss+xml" href="{{ 'index.xml' | url }}" title="{{ config.site_name | e }}">{% endif %}
 <script>
   /* custom.css styles the dark appearance with Blowfish's `.dark` class on
