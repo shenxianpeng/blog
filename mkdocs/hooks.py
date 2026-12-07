@@ -170,6 +170,14 @@ def on_env(env, config, files):
         return Markup(re.sub(r'\A<p>(.*)</p>\Z', r'\1', out, flags=re.S))
 
     env.filters['markdownify'] = markdownify
+
+    def share_icon(name):
+        # The Hugo build's share icons (assets/icons/share/), for the share
+        # line in blog-post.html; empty if a site has none.
+        f = ROOT / 'assets' / 'icons' / 'share' / f'{name}.svg'
+        return Markup(f.read_text(encoding='utf-8').strip()) if f.is_file() else ''
+
+    env.globals['share_icon'] = share_icon
     return env
 
 
