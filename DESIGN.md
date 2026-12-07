@@ -235,11 +235,19 @@ home tiles' white surface and shadow at a smaller radius) and "Follow" (text
 links; the WeChat QR code on Chinese pages), within the article's measure.
 Styles `.post-footer-*` in `custom.css`.
 
-Then, in the same measure (37rem in English, 40.25rem in Chinese): one line
-of share links as text (`layouts/partials/sharing-links.html`: X, LinkedIn,
-Bluesky, Mastodon, Hacker News, Reddit, Email and Copy link, in
-`sharingLinks` in `params.toml`; 0.75rem apart so they fit one line, with
-"Edit this page" on the next), "Related" as
+Then, in the same measure (37rem in English, 40.25rem in Chinese): the
+share line (`layouts/partials/sharing-links.html`: X, LinkedIn, Bluesky,
+Mastodon, Hacker News, Reddit, Email and Copy link, in `sharingLinks` in
+`params.toml`). A 1px rule above it and a 12px uppercase "Share" label,
+600, letter-spaced, in the muted colour; then one 40px circle per site
+(1px rule-coloured border, its brand mark at 17px in the body grey,
+`assets/icons/share/`: Simple Icons, CC0), 0.5rem apart, each named in
+`aria-label` and `title`. Copy link is a pill of the same height with a
+link icon and its name; once copied it shows a tick and "Copied" for 1.6s.
+Hover, focus and the copied state tint the button: accent-50 ground,
+accent-300 border, accent-700 mark. "Edit this page" closes the line at
+its right end, 14px muted text with a pencil. On a phone the pill and
+"Edit this page" wrap to a second line. No emoji. Then "Related" as
 three ruled rows of date and title (`layouts/partials/related.html`: the six
 best matches by tag, newest three), and the previous/next links. Styles
 `.post-related`, `.post-share` in `custom.css`.

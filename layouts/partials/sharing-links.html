@@ -3,9 +3,16 @@
   single.html calls this right after the article body and author box, which
   is where the post footer (layouts/partials/post-footer.html) belongs; the
   theme has no hook of its own there. The share links follow it as one line
-  of text links in the article's measure, like "Follow"; the theme drew grey
-  icon squares centred under a wider column. "Edit this page" closes that
-  line, at its right end.
+  of round icon buttons in the article's measure, under a rule and a small
+  "Share" label; the theme drew grey icon squares centred under a wider
+  column, and text links (until 2026-12) did not read as buttons. Copy link
+  is a pill with its name. "Edit this page" closes that line, at its right
+  end. Each button names its site in aria-label and title.
+
+  Icons: assets/icons/share/<id>.svg. Brand marks are from Simple Icons
+  (CC0 1.0; LinkedIn from its v10.0.0, the last that ships it); email,
+  copy, copied and edit are 1.8px strokes drawn for this site. The SVGs use
+  currentColor, so the CSS colours them.
 
   Which links, in order: `sharingLinks` in config/_default/params.toml (or a
   post's front matter). The addresses are here rather than in the theme's
@@ -41,12 +48,23 @@
     {{- range . }}
       {{- $id := . }}
       {{- with index $targets $id }}
+        {{- $name := index . 0 }}
+        {{- $icon := "" }}
+        {{- with resources.Get (printf "icons/share/%s.svg" (cond (eq $id "twitter") "x" $id)) }}
+          {{- $icon = .Content | safeHTML }}
+        {{- end }}
         {{- if eq $id "copy" }}
-        <a href="{{ index . 1 }}" role="button" data-share="copy" data-copied="{{ i18n "sharing.copied" }}">{{ index . 0 }}</a>
-        {{- else if eq $id "email" }}
-        <a href="{{ index . 1 | safeURL }}" data-share="email">{{ index . 0 }}</a>
+        <a href="{{ index . 1 }}" role="button" class="post-share-copy" data-share="copy" data-copied="{{ i18n "sharing.copied" }}">
+          <span class="post-share-icon">{{ $icon }}</span>
+          {{- with resources.Get "icons/share/copied.svg" }}<span class="post-share-icon post-share-icon-done">{{ .Content | safeHTML }}</span>{{ end }}
+          <span class="post-share-name" aria-live="polite">{{ $name }}</span>
+        </a>
         {{- else }}
-        <a target="_blank" rel="noopener" href="{{ index . 1 | safeURL }}" data-share="{{ $id }}">{{ index . 0 }}</a>
+        {{- $label := i18n "sharing.share_on" $name }}
+        {{- if eq $id "email" }}{{ $label = i18n "sharing.email" }}{{ end }}
+        <a{{ if ne $id "email" }} target="_blank" rel="noopener"{{ end }} href="{{ index . 1 | safeURL }}" data-share="{{ $id }}" aria-label="{{ $label }}" title="{{ $label }}">
+          {{- if $icon }}<span class="post-share-icon">{{ $icon }}</span>{{ else }}{{ $name }}{{ end -}}
+        </a>
         {{- end }}
       {{- end }}
     {{- end }}
@@ -57,7 +75,10 @@
       {{- if $.Params.editAppendPath | default (site.Params.article.editAppendPath | default false) }}
         {{- $edit = printf "%s/%s" (strings.TrimSuffix "/" $edit) (path.Join $.File.Path) }}
       {{- end }}
-      <a class="post-share-edit" target="_blank" rel="noopener noreferrer" href="{{ $edit }}">{{ i18n "article.edit_page" }}</a>
+      <a class="post-share-edit" target="_blank" rel="noopener noreferrer" href="{{ $edit }}">
+        {{- with resources.Get "icons/share/edit.svg" }}<span class="post-share-icon">{{ .Content | safeHTML }}</span>{{ end -}}
+        <span>{{ i18n "article.edit_page" }}</span>
+      </a>
     {{- end }}
   </section>
 {{ end }}

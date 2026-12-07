@@ -57,6 +57,7 @@ search:
 
 sharing:
   label: "分享"
+  share_on: "分享到 {{ . }}"
   name_email: "邮件"
   name_weibo: "微博"
   copy_link: "复制链接"
