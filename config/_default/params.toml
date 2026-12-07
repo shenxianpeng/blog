@@ -88,7 +88,7 @@ fingerprintAlgorithm = "sha512" # Valid values are "sha512" (default), "sha384",
   showTaxonomies = true
   showAuthorsBadges = false
   showWordCount = false
-  sharingLinks = [ "twitter", "linkedin", "telegram", "email" ]
+  sharingLinks = [ "x", "linkedin", "bluesky", "mastodon", "hackernews", "reddit", "email", "copy" ]
   showZenMode = false
   showComments = true
 

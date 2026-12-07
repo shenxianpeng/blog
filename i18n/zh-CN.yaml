@@ -58,6 +58,9 @@ search:
 sharing:
   label: "分享"
   name_email: "邮件"
+  name_weibo: "微博"
+  copy_link: "复制链接"
+  copied: "已复制"
   email: "通过电子邮件发送"
   facebook: "分享到 Facebook"
   line: "分享到 LINE"

@@ -6,17 +6,48 @@
   of text links in the article's measure, like "Follow"; the theme drew grey
   icon squares centred under a wider column. "Edit this page" closes that
   line, at its right end.
+
+  Which links, in order: `sharingLinks` in config/_default/params.toml (or a
+  post's front matter). The addresses are here rather than in the theme's
+  data/sharing.json, which has no Mastodon, Hacker News or copy link. They
+  match the names and addresses of the Sumi theme's `theme.share`, which the
+  MkDocs build uses. "copy" copies the address (WeChat, Slack, Discord);
+  layouts/partials/extend-footer.html does that and reports `share` events.
 */ -}}
 {{ partial "post-footer.html" . }}
 {{ with .Params.sharingLinks | default (.Site.Params.article.sharingLinks | default false) }}
-  {{ $links := hugo.Data.sharing }}
-  {{ $names := dict "twitter" "X" "linkedin" "LinkedIn" "telegram" "Telegram" "facebook" "Facebook" "reddit" "Reddit" "bluesky" "Bluesky" "whatsapp" "WhatsApp" "line" "LINE" "pinterest" "Pinterest" "email" (i18n "sharing.name_email") }}
+  {{- $u := urlquery $.Permalink }}
+  {{- $t := replace (urlquery $.Title) "+" "%20" }}
+  {{- $text := replace (urlquery (printf "%s %s" $.Title $.Permalink)) "+" "%20" }}
+  {{- $x := slice "X" (printf "https://x.com/intent/post?text=%s&url=%s" $t $u) }}
+  {{- $targets := dict
+    "x" $x
+    "twitter" $x
+    "bluesky" (slice "Bluesky" (printf "https://bsky.app/intent/compose?text=%s" $text))
+    "mastodon" (slice "Mastodon" (printf "https://share.joinmastodon.org/#text=%s" $text))
+    "threads" (slice "Threads" (printf "https://www.threads.com/intent/post?text=%s&url=%s" $t $u))
+    "linkedin" (slice "LinkedIn" (printf "https://www.linkedin.com/sharing/share-offsite/?url=%s" $u))
+    "facebook" (slice "Facebook" (printf "https://www.facebook.com/sharer/sharer.php?u=%s" $u))
+    "reddit" (slice "Reddit" (printf "https://www.reddit.com/submit?url=%s&title=%s" $u $t))
+    "hackernews" (slice "Hacker News" (printf "https://news.ycombinator.com/submitlink?u=%s&t=%s" $u $t))
+    "telegram" (slice "Telegram" (printf "https://t.me/share/url?url=%s&text=%s" $u $t))
+    "whatsapp" (slice "WhatsApp" (printf "https://wa.me/?text=%s" $text))
+    "weibo" (slice (i18n "sharing.name_weibo") (printf "https://service.weibo.com/share/share.php?url=%s&title=%s" $u $t))
+    "email" (slice (i18n "sharing.name_email") (printf "mailto:?subject=%s&body=%s" $t $u))
+    "copy" (slice (i18n "sharing.copy_link") $.Permalink)
+  }}
   <section class="post-share">
     <span class="post-share-label">{{ i18n "sharing.label" }}</span>
     {{- range . }}
       {{- $id := . }}
-      {{- with index $links . }}
-        <a target="_blank" rel="noopener" href="{{ printf .url $.Permalink $.Title | safeURL }}" title="{{ i18n .title }}">{{ index $names $id | default $id }}</a>
+      {{- with index $targets $id }}
+        {{- if eq $id "copy" }}
+        <a href="{{ index . 1 }}" role="button" data-share="copy" data-copied="{{ i18n "sharing.copied" }}">{{ index . 0 }}</a>
+        {{- else if eq $id "email" }}
+        <a href="{{ index . 1 | safeURL }}" data-share="email">{{ index . 0 }}</a>
+        {{- else }}
+        <a target="_blank" rel="noopener" href="{{ index . 1 | safeURL }}" data-share="{{ $id }}">{{ index . 0 }}</a>
+        {{- end }}
       {{- end }}
     {{- end }}
     {{- /* "Edit this page", which the theme drew as an icon beside the date.

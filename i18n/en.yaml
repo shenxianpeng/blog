@@ -68,6 +68,9 @@ search:
 sharing:
   label: "Share"
   name_email: "Email"
+  name_weibo: "Weibo"
+  copy_link: "Copy link"
+  copied: "Copied"
   email: "Send via email"
   facebook: "Share on Facebook"
   line: "Share on LINE"

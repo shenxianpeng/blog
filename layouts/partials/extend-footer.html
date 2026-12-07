@@ -7,6 +7,13 @@
                  placement, link_url
   follow_click   method: rss | github | x | email, or data-ga-follow
                  placement, link_url
+  share          method: data-share of a link in the share line (x,
+                 linkedin, bluesky, mastodon, hackernews, reddit, email,
+                 copy), content_type "article", item_id: the page's path.
+                 GA4's recommended event, so it shows in the share reports.
+
+  "Copy link" in the share line (layouts/partials/sharing-links.html)
+  copies the page's address instead of following it, also without gtag.
 
   placement is the nearest data-ga-placement (the post footer sets
   "post_footer", the headers of About and the résumé "about" and "resume"), else where the link sits: home, portfolio, post_body,
@@ -64,10 +71,38 @@
       return 'other';
     }
 
+    function copyLink(a) {
+      var url = a.getAttribute('href');
+      var done = function () {
+        var label = a.textContent;
+        a.textContent = a.getAttribute('data-copied') || label;
+        setTimeout(function () { a.textContent = label; }, 1600);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(url).then(done, function () {});
+        return;
+      }
+      var ta = document.createElement('textarea');
+      ta.value = url; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { if (document.execCommand('copy')) done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
     document.addEventListener('click', function (event) {
-      if (typeof window.gtag !== 'function' || !event.target.closest) return;
+      if (!event.target.closest) return;
       var a = event.target.closest('a[href]');
       if (!a) return;
+      var shared = a.closest('.post-share') && a.getAttribute('data-share');
+      if (shared === 'copy') {
+        event.preventDefault();
+        copyLink(a);
+      }
+      if (typeof window.gtag !== 'function') return;
+      if (shared) {
+        window.gtag('event', 'share', { method: shared, content_type: 'article', item_id: location.pathname });
+        return;
+      }
       var url;
       try { url = new URL(a.getAttribute('href'), location.href); } catch (e) { return; }
       var project = a.getAttribute('data-ga-project') || projectOf(url);

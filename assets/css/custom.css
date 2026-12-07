@@ -3181,7 +3181,8 @@ body:not(:has(.home)) #main-content {
 .post-share {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
+  /* Eight share links fit one line of the English measure at 0.75rem. */
+  gap: 0.25rem 0.75rem;
   margin-top: 2rem;
   font-size: 0.9375rem;
 }
