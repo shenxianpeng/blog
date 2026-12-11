@@ -90,7 +90,7 @@ ProperDocs 要换成 `properdocs` 命令，Zensical 要换成 `zensical build` �
 
 - **Zensical** 背后是 Zensical LLC，也就是 Material 的原班团队，部分开发经费来自 Spark、Studio 这些付费产品。全职团队、有资金，这是它最大的优势。
 - **ProperDocs** 由 ProperDocs 团队维护，最近一次发版是 2026 年 3 月 20 日的 1.6.7。
-- **MkDocs NG** 在[版本与支持](https://mkdocs-ng.org/about/release-notes/#versioning-and-support)里承诺：1.x 的 bug、安全和兼容修复至少持续到 **2028 年 12 月 31 日**；如果出了新的大版本，1.x 还会再收至少 12 个月安全修复，而且无论如何不会早于这个日期结束。发版由 GitHub Actions 通过 PyPI 可信发布完成，每个文件都有签名证明。弱点也写在[治理文档](https://mkdocs-ng.org/about/governance/)里：目前只有我一个维护者，找第二个维护者是项目最重要的待办。
+- **MkDocs NG** 在[版本与支持](https://mkdocs-ng.org/about/release-notes/#versioning-and-support)里写明：1.x 长期维护，持续提供 bug、安全和兼容修复，没有设定结束日期。发版由 GitHub Actions 通过 PyPI 可信发布完成，每个文件都有签名证明。弱点也写在[治理文档](https://mkdocs-ng.org/about/governance/)里：目前只有我一个维护者，找第二个维护者是项目最重要的待办。
 
 ## 插件兼容是怎么测的
 
