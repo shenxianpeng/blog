@@ -90,7 +90,7 @@ This is the hardest one to measure, so here's what can be checked:
 
 - **Zensical** is backed by Zensical LLC, the team that built Material, and its development is funded in part by paid products, Spark and Studio. A full-time, funded team is its biggest strength.
 - **ProperDocs** is maintained by the ProperDocs team. Its latest release is 1.6.7, from March 20, 2026.
-- **MkDocs NG** promises in its [versioning and support policy](https://mkdocs-ng.org/about/release-notes/#versioning-and-support) that 1.x gets bug, security and compatibility fixes until at least **December 31, 2028**. If a new major version comes out, 1.x keeps getting security fixes for at least 12 months after it, and never stops before that date. Releases are published by GitHub Actions through PyPI trusted publishing, with a signed attestation for every file. The weakness is written down in its [governance document](https://mkdocs-ng.org/about/governance/) too: today I'm the only maintainer, and finding a second one is the project's most important open task.
+- **MkDocs NG** says in its [versioning and support policy](https://mkdocs-ng.org/about/release-notes/#versioning-and-support) that 1.x is maintained for the long term, with bug, security and compatibility fixes and no end date planned. Releases are published by GitHub Actions through PyPI trusted publishing, with a signed attestation for every file. The weakness is written down in its [governance document](https://mkdocs-ng.org/about/governance/) too: today I'm the only maintainer, and finding a second one is the project's most important open task.
 
 ## How plugin compatibility is tested
 
