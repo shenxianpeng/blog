@@ -13,7 +13,7 @@ series: ["MkDocs NG"]
 series_order: 5
 ---
 
-> **2026 年 12 月 11 日更新**：对照 MkDocs NG 1.12.0、Zensical 0.1.6 和 Sumi 0.6.1，重新核对了版本、下载量、Zensical 的插件清单，并重测了构建速度。
+> **2026 年 12 月 11 日更新**：对照 MkDocs NG 1.12.0、Zensical 0.1.6 和 Sumi 0.6.1，重新核对了版本、Zensical 的插件清单，并重测了构建速度。
 
 过去 7 天，PyPI 上的 `mkdocs` 包被下载了 410 万次。它最后一次发版是 1.6.1，2024 年 8 月 30 日。
 
@@ -47,11 +47,8 @@ series_order: 5
 | `hooks` 和 `gh-deploy` | 有 | 有 | 不支持 | 有 |
 | `llms.txt` 和 Markdown 版页面 | 要装插件 | 要装插件 | 内置（`llmstxt`） | 内置（`llms_txt`） |
 | Python | 3.8–3.12 | 3.9+ | 3.11+ | 3.10+ |
-| 近 7 天下载量 | 410 万 | 59.2 万 | 93.4 万 | 865 |
 
-下载量来自 [pypistats.org](https://pypistats.org/)（12 月 11 日查询），统计的是安装次数，不是站点数，被其他包当作依赖装进来的也算在内。比如 `mkdocs-redirects`、`mkdocs-gen-files`、`mkdocs-literate-nav`、`mkdocs-section-index` 这几个常用插件现在同时依赖 `mkdocs` 和 `properdocs`，装它们就会把两个都装上。
-
-MkDocs NG 那一栏的 865 次也说明了一件事：它现在用的人还很少。这一点先放在前面说清楚。
+MkDocs NG 从 2026 年 4 月到现在发了 12 个版本，其中 7 个是 10 月 31 日之后发的，最新的 1.12.0 发布于 12 月 11 日。它可以直接替换 1.6.1，用它构建的站点包括 [cstk](https://jotjunior.github.io/cstk/)、[Convolver](https://jrp2014.github.io/convolver/)、[SlopeCraft](https://slopecraft.rtfd.io/) 的文档，以及 CircleCI API 的 Kotlin 客户端 [circleci-tools](https://github.com/circleci-tools/CircleCI)。
 
 ## 选之前，先回答四个问题
 

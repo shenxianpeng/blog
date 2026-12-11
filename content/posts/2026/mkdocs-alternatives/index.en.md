@@ -13,7 +13,7 @@ series: ["MkDocs NG"]
 series_order: 5
 ---
 
-> **Updated December 11, 2026** for MkDocs NG 1.12.0, Zensical 0.1.6 and Sumi 0.6.1: versions, downloads, Zensical's plugin list and the build speed table were checked again.
+> **Updated December 11, 2026** for MkDocs NG 1.12.0, Zensical 0.1.6 and Sumi 0.6.1: versions, Zensical's plugin list and the build speed table were checked again.
 
 In the past seven days, the `mkdocs` package was downloaded 4.1 million times from PyPI. Its last release is 1.6.1, from August 30, 2024.
 
@@ -47,11 +47,8 @@ Moving to Docusaurus, Starlight or Sphinx is also an option, but that means rewr
 | `hooks`, `gh-deploy` | Yes | Yes | Not supported | Yes |
 | `llms.txt` and Markdown pages | With a plugin | With a plugin | Built in (`llmstxt`) | Built in (`llms_txt`) |
 | Python | 3.8–3.12 | 3.9+ | 3.11+ | 3.10+ |
-| Downloads (7 days) | 4.1 million | 592,000 | 934,000 | 865 |
 
-Download counts are from [pypistats.org](https://pypistats.org/), checked on December 11. They count installs, not sites, and a package installed as another package's dependency counts too. For example, the popular plugins `mkdocs-redirects`, `mkdocs-gen-files`, `mkdocs-literate-nav` and `mkdocs-section-index` now depend on both `mkdocs` and `properdocs`, so installing them installs both.
-
-The 865 in the MkDocs NG column also tells you something: few people use it today. I'd rather say that up front.
+MkDocs NG has had 12 releases since April 2026, 7 of them since October 31; the latest, 1.12.0, came out on December 11. It replaces 1.6.1 directly: sites built with it include the docs of [cstk](https://jotjunior.github.io/cstk/), [Convolver](https://jrp2014.github.io/convolver/), [SlopeCraft](https://slopecraft.rtfd.io/) and the [circleci-tools](https://github.com/circleci-tools/CircleCI) Kotlin client for the CircleCI API.
 
 ## Four questions to answer first
 
