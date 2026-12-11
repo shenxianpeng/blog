@@ -1,24 +1,27 @@
 ---
 title: MkDocs 停更之后，现有站点该往哪儿走
 summary: |
-  PyPI 上的 mkdocs 包一周还有 430 万次下载，最后一个版本却停在 2024 年 8 月。现有站点能走的路有五条：留在 1.6.1、上游 2.0、ProperDocs、Zensical 和 MkDocs NG。这篇用公开可查的数据把它们放在一起比：插件能不能跑、命令和 CI 要不要改、构建速度、谁在维护、能维护多久。
+  PyPI 上的 mkdocs 包一周还有 410 万次下载，最后一个版本却停在 2024 年 8 月。现有站点能走的路有五条：留在 1.6.1、上游 2.0、ProperDocs、Zensical 和 MkDocs NG。这篇用公开可查的数据把它们放在一起比：插件能不能跑、命令和 CI 要不要改、构建速度、谁在维护、能维护多久。
 tags:
   - Open Source
   - Documentation
 authors:
   - shenxianpeng
 date: 2026-11-14
+lastmod: 2026-12-11
 series: ["MkDocs NG"]
 series_order: 5
 ---
 
-过去 7 天，PyPI 上的 `mkdocs` 包被下载了 430 万次。它最后一次发版是 1.6.1，2024 年 8 月 30 日。
+> **2026 年 12 月 11 日更新**：对照 MkDocs NG 1.12.0、Zensical 0.1.6 和 Sumi 0.6.1，重新核对了版本、下载量、Zensical 的插件清单，并重测了构建速度。
+
+过去 7 天，PyPI 上的 `mkdocs` 包被下载了 410 万次。它最后一次发版是 1.6.1，2024 年 8 月 30 日。
 
 1.6.1 今天照样能构建，但新报的 bug 没人修，声明支持的 Python 只到 3.12。和它一起装得最多的主题 Material for MkDocs 也进入了维护模式，[2027 年 5 月 5 日停止维护](https://zensical.org/upcoming-changes/)，从 9.8.0 起每次构建都会打印一条通知提醒这件事。
 
 这篇想回答一个具体的问题：手上已经有一个 MkDocs 站点，2026 年该怎么选。
 
-先交代立场：我是 [MkDocs NG](https://mkdocs-ng.org/) 的维护者，下面比较的对象里就有我自己的项目。所以我只写能查证的事实，数字都附来源或复现方法，对其他项目的描述以它们自己的文档为准。事实核对于 2026 年 11 月 14 日。写错或过时的地方，欢迎在评论区或 [issue](https://github.com/mkdocs-ng/mkdocs/issues) 里指出，我会改。
+先交代立场：我是 [MkDocs NG](https://mkdocs-ng.org/) 的维护者，下面比较的对象里就有我自己的项目。所以我只写能查证的事实，数字都附来源或复现方法，对其他项目的描述以它们自己的文档为准。事实首次核对于 2026 年 11 月 14 日，最近一次核对于 2026 年 12 月 11 日。写错或过时的地方，欢迎在评论区或 [issue](https://github.com/mkdocs-ng/mkdocs/issues) 里指出，我会改。
 
 ## 五条路
 
@@ -34,20 +37,21 @@ series_order: 5
 
 | | MkDocs 1.6.1 | ProperDocs | Zensical | MkDocs NG |
 | --- | --- | --- | --- | --- |
-| 版本 | 1.6.1 | 1.6.7 | 0.1.1 | 1.11.2 |
-| 发布日期 | 2024-08-30 | 2026-03-20 | 2026-11-10 | 2026-11-11 |
+| 版本 | 1.6.1 | 1.6.7 | 0.1.6 | 1.12.0 |
+| 发布日期 | 2024-08-30 | 2026-03-20 | 2026-12-08 | 2026-12-11 |
 | 包名 | `mkdocs` | `properdocs` | `zensical` | `mkdocs-ng` |
 | 命令 | `mkdocs` | `properdocs` | `zensical` | `mkdocs` |
 | 配置文件 | `mkdocs.yml` | `properdocs.yml` 或 `mkdocs.yml` | `mkdocs.yml` 或 `zensical.toml` | `mkdocs.yml` |
-| MkDocs 插件 | 能 | 能 | 不能，原生重写了 33 个 | 能 |
+| MkDocs 插件 | 能 | 能 | 不能，原生重写了 35 个 | 能 |
 | MkDocs 主题 | 能 | 能 | 不能，自带主题读 Material 的配置 | 能 |
 | `hooks` 和 `gh-deploy` | 有 | 有 | 不支持 | 有 |
+| `llms.txt` 和 Markdown 版页面 | 要装插件 | 要装插件 | 内置（`llmstxt`） | 内置（`llms_txt`） |
 | Python | 3.8–3.12 | 3.9+ | 3.11+ | 3.10+ |
-| 近 7 天下载量 | 430 万 | 54.5 万 | 51.2 万 | 616 |
+| 近 7 天下载量 | 410 万 | 59.2 万 | 93.4 万 | 865 |
 
-下载量来自 [pypistats.org](https://pypistats.org/)（11 月 14 日查询），统计的是安装次数，不是站点数，被其他包当作依赖装进来的也算在内。比如 `mkdocs-redirects`、`mkdocs-gen-files`、`mkdocs-literate-nav`、`mkdocs-section-index` 这几个常用插件现在同时依赖 `mkdocs` 和 `properdocs`，装它们就会把两个都装上。
+下载量来自 [pypistats.org](https://pypistats.org/)（12 月 11 日查询），统计的是安装次数，不是站点数，被其他包当作依赖装进来的也算在内。比如 `mkdocs-redirects`、`mkdocs-gen-files`、`mkdocs-literate-nav`、`mkdocs-section-index` 这几个常用插件现在同时依赖 `mkdocs` 和 `properdocs`，装它们就会把两个都装上。
 
-MkDocs NG 那一栏的 616 次也说明了一件事：它现在用的人很少。这一点先放在前面说清楚。
+MkDocs NG 那一栏的 865 次也说明了一件事：它现在用的人还很少。这一点先放在前面说清楚。
 
 ## 选之前，先回答四个问题
 
@@ -57,15 +61,14 @@ MkDocs NG 那一栏的 616 次也说明了一件事：它现在用的人很少�
 
 ProperDocs 和 MkDocs NG 都直接运行 MkDocs 插件，插件不用换。
 
-Zensical 不运行 MkDocs 插件。它把常用的插件用原生方式重新实现了一遍，目前[清单](https://zensical.org/docs/compatibility/mkdocs/plugins/)上有 33 个，另有 3 个 git 相关的插件在计划中。它的文档写明，不在清单上的插件，配置会被静默忽略，构建不报错，所以迁移前要逐个对一遍。
+Zensical 不运行 MkDocs 插件。它把常用的插件用原生方式重新实现了一遍，目前[清单](https://zensical.org/docs/compatibility/mkdocs/plugins/)上有 35 个，另有 `git-committers` 在计划中。它的文档写明，不在清单上的插件，配置会被静默忽略，构建不报错，所以迁移前要逐个对一遍。
 
 我拿 MkDocs NG 兼容性测试里的 26 个热门插件对照了一下 Zensical 的清单：
 
-- **13 个已支持**：mkdocstrings、macros、glightbox、mike、redirects、rss、markdown-exec、include-markdown、minify、awesome-nav、literate-nav、markdownextradata、autorefs。
-- **2 个在计划中**：git-revision-date-localized、git-authors。
+- **15 个已支持**：mkdocstrings、macros、glightbox、mike、redirects、rss、markdown-exec、include-markdown、minify、awesome-nav、literate-nav、markdownextradata、autorefs、git-revision-date-localized、git-authors。
 - **11 个不在清单上**：techdocs-core、mkdocs-jupyter、mermaid2、monorepo、awesome-pages、encryptcontent、static-i18n、bibtex、kroki、swagger-ui-tag、gen-files。其中有的可以替代，比如 Mermaid 图 Material 主题本来就内置支持，用不着 mermaid2。
 
-只用了前 13 个的站点，Zensical 是一条走得通的路。用了后面那些的，要么找替代，要么选能跑插件的工具。
+只用了前 15 个的站点，Zensical 是一条走得通的路。用了后面那些的，要么找替代，要么选能跑插件的工具。
 
 ### 2. 能不能改命令和 CI？
 
@@ -80,7 +83,7 @@ ProperDocs 要换成 `properdocs` 命令，Zensical 要换成 `zensical build` �
 - **Zensical**：同一个团队做的，外观和配置延续 Material，最接近"原厂"路线。Material 的模板覆盖（`overrides/`）基于 9.6.18 及以后版本的，[一般能直接用](https://zensical.org/docs/compatibility/mkdocs/migration/)；更老或改动很多的要对比测试，因为它的模板引擎是 MiniJinja，不能调用 Python 函数。
 - **[MkDocs NG Material](https://material.mkdocs-ng.org/)**（`mkdocs-ng-material`）：我在 NG 组织下维护的 Material fork。主题名还是 `material`，换两行依赖。2027 年 5 月 5 日之后继续修安全和兼容问题，不加新功能。
 - **[MaterialX](https://github.com/jaywhj/mkdocs-materialx)**：另一个延续 Material 的项目，加了自己的新功能，依赖 ProperDocs。
-- **[Sumi](https://sumi.mkdocs-ng.org/)**：我给 MkDocs NG 做的新主题，现在是 0.4.0，还很年轻。
+- **[Sumi](https://sumi.mkdocs-ng.org/)**：我给 MkDocs NG 做的新主题，现在是 0.6.1，还很年轻。它能读取 Material 的内容和大部分配置，[改两行就能切过去](https://sumi.mkdocs-ng.org/zh/docs/start/migrate/)。
 
 用 MkDocs 内置主题或其他第三方主题的站点，Zensical 跑不了，ProperDocs 和 MkDocs NG 都能跑。用内置主题的站点换到 ProperDocs 时，还要多装一个 `properdocs-theme-mkdocs` 包，ProperDocs 构建时会提示。
 
@@ -96,7 +99,7 @@ ProperDocs 要换成 `properdocs` 命令，Zensical 要换成 `zensical build` �
 
 MkDocs NG 仓库里有一套[兼容性测试](https://github.com/mkdocs-ng/mkdocs/tree/main/compat)：从[插件目录](https://catalog.mkdocs-ng.org/)里按热度挑出 32 个常用的插件、主题和 Markdown 扩展，每个搭一个小站点，分别用上游 MkDocs 1.6.1 和 MkDocs NG 以 `--strict` 模式构建，有警告也算失败。每个 PR 都会跑，每周一还定时跑一次，赶上插件的新版本。
 
-11 月 11 日 1.11.2 发版那次的结果：MkDocs 1.6.1 通过 32/32，MkDocs NG 通过 32/32。
+12 月 11 日 1.12.0 发版那次的结果：MkDocs 1.6.1 通过 32/32，MkDocs NG 通过 32/32。
 
 这套测试也有边界：它只证明这些插件在小站点上能构建成功，覆盖不了每个插件的所有选项；PlantUML 和 Kroki 两个只验证到能加载，因为渲染要连外部服务。你的站点用了什么特别的组合，还是要自己构建一次才算数。
 
@@ -104,22 +107,23 @@ MkDocs NG 仓库里有一套[兼容性测试](https://github.com/mkdocs-ng/mkdoc
 
 速度不该是选型的第一标准，但总有人问，所以测了。
 
-同一份 1000 页的生成站点、同一台 4 核 Linux 机器、Python 3.13，每个工具清空输出后构建 5 次，取中位数。测试时间 2026 年 11 月 14 日，脚本是 MkDocs NG 仓库里的 [`benchmarks/compare.py`](https://github.com/mkdocs-ng/mkdocs/tree/main/benchmarks)，可以在自己的机器上复现。
+同一份 1000 页的生成站点、同一台 4 核 Linux 机器、Python 3.13，每个工具清空输出后构建 5 次，取中位数。测试时间 2026 年 12 月 11 日，脚本是 MkDocs NG 仓库里的 [`benchmarks/compare.py`](https://github.com/mkdocs-ng/mkdocs/tree/main/benchmarks)，可以在自己的机器上复现。这次和文章第一版用的不是同一台机器，所以每一行都重测了。
 
 | 工具 | 主题 | 耗时 |
 | --- | --- | --- |
-| MkDocs NG 1.11.2 | 内置 `mkdocs` | 6.4 秒 |
-| MkDocs NG 1.11.2 | Material（`mkdocs-ng-material` 9.8.1） | 8.7 秒 |
-| MkDocs NG 1.11.2 | Sumi 0.4.0 | 9.3 秒 |
-| Zensical 0.1.1 | 自带主题（基于 Material） | 12.4 秒；保留缓存 4.6 秒 |
-| ProperDocs 1.6.7 | 内置 `mkdocs` | 13.0 秒 |
-| MkDocs 1.6.1 | 内置 `mkdocs` | 13.3 秒 |
-| ProperDocs 1.6.7 | Material 9.8.1 | 24.1 秒 |
-| MkDocs 1.6.1 | Material 9.8.1 | 25.7 秒 |
+| MkDocs NG 1.12.0 | 内置 `mkdocs` | 4.5 秒 |
+| MkDocs NG 1.12.0 | Sumi 0.6.1 | 6.8 秒 |
+| MkDocs NG 1.12.0 | Material（`mkdocs-ng-material` 9.8.2） | 8.3 秒 |
+| MkDocs 1.6.1 | 内置 `mkdocs` | 18.8 秒 |
+| ProperDocs 1.6.7 | 内置 `mkdocs` | 19.0 秒 |
+| Zensical 0.1.6 | 自带主题（基于 Material） | 19.7 秒；保留缓存 5.4 秒 |
+| ProperDocs 1.6.7 | Material 9.8.2 | 40.6 秒 |
+| MkDocs 1.6.1 | Material 9.8.2 | 42.5 秒 |
 
 几点要一起看：
 
-- **Zensical 有构建缓存**。保留缓存、没有改动时重新构建，它最快。MkDocs NG 目前没有跨构建的缓存。
+- **MkDocs NG 1.12.0 会并行转换 Markdown**：所有 Markdown 扩展都确认安全时，每个 CPU 一个进程，最多 8 个。这是它比 11 月快的主要原因，`-j 1` 可以关掉。
+- **Zensical 有构建缓存**。保留缓存、没有改动时重新构建，它接近最快。MkDocs NG 目前没有跨构建的缓存。
 - **比较要同类对同类**。Zensical 的主题基于 Material，所以最接近的对比是带 Material 的那几行。
 - **规模变了，排序也会变**。11 月初在 5000 页的站点上（当时是 MkDocs NG 1.11.0rc1 和 Zensical 0.0.74），带 Material 的 MkDocs NG 要 134.5 秒，Zensical 清空缓存 185.7 秒、保留缓存 59.2 秒。Material 每一页都带着完整导航，这个站点光 HTML 就有 4 GB 多。
 - **`mkdocs serve` 改一页到看到结果**，11 月 4 日测的 1000 页站点上，Zensical 和 MkDocs NG（内置主题）都是 1.2 秒，带 Material 的 MkDocs NG 是 2.7 秒，MkDocs 1.6.1 和 ProperDocs 每次都整站重建，要 18 秒左右。
