@@ -11,8 +11,9 @@ site_name: Xianpeng Shen
 site_url: https://shenxianpeng.dev/
 site_author: Xianpeng Shen
 site_description: >-
-  Xianpeng Shen builds open-source guardrails for software delivery: cpp-linter,
-  commit standards, and CI/CD automation. Writing on AI, DevOps, and open source.
+  Xianpeng Shen, DevOps and release engineer. Open-source tools that keep software
+  shipping, even after upstream moves on: cpp-linter, commit-check and Jenkins tools.
+  Writing on AI, DevOps, and open source.
 copyright: Copyright © 2017–2026 Xianpeng Shen. All rights reserved.
 repo_url: https://github.com/shenxianpeng/blog
 edit_uri: edit/main/content/
@@ -33,7 +34,7 @@ languages:
     fallback: false
     site_name: 沈显鹏
     site_author: 沈显鹏
-    site_description: 沈显鹏的个人网站：维护 cpp-linter 等开源工具，给软件交付做护栏；写 AI、DevOps、CI/CD 与开源。
+    site_description: 沈显鹏，DevOps 与发布工程师。做开源工具，帮团队把软件稳稳发出去，上游不管了也一样；写 AI、DevOps、CI/CD 与开源。
     theme:
       locale: zh
       header_links:
