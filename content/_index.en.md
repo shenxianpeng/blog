@@ -1,5 +1,5 @@
 ---
-title: "Open-source guardrails for software delivery."
+title: "Keep software shipping."
 heroRole: "Build & release engineer since 2009 · Vilnius"
 heroLead: "The checks that run between a commit and a release, whether a person or an AI agent wrote the code."
 heroButtons:
@@ -42,7 +42,7 @@ proof:
       label: "downloads of the clang-tools static binaries"
     - value: "1,000+"
       label: "GitHub repositories depend on cpp-linter"
-    - value: "70,000+"
+    - value: "80,000+"
       label: "PyPI downloads of commit-check a month"
     - value: "Jenkins org"
       label: "member, two projects under jenkinsci"

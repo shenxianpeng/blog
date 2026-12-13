@@ -8,7 +8,7 @@ displayName = "English"
 isoCode = "en"
 rtl = false
 dateFormat = "2006-01-02"
-description = "Xianpeng Shen builds open-source guardrails for software delivery: cpp-linter, commit standards, and CI/CD automation. Writing on AI, DevOps, and open source."
+description = "Xianpeng Shen, DevOps and release engineer. Open-source tools that keep software shipping, even after upstream moves on: cpp-linter, commit-check and Jenkins tools. Writing on AI, DevOps, and open source."
 copyright = "Copyright © 2017–2026 Xianpeng Shen. All rights reserved."
 
 [params.author]
@@ -16,8 +16,8 @@ name = "Xianpeng Shen"
 email = "xianpeng.shen@gmail.com"
 image = "img/sxp.jpg"
 imageQuality = 96
-headline = "Open-source guardrails for software delivery."
-bio = "Open-source guardrails for software delivery."
+headline = "Keep software shipping, even after upstream moves on."
+bio = "Keep software shipping, even after upstream moves on."
 links = [
   { github = "https://github.com/shenxianpeng" },
   { x-twitter = "https://x.com/xianpengshen" },

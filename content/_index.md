@@ -1,6 +1,6 @@
 ---
-title: "给软件交付装上开源护栏。"
-heroTitle: "给软件交付<br>装上开源护栏。"
+title: "把软件稳稳发出去。"
+heroTitle: "把软件<br>稳稳发出去。"
 heroRole: "构建与发布工程师，2009 年入行 · 维尔纽斯"
 heroLead: "在 commit 和 release 之间把关的检查，不管代码出自人还是 AI agent 之手。"
 heroButtons:
@@ -43,7 +43,7 @@ proof:
       label: "clang-tools 静态二进制累计下载"
     - value: "1000+"
       label: "个 GitHub 仓库依赖 cpp-linter"
-    - value: "7 万+"
+    - value: "8 万+"
       label: "commit-check 每月 PyPI 下载"
     - value: "Jenkins 组织"
       label: "成员，jenkinsci 下有两个项目"
