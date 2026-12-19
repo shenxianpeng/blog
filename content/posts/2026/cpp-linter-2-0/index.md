@@ -17,7 +17,7 @@ series_order: 5
 
 上周，我们发布了用 Rust 重写的 cpp-linter 2.0，以及运行它的 cpp-linter-action v3。
 
-大多数项目升级到 v3 只要改一行，细节放在[文末](#有什么新变化)。先说说 Rust 版是怎么来的。它几乎全是另一位维护者 Brendan Doherty（[@2bndy5](https://github.com/2bndy5)）的作品。
+大多数项目升级到 v3 只要改一行，细节放在[文末](#有什么新变化)。先说说 Rust 版是怎么来的。它的核心是另一位维护者 Brendan Doherty（[@2bndy5](https://github.com/2bndy5)）写的。
 
 ![cpp-linter 时间线：2021 年 8 月 issue #3，2021 年 10 月 Action 跑在 Python 核心上，2022 年 4 月成立 cpp-linter 组织，2023 年 12 月开始用 Rust 重写，2026 年 12 月发布 cpp-linter 2.0 和 cpp-linter-action v3](timeline.png)
 
@@ -48,7 +48,7 @@ series_order: 5
 
 2023 年 12 月，Brendan 提议把 cpp-linter 移植到 Rust，12 月 22 日他建了 [cpp-linter-rs](https://github.com/cpp-linter/cpp-linter-rs) 仓库。三年、300 多次提交之后，它成了 cpp-linter 2.0。
 
-这些代码几乎都是 Brendan 一个人手写的，用的是晚上和周末的时间。AI 也帮了忙，尤其是 Claude Code 用上 Opus 5.5 以后。
+核心代码是 Brendan 用晚上和周末的时间一行行手写的。最后几个月我也加入进来，用 Claude Code 补了一部分修复和功能。AI 帮了不少忙，尤其是 Claude Code 用上 Opus 5.5 以后。
 
 ## 远程合作
 
