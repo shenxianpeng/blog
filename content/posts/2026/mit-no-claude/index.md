@@ -1,7 +1,7 @@
 ---
-title: 两天 1.9 万 star 的「MIT + No Claude」协议，我不会给 cpp-linter 换
+title: 两天 1.9 万 star 的「MIT + No Claude」协议，我不换
 summary: |
-  Anthropic 说新的 Opus 不再帮外人做大模型预训练研究，自家内部的模型不受限。有人气得写了一份专门拉黑 Anthropic 的协议，两天 1.9 万 star。这份协议拿来抗议可以，拿来用不行，所以我的 cpp-linter 和 commit-check 都不换。
+  Anthropic 说新的 Opus 不再帮外人做大模型预训练研究，自家内部的模型不受限。有人气得写了一份专门拉黑 Anthropic 的协议，两天 1.9 万 star。这份协议拿来抗议可以，拿来用不行，所以我自己的开源项目都不换。
 tags:
   - AI
   - Open Source
@@ -26,7 +26,7 @@ translate: false
 
 这个仓库只有 1 个 commit，到今天已经 1.9 万多个 star。
 
-我的 [cpp-linter](https://github.com/cpp-linter/cpp-linter-action) 做了好几年，被上千个仓库用着，star 才 150。（看来我缺的是在 LICENSE 里拉黑一家公司。）
+我做了好几年开源，到现在还是个小小小卡拉米。（看来我缺的是在 LICENSE 里拉黑一家公司。）
 
 还有人专门做了个统计页 [MITNC Pulse](https://mitnoclaude.org/)。按它不完全的统计，到 12 月 21 日，用上这个协议的仓库有 1 万多个，背后是 2000 多个账号。排第一的账号一个人就占了 369 个仓库。（手动一个个改的话，那得多大的气。）
 
@@ -34,11 +34,11 @@ translate: false
 
 还有个小插曲。有人拿 10 个协议扫描工具测了一下，9 个认不准 MITNC，其中 5 个直接把它认成了 MIT 或 Apache 2.0。（公司里靠扫描器把关的，可能都不知道自己用上了一个拉黑协议。）
 
-那我会不会给 cpp-linter、commit-check 也换上？
+那我会不会给自己的开源项目也换上？
 
 不会。这份协议拿来抗议可以，拿来用不行。
 
-第一，换了伤的是自己的用户。cpp-linter 的用户里有不少公司，公司法务看到一个没见过的协议，第一反应是先禁掉再说。而且它单独针对一家公司，按开源的定义已经不算开源了，它自己的 README 也承认，只能叫 source-available。我换了，Anthropic 没什么损失，先走的是我的用户。
+第一，换了伤的是自己的用户。我那几个项目，用户里有不少公司，公司法务看到一个没见过的协议，第一反应是先禁掉再说。而且它单独针对一家公司，按开源的定义已经不算开源了，它自己的 README 也承认，只能叫 source-available。我换了，Anthropic 没什么损失，先走的是我的用户。
 
 第二，我自己就在用 Claude。我业余维护这几个项目，天天在用 Claude Code。这份协议的 FAQ 说，用户自己选什么工具是自由的，但不能明知故犯地把作品提供给 Anthropic。那我用 Claude Code 改自己的仓库，算不算提供？FAQ 的回答是，你自己去查服务商会保存什么、拿去干什么。（自己项目的协议，我自己都说不清有没有违约。）
 
@@ -68,7 +68,7 @@ translate: false
 
 对我这种拿 Claude 写 CI 工具的人，这次限制基本没什么影响，一般的写代码不是它要拦的对象。
 
-我的 Claude 订阅下个月照常续，cpp-linter 的 LICENSE 也不动。
+我的 Claude 订阅下个月照常续，自己项目的 LICENSE 也不动。
 
 ## 参考
 
