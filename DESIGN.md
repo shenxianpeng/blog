@@ -130,7 +130,7 @@ base with a 1.55 line-height.
      in 12px Geist Mono in the accent colour, its projects as accent links
      (one may carry a small tag, such as "flagship") and a one-phrase `note`
      in muted text, with no full stop;
-   - under both, **proof**, under a rule: five facts, each a 32px number or
+   - under both, **proof**, under a rule: four facts, each a 32px number or
      short phrase above a 14px label, in as many 180px-or-wider columns as
      fit, then the organisations whose projects use cpp-linter on one line
      at 18px, 700. On a phone each fact sits on a row with its label.

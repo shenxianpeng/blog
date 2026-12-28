@@ -24,19 +24,19 @@ stages:
 
   - stage: build
     projects:
-      - name: explain-error
-        url: https://github.com/jenkinsci/explain-error-plugin
       - name: jenkins-lint
         url: https://github.com/jenkinsci/jenkins-lint
+      - name: explain-error
+        url: https://github.com/jenkinsci/explain-error-plugin
       - name: Agent8
         url: https://keelinfra.io/jenkins/
 
   - stage: release
     projects:
-      - name: release-ledger
-        url: https://keelinfra.io/cra/
       - name: clang-tools binaries
         url: https://github.com/cpp-linter/clang-tools-static-binaries
+      - name: release-ledger
+        url: https://keelinfra.io/cra/
 
   # Everything after the release: the line into this stage is dashed, because
   # it stands for years, not minutes.

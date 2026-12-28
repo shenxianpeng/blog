@@ -43,12 +43,10 @@ proof:
       label: "clang-tools 静态二进制累计下载"
     - value: "1000+"
       label: "个 GitHub 仓库依赖 cpp-linter"
-    - value: "8 万+"
+    - value: "9 万+"
       label: "commit-check 每月 PyPI 下载"
     - value: "Jenkins 组织"
       label: "成员，jenkinsci 下有两个项目"
-    - value: "前 3"
-      label: "立陶宛公开贡献排名"
   usersLabel: "这些机构的项目在用 cpp-linter"
   users: ["AWS", "Apache", "Samsung", "Qualcomm", "Bloomberg", "LLNL", "Nextcloud"]
 flagship:
