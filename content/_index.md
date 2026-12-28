@@ -1,7 +1,7 @@
 ---
 title: "把软件稳稳发出去。"
 heroTitle: "把软件<br>稳稳发出去。"
-heroRole: "构建与发布工程师，2009 年入行 · 维尔纽斯"
+heroRole: "构建与发布工程师，2009 年入行 · 欧洲"
 heroLead: "在 commit 和 release 之间把关的检查，不管代码出自人还是 AI agent 之手。"
 heroButtons:
   - label: "看项目"
@@ -43,12 +43,10 @@ proof:
       label: "clang-tools 静态二进制累计下载"
     - value: "1000+"
       label: "个 GitHub 仓库依赖 cpp-linter"
-    - value: "8 万+"
+    - value: "9 万+"
       label: "commit-check 每月 PyPI 下载"
     - value: "Jenkins 组织"
       label: "成员，jenkinsci 下有两个项目"
-    - value: "前 3"
-      label: "立陶宛公开贡献排名"
   usersLabel: "这些机构的项目在用 cpp-linter"
   users: ["AWS", "Apache", "Samsung", "Qualcomm", "Bloomberg", "LLNL", "Nextcloud"]
 flagship:

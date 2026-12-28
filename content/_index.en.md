@@ -1,6 +1,6 @@
 ---
 title: "Keep software shipping."
-heroRole: "Build & release engineer since 2009 · Vilnius"
+heroRole: "Build & release engineer since 2009 · Europe"
 heroLead: "The checks that run between a commit and a release, whether a person or an AI agent wrote the code."
 heroButtons:
   - label: "See the projects"
@@ -42,12 +42,10 @@ proof:
       label: "downloads of the clang-tools static binaries"
     - value: "1,000+"
       label: "GitHub repositories depend on cpp-linter"
-    - value: "80,000+"
+    - value: "90,000+"
       label: "PyPI downloads of commit-check a month"
     - value: "Jenkins org"
       label: "member, two projects under jenkinsci"
-    - value: "Top 3"
-      label: "in Lithuania for public contributions"
   usersLabel: "cpp-linter is used by projects from"
   users: ["AWS", "Apache", "Samsung", "Qualcomm", "Bloomberg", "LLNL", "Nextcloud"]
 flagship:
