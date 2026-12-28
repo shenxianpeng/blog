@@ -1,6 +1,6 @@
 ---
 title: "Keep software shipping."
-heroRole: "Build & release engineer since 2009 · Vilnius"
+heroRole: "Build & release engineer since 2009 · Europe"
 heroLead: "The checks that run between a commit and a release, whether a person or an AI agent wrote the code."
 heroButtons:
   - label: "See the projects"

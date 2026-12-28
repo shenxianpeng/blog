@@ -1,7 +1,7 @@
 ---
 title: "把软件稳稳发出去。"
 heroTitle: "把软件<br>稳稳发出去。"
-heroRole: "构建与发布工程师，2009 年入行 · 维尔纽斯"
+heroRole: "构建与发布工程师，2009 年入行 · 欧洲"
 heroLead: "在 commit 和 release 之间把关的检查，不管代码出自人还是 AI agent 之手。"
 heroButtons:
   - label: "看项目"
