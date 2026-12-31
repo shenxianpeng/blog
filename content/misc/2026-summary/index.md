@@ -15,9 +15,9 @@ date: 2026-12-31
 
 ## 从 AI 工具谈起
 
-上半年我折腾过不少 AI 工具，Copilot、Claude Code、Codex 都用过，中间也用了一段时间 DeepSeek。直到 6、7 月份左右，我才基本固定在了 Claude Code 上。
+上半年我折腾过不少 AI 工具，Copilot、Claude Code、Codex 都用过，中间也用了一段时间 Pi + DeepSeek。直到 6、7 月份左右，我才基本固定在了 Claude Code 上。
 
-契机也挺实在：我申请到了 Anthropic 的开源计划 [Claude for Open Source](/zh-cn/posts/2026/claude-for-open-source/)，官方送了半年的 Ultra 订阅（当时还叫 Max 20x，官方价每月 200 美元）。既然工具趁手，额度也够用，下半年也就没再反复切换，安安心心把它当成了主力开发环境。
+契机非常简单：我申请到了 Anthropic 的[开源计划 Claude for Open Source](/zh-cn/posts/2026/claude-for-open-source/)，官方送了半年的 Ultra 订阅（当时还叫 Max 20x，官方价每月 200 美元）。既然工具趁手，额度足够用，下半年也就没再反复切换，安安心心把它当成了主力开发环境。
 
 ## 业余项目：有取有舍
 
@@ -31,23 +31,23 @@ date: 2026-12-31
 
 ### 跑通的几个项目
 
-**jenkins-lint（原来叫 jenkinsfilelint）**
+**[jenkins-lint](/zh-cn/posts/2026/jenkins-lint/)（原来叫 jenkinsfilelint）**
 
-这个项目是 2025 年底开始写的，今年 6 月[捐给了 Jenkins 官方](/zh-cn/posts/2026/jenkinsfilelint/)。最早的想法很简单，就是做一个 pre-commit 工具，调用 Jenkins 现有的 API 去验证 pipeline。直到今年 10、11 月份我才突然想明白：我不应该把它做成传统的 Jenkins 插件，而应该做成像 Ruff 那样轻快、独立的工具，作为 Agent 时代的基础设施。
+这个项目是 2025 年底开始写的，今年 6 月[捐给了 Jenkins 官方](/zh-cn/posts/2026/jenkinsfilelint/)。最早的想法很简单，就是做一个 pre-commit 工具，调用 Jenkins 现有的 API 去验证 pipeline。直到今年 10、11 月份我才突然想明白：我不应该把它做成传统的 Jenkins 插件，而应该做成像 Ruff、zizmor 那样轻快、独立的工具，作为 Agent 时代的基础设施。
 
-放在以前这完全不现实——哪有精力为了静态检查去重新搭一个解析器来分析 Jenkins pipeline，只能依赖 Jenkins runtime。但在 AI 时代这成了可能。我把公开的 Jenkinsfile 抓下来，批量跑规则验证，发现问题再逐一修复。现在这个工具已经非常稳定好用了，算是我今年用 Claude Code 做出来的比较满意的东西。（[2.0 的介绍在这里](/zh-cn/posts/2026/jenkins-lint/)）
+放在以前这完全不现实——哪有精力为了静态检查去重新搭一个解析器来分析 Jenkins pipeline，只能依赖 Jenkins runtime。但在 AI 时代这成了可能。我把公开的 Jenkinsfile 抓下来，批量跑规则验证，发现问题再逐一修复。现在这个工具已经非常稳定好用了，算是我今年用 Claude Code 做出来的比较满意的东西。
 
 ![jenkins-lint 在终端里离线检查 Jenkinsfile，报出脚本注入等问题](jenkins-lint.png)
 
-**cpp-linter**
+**[cpp-linter](/zh-cn/posts/2026/cpp-linter-hooks/)**
 
-在 AI 的推动下，cpp-linter 今年发布了[用 Rust 重写的 2.0 版本](/zh-cn/posts/2026/cpp-linter-2-0/)，cpp-linter-action 也更新到了 v3。开发速度确实快了很多，目前 cpp-linter 和 commit-check 的发展都挺平稳。
+在 AI 的推动下，cpp-linter 今年终于发布了用 Rust 重写的 2.0 版本——这个想法其实从 2023 年就开始酝酿并实施了——配套的 cpp-linter-action 也同步更新到了 v3。（感兴趣的话可以直接看[这一篇](/zh-cn/posts/2026/cpp-linter-2-0/)，英文原文在[官方博客](https://cpp-linter.github.io/blog/2026/12/21/cpp-linter-2-0/)）有了 AI 助力，开发速度确实快了不少，目前 cpp-linter 和 commit-check 的发展都挺平稳。
 
 ![cpp-linter 时间线：2021 年 8 月 issue #3，2021 年 10 月 Action 跑在 Python 核心上，2022 年 4 月成立 cpp-linter 组织，2023 年 12 月开始用 Rust 重写，2026 年 12 月发布 cpp-linter 2.0 和 cpp-linter-action v3](cpp-linter-timeline.png)
 
 **其他个人项目**
 
-像 Conventional Branch 这样的项目，本身是一份规范，不需要大动干戈，基本处在日常维护状态。GitHub 上的其他项目也都在正常更新。
+像 [Conventional Branch](/zh-cn/posts/2026/conventional-branch-v1-1-0/) 这样的项目，本身是一份规范，不需要大动干戈，基本处在日常维护状态。GitHub 上的其他项目也都在正常更新。
 
 ## 关于精力的反思
 
@@ -55,7 +55,7 @@ date: 2026-12-31
 
 有时候手头闲着，或者觉得订阅的 token 不用就浪费了，写点小玩具、做点实验无可厚非；但核心精力千万不能四面出击，否则最后哪个都做不深。
 
-**把要做的事情想清楚，往往比正在做什么更重要。** 一旦确认了方向和价值，开工就没有回头箭，一门心思扎进去，项目才更有可能做出来。
+**把要做的事情想清楚，往往比正在做什么更重要。** 一旦确认了方向和价值，开工就没有回头箭，一门心思扎进去，项目才更有可能做出来；当然，过程中也要时不时抬头看路，根据情况微调方向。
 
 ## 面向 2027
 
