@@ -80,6 +80,59 @@
   {{- end }}
 {{- end }}
 
+{{/*
+  Until 2025-10 posts had no year in their address: /posts/<slug>/ (Chinese,
+  the default language then) and /en/posts/<slug>/ (English). The move into
+  year folders left those addresses on the 404 page, while search results and
+  other sites still link to them.
+
+    /en/posts/<slug>/  ->  /posts/<year>/<slug>/         the English post
+    /posts/<slug>/     ->  /posts/<year>/<slug>/         when it has an English
+                                                         version, as for every
+                                                         other old Chinese URL
+                       ->  /zh-cn/posts/<year>/<slug>/   when it does not
+
+  Only posts dated before the move get one. $renamed lists the posts whose
+  slug changed in the move, keyed by today's path.
+*/}}
+{{- $moved := time.AsTime "2025-10-18" }}
+{{- $renamed := dict "/posts/2021/devops-job-requirement/" "2021-devops-job-requirement" }}
+{{- range $rel, $p := $enPages.Values }}
+  {{- if and $p.IsPage (eq $p.Section "posts") ($p.Date.Before $moved) }}
+    {{- $slug := index $renamed $rel | default (path.Base $rel) }}
+    {{- $to := $p.Permalink | htmlEscape }}
+    {{- range slice (printf "/en/posts/%s/" $slug) (printf "/posts/%s/" $slug) }}
+      {{- if not ($taken.Get .) }}
+        {{- $taken.Set . true }}
+        {{- (resources.FromString (printf "%sindex.html" (strings.TrimPrefix "/" .)) (printf $html "en" $to $to $to)).Publish }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- range $rel, $p := $zhPages.Values }}
+  {{- if and $p.IsPage (eq $p.Section "posts") ($p.Date.Before $moved) }}
+    {{- $enRel := strings.TrimPrefix "/zh-cn" $rel }}
+    {{- $old := printf "/posts/%s/" (index $renamed $enRel | default (path.Base $rel)) }}
+    {{- if not ($taken.Get $old) }}
+      {{- $taken.Set $old true }}
+      {{- $to := $p.Permalink | htmlEscape }}
+      {{- (resources.FromString (printf "%sindex.html" (strings.TrimPrefix "/" $old)) (printf $html "zh-cn" $to $to $to)).Publish }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+
+{{/*
+  /contributions/ was the list of open-source work on the Hexo site (until
+  2025-08) and still comes up in search results. The Projects page is what
+  replaced it.
+*/}}
+{{- with $en.GetPage "/portfolio" }}
+  {{- if not ($taken.Get "/contributions/") }}
+    {{- $to := .Permalink | htmlEscape }}
+    {{- (resources.FromString "contributions/index.html" (printf $html "en" $to $to $to)).Publish }}
+  {{- end }}
+{{- end }}
+
 {{- define "partials/legacy-redirects-alias-path" }}
   {{- /* Hugo reports aliases without their trailing slash ("/2021/03/x") and
          writes each one to /2021/03/x/index.html; compare them in that form. */ -}}
