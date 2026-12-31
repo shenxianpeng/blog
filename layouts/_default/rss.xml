@@ -1,9 +1,21 @@
 {{- /*
-  Copy of themes/blowfish/layouts/_default/rss.xml (v3.6.0) with one change:
-  the home feed is titled with the site title. The landing layout gives the
+  Copy of themes/blowfish/layouts/_default/rss.xml (v3.6.0) with two changes.
+
+  The home feed is titled with the site title. The landing layout gives the
   home page a headline as its title, and the theme would otherwise name the
   feed "<headline> on <site title>".
+
+  The newest $fullText items carry the whole post in <content:encoded>, next
+  to the summary in <description>, so a feed reader or an agent that reads the
+  feed gets the text without fetching each page. Older items keep the summary
+  only: every post is in the feed, and all of them in full would be several
+  megabytes on every poll. Section, tag and series feeds stay summary-only:
+  there are some 270 of them and the site links to none. Links and images in
+  the text are made absolute, because a reader shows the text away from this
+  site.
 */ -}}
+{{- $fullText := 30 -}}
+{{- $root := strings.TrimSuffix "/" (absURL "/") -}}
 {{- $pctx := . -}}
 {{- if .IsHome -}}{{ $pctx = .Site }}{{- end -}}
 {{- $pages := slice -}}
@@ -17,7 +29,7 @@
 {{- $pages = $pages | first $limit -}}
 {{- end -}}
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>{{ if or .IsHome (eq .Title .Site.Title) }}{{ .Site.Title }}{{ else }}{{ with .Title }}{{ . }} on {{ end }}{{ .Site.Title }}{{ end }}</title>
     <link>{{ .Permalink }}</link>
@@ -39,7 +51,7 @@
       <userId>{{ .Site.Params.rssnext.userId }}</userId>
     </follow_challenge>
     {{ end }}
-    {{ range $pages }}
+    {{ range $i, $_ := $pages }}
     <item>
       <title>{{ .Title }}</title>
       <link>{{ .Permalink }}</link>
@@ -47,6 +59,13 @@
       {{ with .Site.Params.Author.email }}<author>{{.}}{{ with $.Site.Params.Author.name }} ({{.}}){{end}}</author>{{end}}
       <guid>{{ .Permalink }}</guid>
       <description>{{ .Summary | transform.XMLEscape | safeHTML }}</description>
+      {{- if and $.IsHome (lt $i $fullText) }}
+      {{- /* In turn: /path, #fragment, then ../post/ and file.png, which are relative to the post. */}}
+      {{- $text := replaceRE `(src|href)="/([^/"])` (printf `${1}="%s/${2}` $root) .Content }}
+      {{- $text = replaceRE `(src|href)="#` (printf `${1}="%s#` .Permalink) $text }}
+      {{- $text = replaceRE `(src|href)="(\.\.?/|[\w-]+\.\w+")` (printf `${1}="%s${2}` .Permalink) $text }}
+      <content:encoded>{{ $text | transform.XMLEscape | safeHTML }}</content:encoded>
+      {{- end }}
       {{ range ( where .Site.RegularPages ".RelPermalink" .RelPermalink | first 1 ) }}
         {{- $images := .Resources.ByType "image" -}}
         {{- $featured := $images.GetMatch "*feature*" -}}
