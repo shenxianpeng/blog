@@ -1,0 +1,117 @@
+{{- /*
+  The page's JSON-LD, replacing Blowfish's partials/schema.html (v3.6.0).
+  Called from partials/head.html with the page.
+
+  What the theme's version left out or got wrong on this site:
+
+    description  it read only `description` front matter, which no page here
+                 has; posts carry `summary`, so no article had one.
+    image        no article had one. Now the cover, as in og:image.
+    sameAs       it listed every author link, including "/index.xml". Now only
+                 absolute http(s) links: the profiles.
+    author       a bare name on every page. Now one Person with a fixed @id
+                 (<site root>#person, the same in both languages), so the
+                 home page, the About page and every article name the same
+                 person, with the name in the other language as alternateName.
+    About        was an Article dated 2022. Now a ProfilePage about that
+                 Person, followed by the projects of data/pipeline.yaml (the
+                 diagram on that page), each with the Person as `maintainer`.
+    lists        section, tag and series pages, and the 404 page, were
+                 Articles with a word count. Lists are now a CollectionPage;
+                 the 404 page gets nothing.
+
+  The values are built as maps and printed with jsonify, so a quote or a
+  backslash in a title cannot break the JSON.
+*/ -}}
+{{- $iso8601 := "2006-01-02T15:04:05-07:00" -}}
+{{- $author := site.Params.Author -}}
+{{- $root := absURL "/" -}}
+{{- $personID := printf "%s#person" $root -}}
+{{- $siteID := site.Home.Permalink -}}
+
+{{- /* The person: the site author of languages.*.toml. */ -}}
+{{- $sameAs := slice -}}
+{{- range $author.links -}}
+  {{- range $platform, $url := . -}}
+    {{- if or (strings.HasPrefix $url "https://") (strings.HasPrefix $url "http://") -}}
+      {{- $sameAs = $sameAs | append $url -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $otherNames := slice -}}
+{{- range hugo.Sites -}}
+  {{- with .Params.Author.name -}}
+    {{- if and (ne . $author.name) (not (in $otherNames .)) }}{{ $otherNames = $otherNames | append . }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- $person := dict "@type" "Person" "@id" $personID "name" $author.name "url" $root -}}
+{{- with $otherNames }}{{ $person = merge $person (dict "alternateName" .) }}{{ end -}}
+{{- with $author.image -}}
+  {{- with resources.Get . }}{{ $person = merge $person (dict "image" .Permalink) }}{{ end -}}
+{{- end -}}
+{{- with $sameAs }}{{ $person = merge $person (dict "sameAs" .) }}{{ end -}}
+{{- $personRef := dict "@id" $personID -}}
+{{- $siteRef := dict "@id" $siteID -}}
+
+{{- $graph := slice -}}
+
+{{- if .IsHome -}}
+  {{- $site := dict "@type" "WebSite" "@id" $siteID "name" site.Title "url" $siteID "inLanguage" site.Language.Locale "publisher" $personRef -}}
+  {{- with site.Params.description }}{{ $site = merge $site (dict "description" .) }}{{ end -}}
+  {{- with site.Params.description }}{{ $person = merge $person (dict "description" .) }}{{ end -}}
+  {{- $graph = slice $site $person -}}
+
+{{- else if and .IsPage (eq .Path "/about") -}}
+  {{- $profile := dict "@type" "ProfilePage" "@id" .Permalink "url" .Permalink "name" .Title "inLanguage" site.Language.Locale "isPartOf" $siteRef "mainEntity" $personRef -}}
+  {{- with .Date }}{{ $profile = merge $profile (dict "dateCreated" (.Format $iso8601)) }}{{ end -}}
+  {{- with .Lastmod }}{{ $profile = merge $profile (dict "dateModified" (.Format $iso8601)) }}{{ end -}}
+  {{- with site.Params.description }}{{ $person = merge $person (dict "description" .) }}{{ end -}}
+  {{- $graph = slice $profile $person -}}
+  {{- range hugo.Data.pipeline.stages -}}
+    {{- range .projects -}}
+      {{- $graph = $graph | append (dict "@type" "CreativeWork" "name" .name "url" .url "maintainer" $personRef) -}}
+    {{- end -}}
+  {{- end -}}
+
+{{- else if .IsPage -}}
+  {{- $description := .Description | default (.Summary | plainify | htmlUnescape) | strings.TrimSpace -}}
+  {{- /* The cover, found the way head.html finds it for og:image. */ -}}
+  {{- $image := "" -}}
+  {{- $pageImages := .Resources.ByType "image" -}}
+  {{- range slice "*featured*" "*cover*" "*thumbnail*" -}}
+    {{- if not $image }}{{ with $pageImages.GetMatch . }}{{ $image = .Permalink }}{{ end }}{{ end -}}
+  {{- end -}}
+  {{- if not $image -}}
+    {{- with index (.Params.images | default slice) 0 }}{{ $image = absURL . }}{{ end -}}
+  {{- end -}}
+  {{- $article := dict "@type" "Article" "@id" .Permalink "url" .Permalink "mainEntityOfPage" .Permalink "name" .Title "headline" .Title "inLanguage" site.Language.Locale "isPartOf" $siteRef "author" $person "publisher" $personRef "wordCount" (int .WordCount) -}}
+  {{- with .Section }}{{ with site.GetPage . }}{{ $article = merge $article (dict "articleSection" .Title) }}{{ end }}{{ end -}}
+  {{- with $description }}{{ $article = merge $article (dict "description" .) }}{{ end -}}
+  {{- with $image }}{{ $article = merge $article (dict "image" .) }}{{ end -}}
+  {{- with .PublishDate }}{{ $article = merge $article (dict "copyrightYear" (.Format "2006") "datePublished" (.Format $iso8601)) }}{{ end -}}
+  {{- with .Date }}{{ $article = merge $article (dict "dateCreated" (.Format $iso8601)) }}{{ end -}}
+  {{- with .Lastmod }}{{ $article = merge $article (dict "dateModified" (.Format $iso8601)) }}{{ end -}}
+  {{- with .ExpiryDate }}{{ $article = merge $article (dict "expires" (.Format $iso8601)) }}{{ end -}}
+  {{- with (.Keywords | default .Params.tags) }}{{ $article = merge $article (dict "keywords" .) }}{{ end -}}
+  {{- $graph = slice $article -}}
+
+  {{- if site.Params.enableStructuredBreadcrumbs | default false -}}
+    {{- $items := slice -}}
+    {{- range .Ancestors.Reverse -}}
+      {{- if not .IsHome -}}
+        {{- $items = $items | append (dict "@type" "ListItem" "position" (add (len $items) 1) "name" .Title "item" .Permalink) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $items = $items | append (dict "@type" "ListItem" "position" (add (len $items) 1) "name" .Title "item" .Permalink) -}}
+    {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" $items) -}}
+  {{- end -}}
+
+{{- else if ne .Kind "404" -}}
+  {{- $list := dict "@type" "CollectionPage" "@id" .Permalink "url" .Permalink "name" .Title "inLanguage" site.Language.Locale "isPartOf" $siteRef -}}
+  {{- with partial "page-description.html" . }}{{ $list = merge $list (dict "description" .) }}{{ end -}}
+  {{- $graph = slice $list -}}
+{{- end -}}
+
+{{- with $graph }}
+  <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" . | jsonify | safeJS }}</script>
+{{- end }}
