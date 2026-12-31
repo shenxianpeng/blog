@@ -320,6 +320,14 @@ date: YYYY-MM-DD
   expect to use again.
 - `authors`: Always `shenxianpeng` for the main author.
 - `date`: ISO format `YYYY-MM-DD`. This is the publication date.
+- `lastmod`: optional, `YYYY-MM-DD`. Set it, in both language files, on the day
+  a published page changes in substance: new facts, a rewritten section, an
+  article brought up to date. It becomes the "Updated" date on the page,
+  `dateModified` in the structured data and `<lastmod>` in the sitemap, which
+  is how search engines and AI crawlers tell a maintained page from a stale
+  one. Leave it alone for typos, formatting, link fixes and site-wide edits;
+  without it the page's `date` is used. It is not taken from git, because
+  moves and bulk edits would mark every post as updated.
 - `translate`: optional. Set `translate: false` to opt the post out of the
   automatic English translation in `.github/auto_translate.py` — the script skips
   any post whose front matter carries it. Used by 81 posts so far: pieces aimed
@@ -424,6 +432,12 @@ at `/` and English under `/en/`.
   `/<path>/`, and `/<path>/` to `/zh-cn/<path>/` for Chinese pages that have no
   English page at that path. Nothing goes in front matter. A Chinese post's old
   URL serves its English version once one exists.
+- **Posts without a year.** Until 2025-10 a post's address had no year:
+  `/posts/<slug>/` (Chinese, the default language then) and
+  `/en/posts/<slug>/`. The same partial redirects both for every post dated
+  before the move, to the English post when there is one and to the Chinese
+  one otherwise. `/contributions/`, the Hexo site's list of open-source work,
+  redirects to Projects there too.
 - **Hexo URLs.** Before 2025-08 posts lived at `/YYYY/MM/slug/`. Those
   addresses are front-matter `aliases`, on `index.md` when the Hexo post was
   Chinese and on `index.en.md` when it was English. A Hexo address that is not
@@ -439,6 +453,15 @@ at `/` and English under `/en/`.
   static redirects in `static/` back to the first page.
 - **Feeds.** English is `/index.xml`, Chinese is `/zh-cn/index.xml`. The Pages
   workflow copies the English feed to `/en/index.xml`, its old address.
+  Both list every post with its summary, and carry the newest 30 in full
+  (`<content:encoded>`, `$fullText` in `layouts/_default/rss.xml`) with links
+  and image addresses made absolute. Section, tag and series feeds are
+  summary-only.
+- **Structured data.** `layouts/partials/schema.html` writes each page's
+  JSON-LD: the author as one Person (`<site root>#person`, profiles from
+  `params.author.links`), an Article per post with its summary, cover and
+  dates, a ProfilePage on About that also lists the projects of
+  `data/pipeline.yaml`, and a CollectionPage on lists.
 - **Comments.** Giscus threads are keyed by the pre-2026-09 path
   (`posts/x/` for Chinese, `en/posts/x/` for English) in
   `layouts/partials/comments.html`, so the two languages never share a thread.
