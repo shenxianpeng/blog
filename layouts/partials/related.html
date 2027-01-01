@@ -7,7 +7,7 @@
   article and is left out: it would match every post of its year.
 */ -}}
 {{- if .Params.showRelatedContent | default (site.Params.article.showRelatedContent | default false) -}}
-  {{- $related := (where site.RegularPages "Section" "ne" "now").Related . | first 6 -}}
+  {{- $related := (where site.RegularPages "Path" "ne" "/now").Related . | first 6 -}}
   {{- with $related -}}
     <section class="post-related">
       <h2 class="post-footer-label">{{ i18n "article.related_articles" }}</h2>

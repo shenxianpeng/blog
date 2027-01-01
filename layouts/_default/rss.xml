@@ -15,7 +15,8 @@
   site.
 
   The Now page (content/now/) is not in the feed. It is a page that changes
-  every month, not a post, and its date would keep it at the top.
+  every month, not a post, and its date would keep it at the top. It is
+  matched by its path: a page directly under content/ has no section.
 */ -}}
 {{- $fullText := 30 -}}
 {{- $root := strings.TrimSuffix "/" (absURL "/") -}}
@@ -23,7 +24,7 @@
 {{- if .IsHome -}}{{ $pctx = .Site }}{{- end -}}
 {{- $pages := slice -}}
 {{- if or $.IsHome $.IsSection -}}
-{{- $pages = where $pctx.RegularPages "Section" "ne" "now" -}}
+{{- $pages = where $pctx.RegularPages "Path" "ne" "/now" -}}
 {{- else -}}
 {{- $pages = $pctx.Pages -}}
 {{- end -}}
