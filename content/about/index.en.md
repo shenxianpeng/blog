@@ -82,8 +82,6 @@ More on each of them on the [Projects](/portfolio/) page.
 
 {{< progress >}}
 
-What I am working on this month is on the [Now](/now/) page.
-
 ## Community
 
 Member of the Jenkins GitHub organization. Writing here since 2017; the Chinese posts also go out on WeChat (沈显鹏).

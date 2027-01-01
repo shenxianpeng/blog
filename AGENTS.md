@@ -23,7 +23,7 @@ Instructions for AI coding agents working on this repository. This is a personal
   summaries), plus `about/`, `portfolio/` (labelled Projects in the menu; open
   source and the three products side by side), `tags/`, `authors/`. There
   is no résumé page since 2026-11 (see below). The top menu is Posts · Projects · About; Essays (`misc/`),
-  Now (`now/`), Tags and RSS live in the footer. There is no Archive page since 2026-11:
+  Tags and RSS live in the footer. There is no Archive page since 2026-11:
   Posts and Essays list everything, and `/archive/` redirects to Posts.
 - **Deployment:** GitHub Pages via `.github/workflows/pages.yaml`. Netlify runs
   deploy previews on pull requests only — it is not the production host.
@@ -136,19 +136,6 @@ language files only hold the shortcode:
 The numbers in both repeat the home page's `proof` and the About page's
 `facts` and text: change them together. The MkDocs build draws the two
 shortcodes in `mkdocs/convert.py`; change both when the markup changes.
-
-### Now page
-
-`content/now/` (`/now/`, `/zh-cn/now/`) says what the author is working on
-this month, in his spare time. Template `layouts/now/single.html`
-(`mkdocs/overrides/now.html` in the MkDocs build). To update it: add a
-`## <month>` section above the last one in both language files and set
-`lastmod` in both to that day; the page shows it as "Updated". Each item
-should link to something that can be checked (a release, a post). The page
-is kept out of the RSS feeds (`layouts/_default/rss.xml`) and out of
-Related posts (`layouts/partials/related.html`). The rules for the rest of
-the site hold here too: no employer, nothing more exact than "Europe" for
-where he lives (as in `role`), and only his own projects.
 
 Every post and essay ends with a **post footer**
 (`layouts/partials/post-footer.html`, rendered from the

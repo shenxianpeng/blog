@@ -223,14 +223,6 @@ then a 13px line in the UI face, "Sources" in mono and the links a gap
 apart. Nothing folds, so the answers are in the page for a reader and a
 crawler alike. Styles `.faq-*`.
 
-## Now page
-
-`/now/`, linked from the footer menu and from Still going. Its own small
-template (`layouts/now/single.html`): the title as on an article, one line
-of 13px mono with the day it was last updated, then the text in the
-article's measure, one `##` per month with the newest first. No reading
-time, author card, share line, related posts or comments.
-
 ## Résumé page
 
 Removed in 2026-11, so the site names no employer. See AGENTS.md.

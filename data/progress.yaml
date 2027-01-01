@@ -87,23 +87,3 @@ items:
       zh-cn: "每月 PyPI 下载 9 万多次"
     url: https://github.com/commit-check/commit-check
     source: https://pypistats.org/packages/commit-check
-
-  # Shown once the first post of the series is on the site.
-  - count: series
-    series:
-      en: "Jenkins LTS Upgrade Notes"
-      zh-cn: "Jenkins LTS 升级记录"
-    since: 2027
-    name:
-      en: "Jenkins LTS upgrade notes"
-      zh-cn: "写 Jenkins LTS 升级记录"
-    since_text:
-      en: "since 2027, from 2.580"
-      zh-cn: "2027 年起，从 2.580 开始"
-    value:
-      en: "{n} LTS lines in a row"
-      zh-cn: "连续记录第 {n} 个 LTS"
-    gap:
-      en: "none in {years}"
-      zh-cn: "{years} 年没写"
-    page: posts/2027/jenkins-lts-2-580
