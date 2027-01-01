@@ -15,7 +15,9 @@
                  person, with the name in the other language as alternateName.
     About        was an Article dated 2022. Now a ProfilePage about that
                  Person, followed by the projects of data/pipeline.yaml (the
-                 diagram on that page), each with the Person as `maintainer`.
+                 diagram on that page), each with the Person as `maintainer`,
+                 and the questions of data/faq.yaml (the "Ask me" section)
+                 as a FAQPage, each answer with its sources as `citation`.
     lists        section, tag and series pages, and the 404 page, were
                  Articles with a word count. Lists are now a CollectionPage;
                  the 404 page gets nothing.
@@ -71,6 +73,22 @@
     {{- range .projects -}}
       {{- $graph = $graph | append (dict "@type" "CreativeWork" "name" .name "url" .url "maintainer" $personRef) -}}
     {{- end -}}
+  {{- end -}}
+  {{- /* The questions of {{< faq >}} (data/faq.yaml), each with its sources. */ -}}
+  {{- $lang := site.Language.Lang -}}
+  {{- $questions := slice -}}
+  {{- range hugo.Data.faq.items -}}
+    {{- $answer := dict "@type" "Answer" "text" (index .a $lang | default .a.en) -}}
+    {{- $cites := slice -}}
+    {{- range .sources -}}
+      {{- with .url }}{{ $cites = $cites | append . }}{{ end -}}
+      {{- with .page }}{{ with site.GetPage . }}{{ $cites = $cites | append .Permalink }}{{ end }}{{ end -}}
+    {{- end -}}
+    {{- with $cites }}{{ $answer = merge $answer (dict "citation" .) }}{{ end -}}
+    {{- $questions = $questions | append (dict "@type" "Question" "name" (index .q $lang | default .q.en) "acceptedAnswer" $answer) -}}
+  {{- end -}}
+  {{- with $questions -}}
+    {{- $graph = $graph | append (dict "@type" "FAQPage" "@id" (printf "%s#faq" $.Permalink) "url" $.Permalink "inLanguage" site.Language.Locale "isPartOf" $siteRef "about" $personRef "mainEntity" .) -}}
   {{- end -}}
 
 {{- else if .IsPage -}}

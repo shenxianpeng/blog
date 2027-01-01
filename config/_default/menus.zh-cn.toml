@@ -40,6 +40,11 @@ weight = 3
   weight = 10
 
 [[footer]]
+  name = "近况"
+  pageRef = "now"
+  weight = 20
+
+[[footer]]
   name = "标签"
   pageRef = "tags"
   weight = 30

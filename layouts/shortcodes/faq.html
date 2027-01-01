@@ -1,0 +1,31 @@
+{{- /*
+  {{< faq >}}: "Ask me" on the About page. Each question of data/faq.yaml
+  as a heading, its answer as a paragraph, and a line of links to where the
+  answer can be checked. Everything is in the HTML as text, nothing folds,
+  so a reader, a search engine and an AI crawler all get the same page.
+  layouts/partials/schema.html writes the same questions as a FAQPage.
+  Styles: .faq-* in assets/css/custom.css; the heading and the answer take
+  the article's own.
+*/ -}}
+{{- $d := hugo.Data.faq -}}
+{{- $lang := .Page.Language.Lang -}}
+<div class="faq">
+  {{- range $d.items }}
+  <section class="faq-item" id="faq-{{ .id }}">
+    <h3>{{ index .q $lang | default .q.en }}</h3>
+    <p>{{ index .a $lang | default .a.en }}</p>
+    {{- with .sources }}
+    <p class="faq-sources"><span class="faq-sources-label">{{ index $d.label $lang | default $d.label.en }}</span>
+      {{- range . }}
+        {{- $href := .url -}}
+        {{- with .page }}{{ with site.GetPage . }}{{ $href = .RelPermalink }}{{ end }}{{ end }}
+        {{- /* A `page` with no version in this language is left out. */ -}}
+        {{- if $href }}
+      <a href="{{ $href }}">{{ index .label $lang | default .label.en }}</a>
+        {{- end }}
+      {{- end }}
+    </p>
+    {{- end }}
+  </section>
+  {{- end }}
+</div>

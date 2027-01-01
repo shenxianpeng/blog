@@ -30,7 +30,7 @@ once and the converter deleted.
 | `mkdocs.yml` | Site, languages (English at `/`, Chinese at `/zh-cn/`), theme, plugins. |
 | `mkdocs/convert.py` | Writes `.mkdocs/docs/` from `content/`: `index.md` (Chinese) becomes `index.zh-cn.md`, `index.en.md` becomes `index.md`; `summary` becomes `description`; the shortcodes become HTML; portfolio entries go into the Projects page's front matter. |
 | `mkdocs/hooks.py` | Page-bundle posts in `posts/` and `misc/`; tag, series, category and author pages; RSS at `/index.xml` and per section, tag and series; `aliases` and the `/en/…` redirects; related posts, the post footer and the giscus term; Hugo's reading time. |
-| `mkdocs/overrides/` | The home, list, tags, projects, about and post templates, ported from `layouts/`. |
+| `mkdocs/overrides/` | The home, list, tags, projects, about, now and post templates, ported from `layouts/`. |
 | `mkdocs/assets/css/blowfish-prose.css` | Blowfish's article typography and Chroma's code colours, copied once from the Hugo build. |
 | `mkdocs/assets/css/sumi-evergreen.css` | Blowfish's body box, Sumi's variables on Evergreen, and Sumi's header, article, table of contents and footer drawn as Blowfish drew them. |
 
