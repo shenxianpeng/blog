@@ -101,8 +101,8 @@ items:
       en: "since 2027, from 2.580"
       zh-cn: "2027 年起，从 2.580 开始"
     value:
-      en: "{n} LTS lines written up"
-      zh-cn: "记录了 {n} 个 LTS"
+      en: "{n} LTS lines in a row"
+      zh-cn: "连续记录第 {n} 个 LTS"
     gap:
       en: "none in {years}"
       zh-cn: "{years} 年没写"
