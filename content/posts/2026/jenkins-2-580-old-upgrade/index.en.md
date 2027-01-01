@@ -8,7 +8,10 @@ tags:
 authors:
   - shenxianpeng
 date: 2026-10-21
+lastmod: 2027-01-01
 ---
+
+> Update, 2027-01-01: this post covers 2.580.1 right after its release. I have since recounted the results and rehearsed 2.580.3. The full picture is in [Jenkins 2.580 LTS Upgrade Notes](/posts/2027/jenkins-lts-2-580/). One thing differs from what you read below: from 2.361.4 to 2.426.3 a core-only upgrade also costs some plugins features, so the problems are not limited to 2.346.3 and older.
 
 Jenkins 2.574 and 2.577 removed the plugins that were split out of core over the years from `jenkins.war`, such as Instance Identity, SSH server and JAXB. 2.580.1 is the first LTS release without them.
 
