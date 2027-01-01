@@ -23,7 +23,7 @@ Instructions for AI coding agents working on this repository. This is a personal
   summaries), plus `about/`, `portfolio/` (labelled Projects in the menu; open
   source and the three products side by side), `tags/`, `authors/`. There
   is no résumé page since 2026-11 (see below). The top menu is Posts · Projects · About; Essays (`misc/`),
-  Tags and RSS live in the footer. There is no Archive page since 2026-11:
+  Now (`now/`), Tags and RSS live in the footer. There is no Archive page since 2026-11:
   Posts and Essays list everything, and `/archive/` redirects to Posts.
 - **Deployment:** GitHub Pages via `.github/workflows/pages.yaml`. Netlify runs
   deploy previews on pull requests only — it is not the production host.
@@ -114,6 +114,41 @@ the same pipeline as a diagram with the `{{</* pipeline */>}}` shortcode
 wide screen and a vertical line on a phone. Its first four stages are the
 home page's; the home card leaves out the fifth, support. Change the shared
 ones together.
+
+Two more sections of the About page are drawn from data files, so both
+language files only hold the shortcode:
+
+- **Still going**, `{{</* progress */>}}` (`layouts/shortcodes/progress.html`,
+  `data/progress.yaml`, styles `.progress-*`): things the author has kept
+  doing for years, one row each with one square per year. Rows with `count`
+  (posts and essays, year-end reviews, the posts of a series) are counted
+  from `content/` at build time; a counted row with nothing to count is not
+  drawn, so a row can be added before its first post. The other rows carry a
+  number checked by hand with a `source`; when you check them, update
+  `checked` too. Do not add a target or an end year that the author has not
+  stated himself.
+- **Ask me**, `{{</* faq */>}}` (`layouts/shortcodes/faq.html`,
+  `data/faq.yaml`, styles `.faq-*`): questions with short answers, each
+  followed by links to where the answer can be checked. Every answer needs
+  a source, and the answer is plain text. `schema.html` repeats them as a
+  FAQPage.
+
+The numbers in both repeat the home page's `proof` and the About page's
+`facts` and text: change them together. The MkDocs build draws the two
+shortcodes in `mkdocs/convert.py`; change both when the markup changes.
+
+### Now page
+
+`content/now/` (`/now/`, `/zh-cn/now/`) says what the author is working on
+this month, in his spare time. Template `layouts/now/single.html`
+(`mkdocs/overrides/now.html` in the MkDocs build). To update it: add a
+`## <month>` section above the last one in both language files and set
+`lastmod` in both to that day; the page shows it as "Updated". Each item
+should link to something that can be checked (a release, a post). The page
+is kept out of the RSS feeds (`layouts/_default/rss.xml`) and out of
+Related posts (`layouts/partials/related.html`). The rules for the rest of
+the site hold here too: no employer, nothing more exact than "Europe" for
+where he lives (as in `role`), and only his own projects.
 
 Every post and essay ends with a **post footer**
 (`layouts/partials/post-footer.html`, rendered from the
@@ -461,7 +496,8 @@ at `/` and English under `/en/`.
   JSON-LD: the author as one Person (`<site root>#person`, profiles from
   `params.author.links`), an Article per post with its summary, cover and
   dates, a ProfilePage on About that also lists the projects of
-  `data/pipeline.yaml`, and a CollectionPage on lists.
+  `data/pipeline.yaml` and the questions of `data/faq.yaml` as a FAQPage,
+  and a CollectionPage on lists.
 - **Comments.** Giscus threads are keyed by the pre-2026-09 path
   (`posts/x/` for Chinese, `en/posts/x/` for English) in
   `layouts/partials/comments.html`, so the two languages never share a thread.

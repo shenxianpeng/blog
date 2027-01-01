@@ -2,7 +2,7 @@
 title: "关于"
 date: 2022-06-13T20:55:37+01:00
 # The day the text last changed in substance (AGENTS.md, "Front Matter").
-lastmod: 2026-12-28
+lastmod: 2027-01-01
 draft: false
 
 showDate : false
@@ -80,9 +80,21 @@ DevOps 与发布工程师。我做开源工具，帮团队把软件稳稳发出�
 
 每一个的细节都在[作品](/zh-cn/portfolio/)页。
 
+## 一直在做的事
+
+{{< progress >}}
+
+这个月具体在忙什么，写在[近况](/zh-cn/now/)里。
+
 ## 社区
 
 Jenkins GitHub 组织成员。博客从 2017 年写到现在，中文版同步发在公众号「沈显鹏」。
+
+## 问我
+
+常被问到的几个问题，每条后面附了出处。
+
+{{< faq >}}
 
 ## 支持我
 

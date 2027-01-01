@@ -23,7 +23,9 @@ what Hugo did.
 Front matter: `summary` becomes `description`, `author` becomes `authors`;
 the rest is kept (tags, series, aliases, date). Portfolio entries, which are
 not pages in Hugo, are folded into the Projects page's front matter. The few
-shortcodes are rewritten to HTML.
+shortcodes are rewritten to HTML, the About page's {{< progress >}} and
+{{< faq >}} from the same data files as in Hugo (data/progress.yaml,
+data/faq.yaml).
 
 Files that Hugo takes from assets/ and static/ are copied to where the
 templates expect them.
@@ -102,8 +104,120 @@ def pipeline_html(lang: str) -> str:
     return f'<div class="pipeline" role="list" aria-label="{label}">{"".join(steps)}</div>'
 
 
+def _data(name: str) -> dict:
+    return yaml.safe_load((ROOT / 'data' / f'{name}.yaml').read_text(encoding='utf-8'))
+
+
+def _pick(value, lang: str) -> str:
+    """A `{en: ..., zh-cn: ...}` entry of a data file in the page's language."""
+    return (value.get(lang) or value['en']) if isinstance(value, dict) else value
+
+
+def _page_url(path: str, lang: str) -> str | None:
+    """Hugo's site.GetPage + RelPermalink: the page at content/<path> in this
+    language, or None when it has no version in it."""
+    base = CONTENT / path
+    names = ('index.en.md', '_index.en.md') if lang == 'en' else ('index.md', '_index.md')
+    if not any((base / n).exists() for n in names):
+        return None
+    return f"{'/zh-cn' if lang == 'zh-cn' else ''}/{path.strip('/')}/"
+
+
+def _chinese_pages(section: str):
+    """Front matter, directory and year of each published Chinese page of a
+    section: what Hugo's RegularPages holds for it."""
+    for src in sorted((CONTENT / section).rglob('index.md')):
+        meta, _ = split_front_matter(src.read_text(encoding='utf-8'))
+        date = as_date(meta.get('date'))
+        if meta.get('draft') or not date or date > TODAY:
+            continue
+        yield meta, src.parent, date.year
+
+
+def progress_html(lang: str) -> str:
+    """{{< progress >}}: layouts/shortcodes/progress.html."""
+    d = _data('progress')
+    this_year = TODAY.year
+    years = range(min(int(i['since']) for i in d['items']), this_year + 1)
+    rows = []
+    for item in d['items']:
+        since, kind, counts = int(item['since']), item.get('count'), {}
+        if kind == 'writing':
+            for section in ('posts', 'misc'):
+                for _, _, year in _chinese_pages(section):
+                    counts[year] = counts.get(year, 0) + 1
+        elif kind == 'summaries':
+            for _, folder, _ in _chinese_pages('misc'):
+                m = re.fullmatch(r'(\d{4})-summary', folder.name)
+                if m:
+                    counts[int(m.group(1))] = counts.get(int(m.group(1)), 0) + 1
+        elif kind == 'series':
+            for section in ('posts', 'misc'):
+                for meta, _, year in _chinese_pages(section):
+                    if item['series']['zh-cn'] in (meta.get('series') or []):
+                        counts[year] = counts.get(year, 0) + 1
+        total = sum(counts.get(y, 0) for y in years)
+        if kind and not total:
+            continue  # a counted row with nothing to count yet is not drawn
+        gaps = [str(y) for y in years if kind and since <= y < this_year and not counts.get(y)]
+        cells = []
+        for y in years:
+            n = counts.get(y, 0)
+            if y < since:
+                cells.append('<i class="progress-cell"></i>')
+            elif y == this_year:
+                cells.append(f'<i class="progress-cell is-now" title="{y}"></i>')
+            elif not kind:
+                cells.append(f'<i class="progress-cell is-done" title="{y}"></i>')
+            elif n:
+                cells.append(f'<i class="progress-cell is-done" title="{y}: {n}"></i>')
+            else:
+                cells.append(f'<i class="progress-cell is-empty" title="{y}: 0"></i>')
+        name = _pick(item['name'], lang)
+        href = item.get('url') or (_page_url(item['page'], lang) if item.get('page') else None)
+        if href:
+            name = f'<a href="{href}">{name}</a>'
+        value = _pick(item['value'], lang).replace('{n}', str(total))
+        if item.get('source'):
+            value = f'<a href="{item["source"]}">{value}</a>'
+        if gaps:
+            sep = '、' if lang == 'zh-cn' else ', '
+            value += f'<span class="progress-gap">{_pick(item["gap"], lang).replace("{years}", sep.join(gaps))}</span>'
+        rows.append(f'<div class="progress-row" role="listitem"><div class="progress-what">'
+                    f'<span class="progress-name">{name}</span> '
+                    f'<span class="progress-since">{_pick(item["since_text"], lang)}</span></div>'
+                    f'<div class="progress-cells" aria-hidden="true">{"".join(cells)}</div>'
+                    f'<div class="progress-value">{value}</div></div>')
+    checked = as_date(d['checked'])
+    date = (f'{checked.year} 年 {checked.month} 月 {checked.day} 日' if lang == 'zh-cn'
+            else f'{checked.day} {checked.strftime("%B")} {checked.year}')
+    return (f'<div class="progress" role="list" aria-label="{_pick(d["label"], lang)}" style="--progress-years: {len(years)}">'
+            f'{"".join(rows)}<div class="progress-axis" aria-hidden="true"><span class="progress-axis-years">'
+            f'<span>{years[0]}</span><span>{this_year}</span></span></div></div>\n'
+            f'<p class="progress-note">{_pick(d["note"], lang).replace("{date}", date)}</p>')
+
+
+def faq_html(lang: str) -> str:
+    """{{< faq >}}: layouts/shortcodes/faq.html."""
+    d = _data('faq')
+    items = []
+    for item in d['items']:
+        links = []
+        for source in item.get('sources') or []:
+            href = source.get('url') or _page_url(source['page'], lang)
+            if href:
+                links.append(f'<a href="{href}">{_pick(source["label"], lang)}</a>')
+        sources = (f'<p class="faq-sources"><span class="faq-sources-label">{_pick(d["label"], lang)}</span> '
+                   f'{" ".join(links)}</p>') if links else ''
+        items.append(f'<section class="faq-item" id="faq-{item["id"]}"><h3>{_pick(item["q"], lang)}</h3>'
+                     f'<p>{_pick(item["a"], lang)}</p>{sources}</section>')
+    return f'<div class="faq">{"".join(items)}</div>'
+
+
 def shortcodes(body: str, lang: str) -> str:
     body = re.sub(r'\{\{<\s*pipeline\s*>\}\}', lambda m: pipeline_html(lang), body)
+    body = re.sub(r'\{\{<\s*progress\s*>\}\}', lambda m: progress_html(lang), body)
+    body = re.sub(r'\{\{<\s*faq\s*>\}\}', lambda m: faq_html(lang), body)
     body = re.sub(r'\{\{<\s*gallery\s*>\}\}', '<div class="gallery" markdown="0">', body)
     body = re.sub(r'\{\{<\s*/gallery\s*>\}\}', '</div>', body)
 
@@ -205,6 +319,10 @@ def convert_page(src: Path, lang: str, section: str) -> tuple[dict, str | None] 
     lastmod = as_date(meta.get('lastmod'))
     if lastmod and date and lastmod > date:
         out['updated'] = lastmod
+    elif section == 'now' and (lastmod or date):
+        out['updated'] = lastmod or date  # the Now page always shows it
+    if section == 'now':
+        out['hide'] = ['toc']  # as in Hugo: a short list needs no contents
     if section in ('posts', 'misc'):
         out['section'] = section
     # The cover is the picture on shared links (og:image), as with Hugo.
@@ -273,7 +391,7 @@ def main() -> int:
 
     # Pages with a template of their own (mkdocs/overrides/).
     templates = {'index': 'home.html', 'posts/index': 'list.html', 'misc/index': 'list.html',
-                 'about/index': 'about.html', 'tags/index': 'tags.html'}
+                 'about/index': 'about.html', 'now/index': 'now.html', 'tags/index': 'tags.html'}
     for stem, template in templates.items():
         for suffix in LANGS.values():
             page = OUT / f'{stem}{suffix}.md'

@@ -1,0 +1,109 @@
+# "Still going" on the About page ({{< progress >}},
+# layouts/shortcodes/progress.html): things the author has kept doing for
+# years, one row each, with one square per year on a shared axis.
+#
+# A row with `count` gets its squares and its number from the site itself at
+# build time, so they cannot go stale:
+#   writing    posts and essays (content/posts, content/misc), by year
+#   summaries  the year-end reviews (content/misc/YYYY-summary), by that year
+#   series     the posts of one series (`series`, its Chinese and English
+#              names as in the posts' front matter), by year
+# A year with nothing is drawn empty and named in `gap`. A counted row with
+# nothing to count yet is left out of the page.
+#
+# A row without `count` states a number checked by hand: `value` is the
+# claim, `source` is where to check it. When you check them again, change
+# `checked`. The same numbers are in `proof` on the home page, in the About
+# page's `facts` and text, and in data/faq.yaml; change them together.
+#
+# {n} in `value` is the total; {years} in `gap` the years with nothing.
+# The current year is drawn hollow, as under way, on every row.
+
+checked: 2027-01-01
+
+label:
+  en: "What I have kept doing, year by year."
+  zh-cn: "一直在做的事，一格是一年。"
+
+note:
+  en: "One square is one year; the hollow one is this year. Post counts are taken from this site when it is built. The other numbers were checked on {date}."
+  zh-cn: "一格是一年，空心那格是今年。文章数是建站时从本站数出来的，其他数字核对于 {date}。"
+
+items:
+  - count: writing
+    since: 2017
+    name:
+      en: "Writing this blog"
+      zh-cn: "写博客"
+    since_text:
+      en: "since 2017"
+      zh-cn: "2017 年起"
+    value:
+      en: "{n} posts and essays"
+      zh-cn: "{n} 篇文章和随笔"
+    gap:
+      en: "none in {years}"
+      zh-cn: "{years} 年没写"
+    page: posts
+
+  - count: summaries
+    since: 2019
+    name:
+      en: "A year-end review"
+      zh-cn: "写年终总结"
+    since_text:
+      en: "since 2019"
+      zh-cn: "2019 年起"
+    value:
+      en: "{n} written"
+      zh-cn: "写了 {n} 篇"
+    gap:
+      en: "none in {years}"
+      zh-cn: "{years} 年没写"
+    page: misc
+
+  - since: 2021
+    name:
+      en: "cpp-linter"
+      zh-cn: "cpp-linter"
+    since_text:
+      en: "since April 2021"
+      zh-cn: "2021 年 4 月起"
+    value:
+      en: "1,000+ repositories depend on it"
+      zh-cn: "1000 多个仓库在用"
+    url: https://github.com/cpp-linter
+    source: https://github.com/cpp-linter/cpp-linter-action/network/dependents
+
+  - since: 2022
+    name:
+      en: "commit-check"
+      zh-cn: "commit-check"
+    since_text:
+      en: "since April 2022"
+      zh-cn: "2022 年 4 月起"
+    value:
+      en: "90,000+ downloads a month"
+      zh-cn: "每月 PyPI 下载 9 万多次"
+    url: https://github.com/commit-check/commit-check
+    source: https://pypistats.org/packages/commit-check
+
+  # Shown once the first post of the series is on the site.
+  - count: series
+    series:
+      en: "Jenkins LTS Upgrade Notes"
+      zh-cn: "Jenkins LTS 升级记录"
+    since: 2027
+    name:
+      en: "Jenkins LTS upgrade notes"
+      zh-cn: "写 Jenkins LTS 升级记录"
+    since_text:
+      en: "since 2027, from 2.580"
+      zh-cn: "2027 年起，从 2.580 开始"
+    value:
+      en: "{n} LTS lines written up"
+      zh-cn: "记录了 {n} 个 LTS"
+    gap:
+      en: "none in {years}"
+      zh-cn: "{years} 年没写"
+    page: posts/2027/jenkins-lts-2-580
