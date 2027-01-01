@@ -2,7 +2,7 @@
 title: "About"
 date: 2022-06-13T20:55:37+01:00
 # The day the text last changed in substance (AGENTS.md, "Front Matter").
-lastmod: 2026-12-28
+lastmod: 2027-01-01
 draft: false
 
 showDate : false
@@ -78,9 +78,21 @@ On the side I also build [Keelhaven](https://keelhaven.app), a free Mac app that
 
 More on each of them on the [Projects](/portfolio/) page.
 
+## Still going
+
+{{< progress >}}
+
+What I am working on this month is on the [Now](/now/) page.
+
 ## Community
 
 Member of the Jenkins GitHub organization. Writing here since 2017; the Chinese posts also go out on WeChat (沈显鹏).
+
+## Ask me
+
+Questions I get asked, each with where you can check the answer.
+
+{{< faq >}}
 
 ## Support
 

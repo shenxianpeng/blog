@@ -1,0 +1,98 @@
+{{- /*
+  {{< progress >}}: "Still going" on the About page. One row per thing the
+  author has kept doing for years: its name and since when, one square per
+  year, and one number. All rows share one year axis, from the earliest
+  `since` to this year, so a later start shows as a shorter row.
+
+  A square is done (a year with something in it), empty (a year with
+  nothing), or "now" (this year, still under way, on every row). Rows with
+  `count` are counted from the Chinese site, which has every post, and are
+  left out while there is nothing to count; the others are filled from
+  `since` on. Data and the rules for its numbers:
+  data/progress.yaml. Styles: .progress-* in assets/css/custom.css.
+
+  The squares are decoration for a screen reader (aria-hidden): the row's
+  text already says since when, how many, and which years have nothing.
+  Plain divs with list roles, so the theme's .prose list styles stay out.
+*/ -}}
+{{- $d := hugo.Data.progress -}}
+{{- $lang := .Page.Language.Lang -}}
+{{- $zh := site -}}
+{{- range hugo.Sites }}{{ if eq .Language.Lang "zh-cn" }}{{ $zh = . }}{{ end }}{{ end -}}
+{{- $thisYear := now.Year -}}
+{{- $first := $thisYear -}}
+{{- range $d.items }}{{ if lt (int .since) $first }}{{ $first = int .since }}{{ end }}{{ end -}}
+{{- $years := seq $first $thisYear -}}
+<div class="progress" role="list" aria-label="{{ index $d.label $lang | default $d.label.en }}" style="--progress-years: {{ len $years }}">
+  {{- range $d.items }}
+    {{- $item := . -}}
+    {{- $since := int .since -}}
+    {{- $counts := dict -}}
+    {{- if eq .count "writing" -}}
+      {{- range where $zh.RegularPages "Section" "in" (slice "posts" "misc") -}}
+        {{- $y := string .Date.Year -}}
+        {{- $counts = merge $counts (dict $y (add 1 (index $counts $y | default 0))) -}}
+      {{- end -}}
+    {{- else if eq .count "summaries" -}}
+      {{- range where $zh.RegularPages "Section" "misc" -}}
+        {{- with .File }}{{ with findRESubmatch `^(\d{4})-summary$` (path.Base .Dir) -}}
+          {{- $y := index (index . 0) 1 -}}
+          {{- $counts = merge $counts (dict $y (add 1 (index $counts $y | default 0))) -}}
+        {{- end }}{{ end -}}
+      {{- end -}}
+    {{- else if eq .count "series" -}}
+      {{- $series := index .series "zh-cn" -}}
+      {{- range $zh.RegularPages -}}
+        {{- if in (.Params.series | default slice) $series -}}
+          {{- $y := string .Date.Year -}}
+          {{- $counts = merge $counts (dict $y (add 1 (index $counts $y | default 0))) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $total := 0 -}}
+    {{- $gaps := slice -}}
+    {{- range $years -}}
+      {{- $n := index $counts (string .) | default 0 -}}
+      {{- $total = add $total $n -}}
+      {{- if and $item.count (ge . $since) (lt . $thisYear) (eq $n 0) }}{{ $gaps = $gaps | append (string .) }}{{ end -}}
+    {{- end -}}
+    {{- $name := index .name $lang | default .name.en -}}
+    {{- $value := replace (index .value $lang | default .value.en) "{n}" (string $total) -}}
+    {{- $href := "" -}}
+    {{- with .page }}{{ with site.GetPage . }}{{ $href = .RelPermalink }}{{ end }}{{ end -}}
+    {{- with .url }}{{ $href = . }}{{ end }}
+    {{- /* A counted row with nothing to count yet is not drawn. */ -}}
+    {{- if or (not .count) (gt $total 0) }}
+  <div class="progress-row" role="listitem">
+    <div class="progress-what">
+      <span class="progress-name">{{ if $href }}<a href="{{ $href }}">{{ $name }}</a>{{ else }}{{ $name }}{{ end }}</span>
+      <span class="progress-since">{{ index .since_text $lang | default .since_text.en }}</span>
+    </div>
+    <div class="progress-cells" aria-hidden="true">
+      {{- range $years -}}
+        {{- $n := index $counts (string .) | default 0 -}}
+        {{- if lt . $since -}}
+          <i class="progress-cell"></i>
+        {{- else if eq . $thisYear -}}
+          <i class="progress-cell is-now" title="{{ . }}"></i>
+        {{- else if not $item.count -}}
+          <i class="progress-cell is-done" title="{{ . }}"></i>
+        {{- else if gt $n 0 -}}
+          <i class="progress-cell is-done" title="{{ . }}: {{ $n }}"></i>
+        {{- else -}}
+          <i class="progress-cell is-empty" title="{{ . }}: 0"></i>
+        {{- end -}}
+      {{- end -}}
+    </div>
+    <div class="progress-value">
+      {{- with .source }}<a href="{{ . }}">{{ $value }}</a>{{ else }}{{ $value }}{{ end -}}
+      {{- if $gaps }}<span class="progress-gap">{{ replace (index .gap $lang | default .gap.en) "{years}" (delimit $gaps (cond (eq $lang "zh-cn") "、" ", ")) }}</span>{{ end -}}
+    </div>
+  </div>
+    {{- end }}
+  {{- end }}
+  <div class="progress-axis" aria-hidden="true"><span class="progress-axis-years"><span>{{ $first }}</span><span>{{ $thisYear }}</span></span></div>
+</div>
+{{- $checked := time.AsTime $d.checked -}}
+{{- $date := cond (eq $lang "zh-cn") ($checked.Format "2006 年 1 月 2 日") ($checked.Format "2 January 2006") }}
+<p class="progress-note">{{ replace (index $d.note $lang | default $d.note.en) "{date}" $date }}</p>

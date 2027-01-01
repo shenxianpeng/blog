@@ -259,6 +259,212 @@ samp {
   }
 }
 
+/* ---- Still going ---------------------------------------------------------
+   {{< progress >}} on the About page (layouts/shortcodes/progress.html, data
+   in data/progress.yaml): one row per long-running thing, with its name and
+   start, one square per year, and one number. Every row draws the same
+   years (--progress-years of them, set by the shortcode), so the squares of
+   all rows line up as one time axis and a later start is a shorter row.
+   A square is filled (a year done), grey (a year with nothing) or hollow
+   (this year). Grey and filled differ in lightness as well as hue, and the
+   row's text names the years with nothing. */
+
+.progress {
+  --progress-accent: var(--color-primary-600);
+  --progress-cell: 0.75rem;
+  --progress-gap: 0.1875rem;
+  margin: 1.5rem 0 0;
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.dark .progress {
+  --progress-accent: var(--color-primary-400);
+}
+
+.progress-row,
+.progress-axis {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.25fr);
+  column-gap: 1.25rem;
+  align-items: center;
+}
+
+.progress-row {
+  padding: 0.65rem 0;
+  border-bottom: 1px solid rgb(var(--color-neutral-200));
+}
+
+.progress-what {
+  display: flex;
+  flex-direction: column;
+}
+
+.progress-name {
+  color: rgb(var(--color-neutral-900));
+  font-weight: 600;
+}
+
+.article-content .progress-name a {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+}
+
+.progress-since,
+.progress-axis {
+  color: rgb(var(--color-neutral-500));
+  font-size: 0.75rem;
+}
+
+.progress-axis {
+  font-family: var(--font-code);
+}
+
+.progress-cells,
+.progress-axis-years {
+  grid-column: 2;
+}
+
+.progress-cells {
+  display: flex;
+  gap: var(--progress-gap);
+}
+
+.progress-cell {
+  flex: none;
+  width: var(--progress-cell);
+  height: var(--progress-cell);
+  border-radius: 2px;
+}
+
+.progress-cell.is-done {
+  background: rgb(var(--progress-accent));
+}
+
+.progress-cell.is-empty {
+  background: rgb(var(--color-neutral-200));
+}
+
+.progress-cell.is-now {
+  box-shadow: inset 0 0 0 1.5px rgb(var(--progress-accent));
+}
+
+.progress-value {
+  color: rgb(var(--color-neutral-900));
+  text-align: right;
+}
+
+.article-content .progress-value a {
+  color: rgb(var(--progress-accent));
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.article-content .progress :is(.progress-name, .progress-value) a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.progress-gap {
+  display: block;
+  color: rgb(var(--color-neutral-500));
+  font-size: 0.8125rem;
+}
+
+/* The first and the last year, under the first and the last square. */
+.progress-axis {
+  padding-top: 0.4rem;
+}
+
+.progress-axis-years {
+  display: flex;
+  justify-content: space-between;
+  width: calc(var(--progress-years) * (var(--progress-cell) + var(--progress-gap)) - var(--progress-gap));
+}
+
+.article-content .progress-note {
+  margin: 0.75rem 0 1.25rem;
+  color: rgb(var(--color-neutral-500));
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+.dark .progress-row {
+  border-color: rgb(var(--color-neutral-700));
+}
+
+.dark :is(.progress-name, .progress-value) {
+  color: rgb(var(--color-neutral));
+}
+
+.dark :is(.progress-since, .progress-axis, .progress-gap),
+.dark .article-content .progress-note {
+  color: rgb(var(--color-neutral-400));
+}
+
+.dark .progress-cell.is-empty {
+  background: rgb(var(--color-neutral-600));
+}
+
+/* Three columns need about 30rem; below that a row stacks. */
+@media (max-width: 559px) {
+  .progress-row,
+  .progress-axis {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.4rem;
+  }
+
+  .progress-what {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+
+  .progress-cells,
+  .progress-axis-years {
+    grid-column: 1;
+  }
+
+  .progress-value {
+    text-align: left;
+  }
+
+  .progress-gap {
+    display: inline;
+    margin-left: 0.6rem;
+  }
+}
+
+/* ---- Ask me ---------------------------------------------------------------
+   {{< faq >}} on the About page (layouts/shortcodes/faq.html, data in
+   data/faq.yaml). The question and the answer are the article's own h3 and
+   paragraph; only the line of sources is styled here: small UI text, the
+   label in mono, the links a gap apart. */
+
+.article-content .faq-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.9rem;
+  margin-top: -0.5rem;
+  color: rgb(var(--color-neutral-500));
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+.faq-sources-label {
+  font-family: var(--font-code);
+  font-size: 0.75rem;
+  line-height: 1.7;
+}
+
+.dark .article-content .faq-sources {
+  color: rgb(var(--color-neutral-400));
+}
+
 /* ---- Home page --------------------------------------------------------
    layouts/partials/home/landing.html, layouts/index.html,
    layouts/partials/recent-articles/main.html, layouts/partials/home/demo-*.

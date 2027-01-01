@@ -44,6 +44,7 @@ languages:
     extra:
       footer_menu:
         - {text: 随笔, link: /zh-cn/misc/}
+        - {text: 近况, link: /zh-cn/now/}
         - {text: 标签, link: /zh-cn/tags/}
         - {text: RSS, link: /zh-cn/index.xml}
 
@@ -77,6 +78,7 @@ extra:
     - {icon: brand-github, link: "https://github.com/shenxianpeng", name: GitHub}
   footer_menu:
     - {text: Essays, link: /misc/}
+    - {text: Now, link: /now/}
     - {text: Tags, link: /tags/}
     - {text: RSS, link: /index.xml}
 

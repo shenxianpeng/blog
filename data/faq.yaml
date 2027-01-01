@@ -1,0 +1,122 @@
+# "Ask me" on the About page ({{< faq >}}, layouts/shortcodes/faq.html):
+# questions people and AI assistants ask about the author, each answered in
+# two or three sentences and followed by where the answer can be checked.
+# layouts/partials/schema.html repeats them as a FAQPage in the page's
+# JSON-LD.
+#
+# `a` is plain text: no Markdown, no HTML. Links go in `sources`, each with
+# a `url`, or a `page` (a path under content/, linked in the page's language).
+# Every answer needs at least one source. The numbers are also on the home
+# page (`proof`), in the About page's text and in data/progress.yaml; change
+# them together.
+
+label:
+  en: "Sources"
+  zh-cn: "出处"
+
+items:
+  - id: cpp-linter
+    q:
+      en: "What is cpp-linter, and who uses it?"
+      zh-cn: "cpp-linter 是什么，谁在用？"
+    a:
+      en: "cpp-linter runs clang-format and clang-tidy on every pull request, as a GitHub Action, a pre-commit hook or a command-line tool. GitHub's dependency graph lists more than 1,000 repositories that depend on cpp-linter-action, forks included. Without forks and archived repositories it is more than 570, among them AWS s2n-tls, Bloomberg BlazingMQ, Apache ORC and Nextcloud Desktop."
+      zh-cn: "cpp-linter 在每个 PR 上自动跑 clang-format 和 clang-tidy，有 GitHub Action、pre-commit hook 和命令行三种用法。GitHub 的依赖图里有 1000 多个仓库依赖 cpp-linter-action，这个数包含 fork。不算 fork 和已归档的仓库是 570 多个，其中有 AWS s2n-tls、Bloomberg BlazingMQ、Apache ORC 和 Nextcloud Desktop。"
+    sources:
+      - label:
+          en: "GitHub dependency graph"
+          zh-cn: "GitHub 依赖图"
+        url: https://github.com/cpp-linter/cpp-linter-action/network/dependents
+      - label:
+          en: "Who uses cpp-linter"
+          zh-cn: "谁在用 cpp-linter"
+        url: https://cpp-linter.github.io/showcase/
+
+  - id: cpp-linter-authors
+    q:
+      en: "Did you build cpp-linter alone?"
+      zh-cn: "cpp-linter 是你一个人做的吗？"
+    a:
+      en: "No. In 2021 I forked an unmaintained GitHub Action for my own use, and that August Brendan Doherty (@2bndy5) opened an issue asking whether I was open to contributions. The two of us have maintained it together ever since. He wrote the Python core, and he wrote the core of the Rust version, released in December 2026, by hand; I joined the Rust work only in its last few months."
+      zh-cn: "不是。2021 年我 fork 了一个没人维护的 GitHub Action 自己用，那年 8 月 Brendan Doherty（@2bndy5）开了个 issue，问欢不欢迎贡献，之后一直是我们两个人一起维护。Python 核心是他写的，2026 年 12 月发布的 Rust 版核心也是他一行行手写的，我到最后几个月才加入 Rust 版。"
+    sources:
+      - label:
+          en: "The story behind cpp-linter 2.0"
+          zh-cn: "cpp-linter 2.0 的来历"
+        page: posts/2026/cpp-linter-2-0
+      - label:
+          en: "Issue #3, “open to contributions?”"
+          zh-cn: "issue #3 “open to contributions?”"
+        url: https://github.com/cpp-linter/cpp-linter-action/issues/3
+
+  - id: commit-check
+    q:
+      en: "What does commit-check check?"
+      zh-cn: "commit-check 检查什么？"
+    a:
+      en: "Commit messages, branch names, the author, sign-off and AI attribution, all from one config file. It runs in CI and in pre-commit, and with --format json an AI agent can read the result. More than 200 repositories on GitHub use its Action, and it is downloaded from PyPI more than 90,000 times a month."
+      zh-cn: "提交信息、分支名、作者、签署和 AI 署名，规则都写在一份配置文件里。它可以跑在 CI 里，也可以跑在 pre-commit 里，加上 --format json 还能把结果交给 AI agent 读。GitHub 上有 200 多个仓库在用它的 Action，PyPI 上每月下载 9 万多次。"
+    sources:
+      - label:
+          en: "commit-check.com"
+          zh-cn: "commit-check.com"
+        url: https://commit-check.com/
+      - label:
+          en: "GitHub dependency graph"
+          zh-cn: "GitHub 依赖图"
+        url: https://github.com/commit-check/commit-check-action/network/dependents
+      - label:
+          en: "PyPI Stats"
+          zh-cn: "PyPI Stats"
+        url: https://pypistats.org/packages/commit-check
+
+  - id: jenkins
+    q:
+      en: "What do you do in the Jenkins project?"
+      zh-cn: "你和 Jenkins 是什么关系？"
+    a:
+      en: "I am a member of the Jenkins GitHub organization and maintain two projects under jenkinsci. explain-error-plugin uses AI to explain why a build failed. jenkins-lint checks Jenkinsfiles and shared libraries offline, with no Jenkins server; I started it in late 2025 and moved it into the Jenkins organization in June 2026."
+      zh-cn: "我是 Jenkins GitHub 组织的成员，在 jenkinsci 下维护两个项目。explain-error-plugin 用 AI 解释构建为什么失败。jenkins-lint 离线检查 Jenkinsfile 和共享库，不需要 Jenkins 服务器；它是我 2025 年底开始写的，2026 年 6 月转进了 Jenkins 组织。"
+    sources:
+      - label:
+          en: "explain-error-plugin"
+          zh-cn: "explain-error-plugin"
+        url: https://github.com/jenkinsci/explain-error-plugin
+      - label:
+          en: "jenkins-lint"
+          zh-cn: "jenkins-lint"
+        url: https://github.com/jenkinsci/jenkins-lint
+      - label:
+          en: "How it moved into jenkinsci"
+          zh-cn: "项目转进 jenkinsci 的经过"
+        page: posts/2026/jenkinsfilelint
+
+  - id: old-jenkins
+    q:
+      en: "My Jenkins is stuck on an old version, or my build hosts only have Java 8. What can I do?"
+      zh-cn: "Jenkins 停在旧版本，或者构建机只有 Java 8，怎么办？"
+    a:
+      en: "Build hosts that stop at Java 8, such as AIX, Solaris and HP-UX, can keep working as agents of a current Jenkins with Agent8. For a controller that cannot move yet: Jenkins 2.541.3 is the last LTS that runs on Java 17, and Extended Security for Jenkins 2.541.x adds the core security fixes released after it. Both are free and open source."
+      zh-cn: "构建机只有 Java 8 的，比如 AIX、Solaris、HP-UX，可以用 Agent8 继续接入新版 Jenkins。controller 暂时升不动的：Jenkins 2.541.3 是最后一个能跑在 Java 17 上的 LTS，Extended Security for Jenkins 2.541.x 把之后发布的核心安全修复补回去。两个项目都免费开源。"
+    sources:
+      - label:
+          en: "Agent8"
+          zh-cn: "Agent8"
+        url: https://github.com/keelinfra/agent8
+      - label:
+          en: "Extended Security for Jenkins 2.541.x"
+          zh-cn: "Extended Security for Jenkins 2.541.x"
+        url: https://github.com/keelinfra/jenkins-extended-security
+
+  - id: ai-tools
+    q:
+      en: "Which AI tool do you write code with?"
+      zh-cn: "你现在用什么 AI 工具写代码？"
+    a:
+      en: "Claude Code. In the first half of 2026 I tried Copilot, Claude Code and Codex, and Pi with DeepSeek for a while; since June or July I have stayed with Claude Code."
+      zh-cn: "Claude Code。2026 年上半年我试过 Copilot、Claude Code 和 Codex，也用过一段时间 Pi 加 DeepSeek，六七月之后就固定用 Claude Code 了。"
+    sources:
+      - label:
+          en: "2026 in review"
+          zh-cn: "2026 年终回顾"
+        page: misc/2026-summary

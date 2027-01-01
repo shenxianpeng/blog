@@ -202,6 +202,35 @@ measure; under 35rem the line turns vertical. The line into the last stage,
 `support`, is dashed: it stands for years, where the others stand for minutes.
 Styles `.pipeline-*` in `custom.css`.
 
+After the products comes **Still going** (`{{< progress >}}`, data in
+`data/progress.yaml`): what the author has kept doing for years, as ruled
+rows at 14px in the UI face. A row is the name (600) over its start (12px,
+muted), then one 12px square per year with 3px between, then one number,
+right-aligned; a hand-checked number is an accent link to its source. All
+rows draw the same years, from the earliest start to this year, so the
+squares line up as one axis and a later start is a shorter row; the first
+and the last year stand under the squares in 12px mono. A square is
+filled with the accent (a year done), neutral-200 (a year with nothing;
+the row's text names it) or hollow with an accent outline (this year). It
+is not a bar towards a target: no target is invented for the author. A
+13px muted note under it says what a square is and when the numbers were
+checked. Under 35rem a row stacks: name and start, squares, number.
+Styles `.progress-*`.
+
+Before Support comes **Ask me** (`{{< faq >}}`, data in `data/faq.yaml`):
+each question as an `h3`, the answer as a paragraph of the article's text,
+then a 13px line in the UI face, "Sources" in mono and the links a gap
+apart. Nothing folds, so the answers are in the page for a reader and a
+crawler alike. Styles `.faq-*`.
+
+## Now page
+
+`/now/`, linked from the footer menu and from Still going. Its own small
+template (`layouts/now/single.html`): the title as on an article, one line
+of 13px mono with the day it was last updated, then the text in the
+article's measure, one `##` per month with the newest first. No reading
+time, author card, share line, related posts or comments.
+
 ## Résumé page
 
 Removed in 2026-11, so the site names no employer. See AGENTS.md.
