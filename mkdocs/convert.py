@@ -319,10 +319,6 @@ def convert_page(src: Path, lang: str, section: str) -> tuple[dict, str | None] 
     lastmod = as_date(meta.get('lastmod'))
     if lastmod and date and lastmod > date:
         out['updated'] = lastmod
-    elif section == 'now' and (lastmod or date):
-        out['updated'] = lastmod or date  # the Now page always shows it
-    if section == 'now':
-        out['hide'] = ['toc']  # as in Hugo: a short list needs no contents
     if section in ('posts', 'misc'):
         out['section'] = section
     # The cover is the picture on shared links (og:image), as with Hugo.
@@ -391,7 +387,7 @@ def main() -> int:
 
     # Pages with a template of their own (mkdocs/overrides/).
     templates = {'index': 'home.html', 'posts/index': 'list.html', 'misc/index': 'list.html',
-                 'about/index': 'about.html', 'now/index': 'now.html', 'tags/index': 'tags.html'}
+                 'about/index': 'about.html', 'tags/index': 'tags.html'}
     for stem, template in templates.items():
         for suffix in LANGS.values():
             page = OUT / f'{stem}{suffix}.md'

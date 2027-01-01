@@ -1,5 +1,5 @@
 {{- /*
-  Copy of themes/blowfish/layouts/_default/rss.xml (v3.6.0) with three changes.
+  Copy of themes/blowfish/layouts/_default/rss.xml (v3.6.0) with two changes.
 
   The home feed is titled with the site title. The landing layout gives the
   home page a headline as its title, and the theme would otherwise name the
@@ -13,10 +13,6 @@
   there are some 270 of them and the site links to none. Links and images in
   the text are made absolute, because a reader shows the text away from this
   site.
-
-  The Now page (content/now/) is not in the feed. It is a page that changes
-  every month, not a post, and its date would keep it at the top. It is
-  matched by its path: a page directly under content/ has no section.
 */ -}}
 {{- $fullText := 30 -}}
 {{- $root := strings.TrimSuffix "/" (absURL "/") -}}
@@ -24,7 +20,7 @@
 {{- if .IsHome -}}{{ $pctx = .Site }}{{- end -}}
 {{- $pages := slice -}}
 {{- if or $.IsHome $.IsSection -}}
-{{- $pages = where $pctx.RegularPages "Path" "ne" "/now" -}}
+{{- $pages = $pctx.RegularPages -}}
 {{- else -}}
 {{- $pages = $pctx.Pages -}}
 {{- end -}}
