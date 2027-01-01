@@ -8,6 +8,7 @@ tags:
 authors:
   - shenxianpeng
 date: 2026-10-21
+lastmod: 2027-01-01
 ---
 
 Jenkins 2.574 and 2.577 removed the plugins that were split out of core over the years from `jenkins.war`, such as Instance Identity, SSH server and JAXB. 2.580.1 is the first LTS release without them.
@@ -35,10 +36,12 @@ Every starting point was also started on its own version first, to check the bas
 
 Some starting points already had a plugin that did not load before the upgrade (2 with 100 plugins, 5 with 300); they are counted in the second row.
 
-Every problem the upgrade itself caused started from 2.346.3 or older:
+Most problems the upgrade itself caused started from 2.346.3 or older:
 
 - With 300 plugins, Jenkins did not start from the 12 lines 2.164.3 to 2.277.4 and 2.319.3 to 2.346.3.
 - With 100 plugins it always started, but from 2.319.3 to 2.346.3 the GitHub and SSH server plugins loaded only in part.
+
+> Correction, 2027-01-01: this used to say that every problem started from 2.346.3 or older. That was wrong. My tool missed one case: a plugin loads, but Jenkins cannot create one of its extensions. In December I counted again from the logs of the 2.580.3 run. With 300 plugins, 2 to 5 plugins also load only in part from 2.361.4 to 2.426.3, and the automatic installers of NodeJS and Dependency-Check and the SSH connector of the Docker plugin stop working. So the 300-plugin cell in the second row of the table should read 15 / 38, and the first line where a core-only upgrade loads every plugin is 2.440.3. The 12 lines that do not start and the results of the stepped upgrade did not change.
 
 In the usage statistics, 14.9% of controllers still run 2.346.3 or older.
 
