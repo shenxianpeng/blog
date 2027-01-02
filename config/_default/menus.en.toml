@@ -9,14 +9,19 @@ pageRef = "posts"
 weight = 1
 
 [[main]]
+name = "Essays"
+pageRef = "misc"
+weight = 2
+
+[[main]]
 name = "Projects"
 pageRef = "portfolio"
-weight = 2
+weight = 3
 
 [[main]]
 name = "About"
 pageRef = "about"
-weight = 3
+weight = 4
 
 [[main]]
   identifier = "twitter"
@@ -33,11 +38,6 @@ weight = 3
 # -- Footer Menu --
 # The footer menu is displayed at the bottom of the page, just before
 # the copyright notice.
-
-[[footer]]
-  name = "Essays"
-  pageRef = "misc"
-  weight = 10
 
 [[footer]]
   name = "Tags"
