@@ -39,11 +39,11 @@ languages:
       locale: zh
       header_links:
         - {text: 文章, link: posts/}
+        - {text: 随笔, link: misc/}
         - {text: 作品, link: portfolio/}
         - {text: 关于, link: about/}
     extra:
       footer_menu:
-        - {text: 随笔, link: /zh-cn/misc/}
         - {text: 标签, link: /zh-cn/tags/}
         - {text: RSS, link: /zh-cn/index.xml}
 
@@ -62,6 +62,7 @@ theme:
   share: [x, linkedin, bluesky, mastodon, hackernews, reddit, email, copy]
   header_links:
     - {text: Posts, link: posts/}
+    - {text: Essays, link: misc/}
     - {text: Projects, link: portfolio/}
     - {text: About, link: about/}
 
@@ -76,7 +77,6 @@ extra:
     - {icon: brand-x, link: "https://x.com/xianpengshen", name: X}
     - {icon: brand-github, link: "https://github.com/shenxianpeng", name: GitHub}
   footer_menu:
-    - {text: Essays, link: /misc/}
     - {text: Tags, link: /tags/}
     - {text: RSS, link: /index.xml}
 

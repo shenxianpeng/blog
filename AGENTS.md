@@ -22,7 +22,7 @@ Instructions for AI coding agents working on this repository. This is a personal
 - **Main sections:** `posts/` (technical articles), `misc/` (personal essays, annual
   summaries), plus `about/`, `portfolio/` (labelled Projects in the menu; open
   source and the three products side by side), `tags/`, `authors/`. There
-  is no résumé page since 2026-11 (see below). The top menu is Posts · Projects · About; Essays (`misc/`),
+  is no résumé page since 2026-11 (see below). The top menu is Posts · Essays (`misc/`) · Projects · About;
   Tags and RSS live in the footer. There is no Archive page since 2026-11:
   Posts and Essays list everything, and `/archive/` redirects to Posts.
 - **Deployment:** GitHub Pages via `.github/workflows/pages.yaml`. Netlify runs
