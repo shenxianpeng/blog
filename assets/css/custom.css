@@ -1347,6 +1347,15 @@ body:has(.home) > header > div:first-child {
   color: #f28b82;
 }
 
+/* jenkins-lint's demo (demo-jenkins-lint.html) quotes source lines with
+   carets under them: that block keeps its columns on a narrow screen too,
+   and scrolls sideways instead of wrapping. */
+.cc-demo-src {
+  display: block;
+  white-space: pre;
+  overflow-x: auto;
+}
+
 /* Products */
 
 /* Headline on the left, its one-sentence text on the right; they stack

@@ -26,17 +26,17 @@ heroAlso:
           url: "https://cpp-linter.github.io/"
           tag: "主打"
     - stage: "build"
-      note: "用 AI 解释 Jenkins 构建为什么失败；让只有 Java 8 的构建机连上新版 Jenkins"
+      note: "离线检查 Jenkinsfile；用 AI 解释构建为什么失败"
       links:
+        - label: "jenkins-lint"
+          url: "https://github.com/jenkinsci/jenkins-lint"
         - label: "explain-error"
           url: "https://github.com/jenkinsci/explain-error-plugin"
-        - label: "Agent8"
-          url: "https://keelinfra.io/jenkins/"
     - stage: "release"
-      note: "生成 SBOM 和签名的 provenance，盯着已经被人利用的漏洞，对应欧盟 CRA"
+      note: "每个 LLVM 版本都有静态的 clang-format 和 clang-tidy"
       links:
-        - label: "release-ledger"
-          url: "https://keelinfra.io/cra/"
+        - label: "clang-tools-static-binaries"
+          url: "https://github.com/cpp-linter/clang-tools-static-binaries"
 proof:
   stats:
     - value: "50 万+"
@@ -76,6 +76,18 @@ features:
     demo: "commit-check"
     demoLabel: "终端演示：把提交信息 “Fix: add streaming support” 交给 commit-check，并加上 --format json。输出的 checks 数组里失败的那一项，规则是 CC001，状态是 fail，建议改用 “fix: add streaming support”。"
     flip: true
+  - label: "jenkins-lint"
+    title: "不用连 Jenkins，就能检查 Jenkinsfile"
+    text: "Dockerfile 有 hadolint，GitHub Actions 有 zizmor，Jenkinsfile 现在有 jenkins-lint。不需要 Jenkins controller，在本地就能查语法、Declarative Pipeline 结构和安全问题。比如把 PR 标题直接拼进 sh，提交之前就能拦下来。Rust 写的一个二进制，是 Jenkins 官方组织 jenkinsci 下的项目。"
+    chips: ["语法", "Declarative Pipeline", "安全检查", "--fix"]
+    chipActive: "安全检查"
+    links:
+      - label: "文档"
+        url: "https://jenkinsci.github.io/jenkins-lint/"
+      - label: "GitHub"
+        url: "https://github.com/jenkinsci/jenkins-lint"
+    demo: "jenkins-lint"
+    demoLabel: "终端演示：在仓库里运行 jenkins-lint，它报出一条 high 级别的 script-injection：Jenkinsfile 第 6 行的 sh 用 Groovy 插值拼进了 CHANGE_TITLE，也就是 PR 标题。最后一行是 1 finding (1 high)。"
 products:
   title: "产品"
   text: "一个让只有 Java 8 的构建机继续连新版 Jenkins，一个把 Mac 备份到你自己的硬盘、S3 桶或者 NAS。"

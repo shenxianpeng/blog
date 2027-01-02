@@ -110,7 +110,7 @@ def icons():
         f.write("\n")
 
 
-STAGES = [("commit", "commit-check"), ("review", "cpp-linter"), ("build", "explain-error"), ("release", "release-ledger")]
+STAGES = [("commit", "commit-check"), ("review", "cpp-linter"), ("build", "jenkins-lint"), ("release", "clang-tools")]
 
 
 def card_html(photo):

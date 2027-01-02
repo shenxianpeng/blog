@@ -1,0 +1,27 @@
+{{- /*
+  jenkins-lint demo for its section on the home page: a terminal, static,
+  drawn with the commit-check demo's styles (.cc-demo-* in
+  assets/css/custom.css).
+  The output is what `jenkins-lint .` (2.8.1) prints for a Jenkinsfile whose
+  Build stage runs `sh "make ${env.CHANGE_TITLE}"`. It is cut short for the
+  card: the message ends in an ellipsis after its first clause, and the
+  `= docs:` line and the closing "No fixes available" line are left out.
+  The quoted source lines are one block (.cc-demo-src) that keeps its columns
+  on a phone and scrolls sideways, so the carets stay under the code.
+  The output is a <pre>, because the production build runs `hugo --minify`,
+  which collapses runs of spaces everywhere else.
+  Context: the feature's front matter; `demoLabel` is the accessible
+  description.
+*/ -}}
+<div class="home-demo home-demo-cc">
+<div class="cc-demo" role="img" aria-label="{{ .demoLabel }}">
+<div class="cc-demo-bar" aria-hidden="true"><i></i><i></i><i></i><span>zsh</span></div>
+<div class="cc-demo-body" aria-hidden="true"><div class="cc-demo-cmd"><b>$</b> jenkins-lint .</div><pre class="cc-demo-out"><span class="cc-demo-fail">high[script-injection]</span>: CHANGE_TITLE is the pull request title, and
+Groovy interpolates it into the sh script…<span class="cc-demo-src"><span class="cc-demo-note"> --&gt;</span> Jenkinsfile:6:18
+<span class="cc-demo-note">  |</span>
+<span class="cc-demo-note">6 |</span>         sh "make ${env.CHANGE_TITLE}"
+<span class="cc-demo-note">  |</span>                  <span class="cc-demo-fail">^^^^^^^^^^^^^^^^^^^</span>
+<span class="cc-demo-note">  |</span></span>
+1 finding (<span class="cc-demo-fail">1 high</span>)</pre></div>
+</div>
+</div>
