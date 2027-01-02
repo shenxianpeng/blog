@@ -4,7 +4,8 @@
   recent writing, the page body when there is one (the WeChat QR code on the
   Chinese home), then the sponsor band from the `sponsor` front matter: a
   tinted full-bleed band with one sentence and a link on the left and the
-  footer menu on the right, sitting on top of the site footer.
+  footer menu on the right, and under it the copyright line. The theme's
+  footer, which carries both on every other page, is hidden here.
 */ -}}
 {{ define "main" }}
   {{ if .Site.Params.homepage.layoutSwitcher | default false }}
@@ -34,5 +35,10 @@
         </nav>
       {{ end }}
     </section>
+  {{ end }}
+  {{- /* Same text as the theme footer's copyright (params.copyright in
+         languages.*.toml). */}}
+  {{ with .Site.Params.copyright }}
+    <p class="home-copyright">{{ . | markdownify }}</p>
   {{ end }}
 {{ end }}

@@ -25,17 +25,17 @@ heroAlso:
           url: "https://cpp-linter.github.io/"
           tag: "flagship"
     - stage: "build"
-      note: "AI diagnosis of Jenkins failures; Java 8 hosts on a current Jenkins"
+      note: "Offline Jenkinsfile checks; AI diagnosis of build failures"
       links:
+        - label: "jenkins-lint"
+          url: "https://github.com/jenkinsci/jenkins-lint"
         - label: "explain-error"
           url: "https://github.com/jenkinsci/explain-error-plugin"
-        - label: "Agent8"
-          url: "https://keelinfra.io/jenkins/"
     - stage: "release"
-      note: "SBOM, signed provenance, exploited-CVE watch for the EU CRA"
+      note: "Static clang-format and clang-tidy for every LLVM version"
       links:
-        - label: "release-ledger"
-          url: "https://keelinfra.io/cra/"
+        - label: "clang-tools-static-binaries"
+          url: "https://github.com/cpp-linter/clang-tools-static-binaries"
 proof:
   stats:
     - value: "500,000+"
@@ -75,6 +75,18 @@ features:
     demo: "commit-check"
     demoLabel: "A terminal: the commit message \"Fix: add streaming support\" is piped to commit-check with --format json. The failing entry of the output's checks array has rule CC001, status fail, and the suggestion to use \"fix: add streaming support\"."
     flip: true
+  - label: "jenkins-lint"
+    title: "Lint Jenkinsfiles without a Jenkins."
+    text: "hadolint for Dockerfiles, zizmor for GitHub Actions, and jenkins-lint for Jenkinsfiles. It checks syntax, Declarative Pipeline structure and security offline, with no Jenkins controller. A pull request title interpolated into sh is caught before the commit lands. One small Rust binary, part of the Jenkins project."
+    chips: ["syntax", "Declarative Pipeline", "security", "--fix"]
+    chipActive: "security"
+    links:
+      - label: "Documentation"
+        url: "https://jenkinsci.github.io/jenkins-lint/"
+      - label: "GitHub"
+        url: "https://github.com/jenkinsci/jenkins-lint"
+    demo: "jenkins-lint"
+    demoLabel: "Terminal: jenkins-lint run in a repository reports one high finding, script-injection: line 6 of the Jenkinsfile interpolates CHANGE_TITLE, the pull request title, into an sh step with Groovy. The last line reads 1 finding (1 high)."
 products:
   title: "Infrastructure you own."
   text: "Jenkins agents for Java 8 build hosts, and Mac backups to your own storage."

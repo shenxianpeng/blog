@@ -145,9 +145,12 @@ base with a 1.55 line-height.
 3. **Features** — an open-source project with a full-bleed section of its
    own, 64px of padding, closed by a rule; text beside its demo, and `flip:
    true` puts the demo on the left. Same label, headline, text, chips and
-   links as the flagship, on the page colour. Now one: commit-check, with a
-   terminal (`demo-commit-check.html`, static, dark in both appearances)
-   showing the README's JSON example cut down to its first six fields.
+   links as the flagship, on the page colour. Now two. commit-check, demo
+   on the left, with a terminal (`demo-commit-check.html`, static, dark in
+   both appearances) showing the README's JSON example cut down to its
+   first six fields. Then jenkins-lint, demo on the right, with the same
+   terminal (`demo-jenkins-lint.html`) showing one script-injection finding
+   from `jenkins-lint .`, the message cut after its first clause.
 4. **Products** — a 36px headline on the left and one 15px sentence on the
    right, then cards side by side (stacked under 960px): keelinfra (dark,
    neutral-800) and Keelhaven (the flat surface colour, neutral-100). Cards
@@ -163,10 +166,11 @@ base with a 1.55 line-height.
    rows, 14px of padding each: date (13px mono), title (17px, 600), tag
    (12px mono).
 6. **Page body** — only the Chinese home has one: the WeChat QR code.
-7. **Sponsor** — a tinted full-bleed band (neutral-100 under a rule) that
-   closes the page: one 15px sentence and a link on the left, the footer
-   menu on the right, and 62px of page under it. The theme's footer (its
-   menu and the copyright line) is not shown on the home page.
+7. **Sponsor** — a tinted full-bleed band (neutral-100 under a rule): one
+   15px sentence and a link on the left, the footer menu on the right.
+   Under it the copyright line (14px, muted, 24px above and 40px below)
+   closes the page. The theme's footer, which carries the menu and the
+   copyright on every other page, is not shown on the home page.
 
 Not on the home page any more, but kept in the repo: the animated demos of
 cpp-linter (four scenes), Agent8, AccessLens and Keelhaven. `demo:

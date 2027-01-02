@@ -142,6 +142,25 @@ def explain_error(p):
         p.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{WARN}"/>')
 
 
+def jenkins_lint(p):
+    """A Jenkinsfile's nested blocks, the unsafe step underlined, caught before the build."""
+    _window(p, 290, 170, 540, 440)
+    # pipeline { stages { stage { steps { sh ... } } } }: each block one step in.
+    rows = [(350, 210, MUTE), (400, 180, MUTE), (450, 230, MUTE), (500, 270, ERR), (450, 90, MUTE), (400, 90, MUTE)]
+    y = 270
+    for x, w, col in rows:
+        op = "0.95" if col == ERR else "0.45"
+        p.append(f'<rect x="{x}" y="{y}" width="{w}" height="28" rx="14" fill="{col}" opacity="{op}"/>')
+        if col == ERR:
+            for i in range(6):
+                cx = x + 40 + i * 30
+                p.append(f'<path d="M{cx - 9},{y + 52} L{cx},{y + 40} L{cx + 9},{y + 52}" fill="none" stroke="{ERR}" '
+                         f'stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>')
+            y += 18
+        y += 50
+    _badge(p, 860, 530, 100)
+
+
 def gitstats(p):
     """Repository history rendered as the report it becomes."""
     for i, h in enumerate((150, 260, 200, 330)):
@@ -329,6 +348,7 @@ COVERS = {
     "cpp-linter": cpp_linter,
     "commit-check": commit_check,
     "conventional-branch": conventional_branch,
+    "jenkins-lint": jenkins_lint,
     "explain-error-plugin": explain_error,
     "gitstats": gitstats,
     "clang-tools-distributions": clang_tools_distributions,

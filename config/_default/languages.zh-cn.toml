@@ -9,7 +9,7 @@ isoCode = "zh-cn"
 rtl = false
 dateFormat = "2006-01-02"
 description = "沈显鹏，DevOps 与发布工程师。做开源工具，帮团队把软件稳稳发出去，上游不管了也一样；写 AI、DevOps、CI/CD 与开源。"
-copyright = "Copyright © 2017–2026 Xianpeng Shen. All rights reserved."
+copyright = "Copyright © 2017–2027 Xianpeng Shen. All rights reserved."
 
 [params.author]
 name = "沈显鹏"

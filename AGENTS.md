@@ -66,9 +66,9 @@ commit → review → build → release, each stage with its projects and a
 one-phrase `note`), `proof` (`stats`: a number or short phrase and a
 label each; `usersLabel` and `users`), `flagship` (the dark cpp-linter
 band), `features` (open-source projects with a section of their own; now
-commit-check), `products` (`items`, and `also` for a product that only gets
+commit-check and jenkins-lint), `products` (`items`, and `also` for a product that only gets
 a line), `writing` and `sponsor` (a tinted band that also carries the footer menu and
-closes the page; the theme's footer is hidden on the home page). The header
+is followed by the copyright line; the theme's footer is hidden on the home page). The header
 is the theme's, the same on every page. The numbers in
 `proof` go stale: when you touch them, check them against the About page and
 pypistats.org. The Chinese page's body holds the WeChat QR section.
@@ -79,9 +79,10 @@ keelinfra and Keelhaven. keelapps is one line under them, because its buyers
 are on the Atlassian Marketplace, not on this blog.
 `demo: <name>` on the flagship, a feature, or a product with `style: wide`
 renders `layouts/partials/home/demo-<name>.html`, a CSS mock-up of the tool
-at work. On the home page now, both static: `cpp-linter-review` (a pull
-request with one clang-format suggestion) and `commit-check` (a terminal
-with the README's JSON example). The flagship and each feature also take
+at work. On the home page now, all static: `cpp-linter-review` (a pull
+request with one clang-format suggestion), `commit-check` (a terminal
+with the README's JSON example) and `jenkins-lint` (a terminal with one
+script-injection finding, the tool's real output cut short). The flagship and each feature also take
 `chips`, a row of small pills, and `chipActive`, the one to accent. The
 animations of cpp-linter (thread comment, PR review, step summary,
 auto-fix), Keelhaven, AccessLens (keelapps) and Agent8 (keelinfra) are kept
@@ -91,7 +92,11 @@ cpp-linter, AccessLens and Agent8 demo CSS is generated
 by `.github/scripts/gen_demo_css.py` into a marked block of `custom.css`:
 change the timelines in the script and rerun it, do not edit the block. Keep that page saying the same thing as the GitHub profile README
 (github.com/shenxianpeng): one positioning line, cpp-linter as the flagship,
-commit-check next, and keelinfra (Agent8) and Keelhaven as the products.
+commit-check and jenkins-lint next, and keelinfra (Agent8) and Keelhaven as
+the products. The stages card names only the main projects (commit-check,
+Conventional Branch, cpp-linter, jenkins-lint, explain-error and the
+clang-tools static binaries); Agent8, release-ledger and Extended Security
+for Jenkins are not main projects and stay off it.
 The stages are for this site only: the profile README lists the projects
 plainly, without stage labels.
 
@@ -112,8 +117,9 @@ the same pipeline as a diagram with the `{{</* pipeline */>}}` shortcode
 (`layouts/shortcodes/pipeline.html`, data in `data/pipeline.yaml`, styles
 `.pipeline-*` in `custom.css`): one dot per stage on a line, five columns on a
 wide screen and a vertical line on a phone. Its first four stages are the
-home page's; the home card leaves out the fifth, support. Change the shared
-ones together.
+home page's; the home card leaves out the fifth, support, and names only
+the main projects of each stage, while the diagram lists them all. Change
+the shared ones together.
 
 Two more sections of the About page are drawn from data files, so both
 language files only hold the shortcode:

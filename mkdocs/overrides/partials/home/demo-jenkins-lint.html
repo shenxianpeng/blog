@@ -1,0 +1,14 @@
+{#- jenkins-lint demo: layouts/partials/home/demo-jenkins-lint.html of the Hugo
+    site, ported to Jinja. Change both together. -#}
+<div class="home-demo home-demo-cc">
+<div class="cc-demo" role="img" aria-label="{{ item.demoLabel | e }}">
+<div class="cc-demo-bar" aria-hidden="true"><i></i><i></i><i></i><span>zsh</span></div>
+<div class="cc-demo-body" aria-hidden="true"><div class="cc-demo-cmd"><b>$</b> jenkins-lint .</div><pre class="cc-demo-out"><span class="cc-demo-fail">high[script-injection]</span>: CHANGE_TITLE is the pull request title, and
+Groovy interpolates it into the sh script…<span class="cc-demo-src"><span class="cc-demo-note"> --&gt;</span> Jenkinsfile:6:18
+<span class="cc-demo-note">  |</span>
+<span class="cc-demo-note">6 |</span>         sh "make ${env.CHANGE_TITLE}"
+<span class="cc-demo-note">  |</span>                  <span class="cc-demo-fail">^^^^^^^^^^^^^^^^^^^</span>
+<span class="cc-demo-note">  |</span></span>
+1 finding (<span class="cc-demo-fail">1 high</span>)</pre></div>
+</div>
+</div>
