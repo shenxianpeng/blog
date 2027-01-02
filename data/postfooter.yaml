@@ -21,10 +21,18 @@ projects:
       en: clang-format and clang-tidy on every pull request, as a GitHub Action, a pre-commit hook and a Python package.
       zh-cn: 在每个 PR 上自动跑 clang-format 和 clang-tidy，有 GitHub Action、pre-commit hook 和 Python 包三种用法。
 
+  - id: jenkins-lint
+    name: jenkins-lint
+    url: https://jenkinsci.github.io/jenkins-lint/
+    tags: [jenkins, jenkinsfile, pipeline, groovy]
+    text:
+      en: Checks Jenkinsfiles and shared libraries for syntax errors and security problems offline, without a Jenkins server. Part of the Jenkins project.
+      zh-cn: 不用连 Jenkins 就能检查 Jenkinsfile 和共享库里的语法错误和安全问题，是 jenkinsci 下的项目。
+
   - id: keelinfra
     name: Agent8
     url: https://keelinfra.io/jenkins/
-    tags: [jenkins, aix, solaris, java, pipeline]
+    tags: [aix, solaris, java]
     text:
       en: A Jenkins agent for build hosts that stop at Java 8, so Solaris, HP-UX and AIX machines keep working with a current Jenkins.
       zh-cn: 给只有 Java 8 的构建机用的 Jenkins agent，让 Solaris、HP-UX 和 AIX 这些机器还能连上新版 Jenkins。
