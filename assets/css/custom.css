@@ -1816,10 +1816,10 @@ body:has(.home) > header > div:first-child {
 
 /* Sponsor */
 
-/* A tinted full-bleed band that closes the page: one sentence and a link on
-   the left, the footer menu on the right, and 62px of page under it. The
-   theme's footer (its menu and the copyright line) is not shown on the home
-   page. */
+/* A tinted full-bleed band: one sentence and a link on the left, the footer
+   menu on the right. Under it the copyright line closes the page. The
+   theme's footer, which carries the menu and the copyright on every other
+   page, is not shown on the home page. */
 .home-sponsor {
   display: flex;
   flex-wrap: wrap;
@@ -1827,7 +1827,6 @@ body:has(.home) > header > div:first-child {
   justify-content: space-between;
   gap: 1rem 2rem;
   margin-top: 3rem;
-  margin-bottom: 3.875rem;
   padding-top: 1.75rem;
   padding-bottom: 1.75rem;
   border-top: 1px solid rgb(var(--color-neutral-200));
@@ -1837,6 +1836,20 @@ body:has(.home) > header > div:first-child {
 
 main:has(.home) + #site-footer {
   display: none;
+}
+
+/* The copyright line under the band, in the theme footer's size and colour. */
+.home-copyright {
+  margin: 0;
+  padding: 1.5rem 0 2.5rem;
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: rgb(var(--color-neutral-500));
+}
+
+.dark .home-copyright {
+  color: rgb(var(--color-neutral-400));
 }
 
 .home-sponsor-text {

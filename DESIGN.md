@@ -166,10 +166,11 @@ base with a 1.55 line-height.
    rows, 14px of padding each: date (13px mono), title (17px, 600), tag
    (12px mono).
 6. **Page body** — only the Chinese home has one: the WeChat QR code.
-7. **Sponsor** — a tinted full-bleed band (neutral-100 under a rule) that
-   closes the page: one 15px sentence and a link on the left, the footer
-   menu on the right, and 62px of page under it. The theme's footer (its
-   menu and the copyright line) is not shown on the home page.
+7. **Sponsor** — a tinted full-bleed band (neutral-100 under a rule): one
+   15px sentence and a link on the left, the footer menu on the right.
+   Under it the copyright line (14px, muted, 24px above and 40px below)
+   closes the page. The theme's footer, which carries the menu and the
+   copyright on every other page, is not shown on the home page.
 
 Not on the home page any more, but kept in the repo: the animated demos of
 cpp-linter (four scenes), Agent8, AccessLens and Keelhaven. `demo:
