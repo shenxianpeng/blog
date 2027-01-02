@@ -13,7 +13,7 @@ build:
 
 ## 我的 PyPI 包
 
-以下是我在 [Python 包索引 (PyPI)](https://pypi.org) 上作为所有者或维护者发布的开源 Python 包，包括我的账号 [xpshen](https://pypi.org/user/xpshen/) 以及 [commit-check](https://pypi.org/org/commit-check/) 和 [cpp-linter](https://pypi.org/org/cpp-linter/) 组织下的包，涵盖代码质量、CI/CD、数据可视化等领域，按月下载量排序。
+这些是我在 [PyPI](https://pypi.org) 上发布和维护的开源 Python 包，有的在我自己的账号 [xpshen](https://pypi.org/user/xpshen/) 下，有的在 [commit-check](https://pypi.org/org/commit-check/) 和 [cpp-linter](https://pypi.org/org/cpp-linter/) 组织下。按月下载量排序。
 
 | 包 | 版本 | 下载量 | 最近提交 |
 |:--------|:--------|:----------|:------------|

@@ -21,11 +21,11 @@ items:
       zh-cn: "cpp-linter 是什么，谁在用？"
     a:
       en: "cpp-linter runs clang-format and clang-tidy on every pull request, as a GitHub Action, a pre-commit hook or a command-line tool. GitHub's dependency graph lists more than 1,000 repositories that depend on cpp-linter-action, forks included. Without forks and archived repositories it is more than 570, among them AWS s2n-tls, Bloomberg BlazingMQ, Apache ORC and Nextcloud Desktop."
-      zh-cn: "cpp-linter 在每个 PR 上自动跑 clang-format 和 clang-tidy，有 GitHub Action、pre-commit hook 和命令行三种用法。GitHub 的依赖图里有 1000 多个仓库依赖 cpp-linter-action，这个数包含 fork。不算 fork 和已归档的仓库是 570 多个，其中有 AWS s2n-tls、Bloomberg BlazingMQ、Apache ORC 和 Nextcloud Desktop。"
+      zh-cn: "cpp-linter 在每个 PR 上自动跑 clang-format 和 clang-tidy，有 GitHub Action、pre-commit hook 和命令行三种用法。GitHub 的 dependency graph 显示有 1000 多个仓库在用 cpp-linter-action，这个数包含 fork。去掉 fork 和已归档的仓库，还有 570 多个，其中有 AWS s2n-tls、Bloomberg BlazingMQ、Apache ORC 和 Nextcloud Desktop。"
     sources:
       - label:
           en: "GitHub dependency graph"
-          zh-cn: "GitHub 依赖图"
+          zh-cn: "GitHub dependency graph"
         url: https://github.com/cpp-linter/cpp-linter-action/network/dependents
       - label:
           en: "Who uses cpp-linter"
@@ -55,7 +55,7 @@ items:
       zh-cn: "commit-check 检查什么？"
     a:
       en: "Commit messages, branch names, the author, sign-off and AI attribution, all from one config file. It runs in CI and in pre-commit, and with --format json an AI agent can read the result. More than 200 repositories on GitHub use its Action, and it is downloaded from PyPI more than 90,000 times a month."
-      zh-cn: "提交信息、分支名、作者、签署和 AI 署名，规则都写在一份配置文件里。它可以跑在 CI 里，也可以跑在 pre-commit 里，加上 --format json 还能把结果交给 AI agent 读。GitHub 上有 200 多个仓库在用它的 Action，PyPI 上每月下载 9 万多次。"
+      zh-cn: "提交信息、分支名、作者、sign-off 和 AI 署名，规则都写在一份配置文件里。它可以跑在 CI 里，也可以跑在 pre-commit 里，加上 --format json 还能把结果交给 AI agent 读。GitHub 上有 200 多个仓库在用它的 Action，PyPI 上每月下载 9 万多次。"
     sources:
       - label:
           en: "commit-check.com"
@@ -63,7 +63,7 @@ items:
         url: https://commit-check.com/
       - label:
           en: "GitHub dependency graph"
-          zh-cn: "GitHub 依赖图"
+          zh-cn: "GitHub dependency graph"
         url: https://github.com/commit-check/commit-check-action/network/dependents
       - label:
           en: "PyPI Stats"
@@ -97,7 +97,7 @@ items:
       zh-cn: "Jenkins 停在旧版本，或者构建机只有 Java 8，怎么办？"
     a:
       en: "Build hosts that stop at Java 8, such as AIX, Solaris and HP-UX, can keep working as agents of a current Jenkins with Agent8. For a controller that cannot move yet: Jenkins 2.541.3 is the last LTS that runs on Java 17, and Extended Security for Jenkins 2.541.x adds the core security fixes released after it. Both are free and open source."
-      zh-cn: "构建机只有 Java 8 的，比如 AIX、Solaris、HP-UX，可以用 Agent8 继续接入新版 Jenkins。controller 暂时升不动的：Jenkins 2.541.3 是最后一个能跑在 Java 17 上的 LTS，Extended Security for Jenkins 2.541.x 把之后发布的核心安全修复补回去。两个项目都免费开源。"
+      zh-cn: "构建机只有 Java 8 的，比如 AIX、Solaris、HP-UX，可以用 Agent8 继续连新版 Jenkins。controller 暂时升不动的，可以用 Extended Security for Jenkins 2.541.x：Jenkins 2.541.3 是最后一个能跑在 Java 17 上的 LTS，这个项目把之后发布的核心安全修复补了回来。两个项目都免费开源。"
     sources:
       - label:
           en: "Agent8"

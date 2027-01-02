@@ -27,7 +27,7 @@ label:
 
 note:
   en: "One square is one year; the hollow one is this year. Post counts are taken from this site when it is built. The other numbers were checked on {date}."
-  zh-cn: "一格是一年，空心那格是今年。文章数是建站时从本站数出来的，其他数字核对于 {date}。"
+  zh-cn: "一格是一年，空心那格是今年。文章数是网站每次构建时自动统计的，其他数字是 {date} 核对的。"
 
 items:
   - count: writing

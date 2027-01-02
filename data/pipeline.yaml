@@ -7,7 +7,7 @@
 
 label:
   en: "From commit to release, and long after: the stages and the projects that work at each one."
-  zh-cn: "从提交到发布，再到发布之后：每个阶段和在这个阶段工作的项目。"
+  zh-cn: "从提交到发布，再到发布之后：每个阶段，以及这个阶段用到的项目。"
 
 stages:
   - stage: commit
