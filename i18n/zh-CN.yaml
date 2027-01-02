@@ -15,7 +15,7 @@ article:
   word_count:
     one: "{{ .Count }} 字"
     other: "{{ .Count }} 字"
-  part_of_series: "这篇文章属于一个选集。"
+  part_of_series: "这篇文章属于一个系列。"
   part: "§"
   this_article: "本文"
   series: "系列"
@@ -32,8 +32,8 @@ code:
 error:
   404_title: "找不到页面"
   404_error: "404 错误"
-  404_description: "您请求的页面似乎不存在。"
-  404_suggestion: "💡 建议：尝试使用搜索功能查找您想要的内容！"
+  404_description: "这个页面不存在，或者已经搬家。"
+  404_suggestion: "可以用搜索找找你要的内容。"
   404_search_button: "搜索全站"
 
 footer:
@@ -42,13 +42,13 @@ footer:
 
 list:
   externalurl_title: "链接到外部网站"
-  no_articles: "这里还没有任何文章可以列出。"
+  no_articles: "这里还没有文章。"
   years: "年份"
   jump_to_year: "按年份"
 
 nav:
   scroll_to_top_title: "返回顶部"
-  skip_to_main: "跳过正文"
+  skip_to_main: "跳到正文"
 
 search:
   open_button_title: "搜索 (/)"
@@ -92,7 +92,7 @@ home:
 
 # Projects page (layouts/portfolio/list.html)
 projects:
-  oss: "开源项目，按交付阶段"
+  oss: "开源项目（按交付阶段排）"
   products: "产品"
   more: "其他"
 

@@ -19,7 +19,7 @@ projects:
     tags: [cpp-linter, clang, coverage, static analysis, c/c++, gcov]
     text:
       en: clang-format and clang-tidy on every pull request, as a GitHub Action, a pre-commit hook and a Python package.
-      zh-cn: 在每个 PR 上自动跑 clang-format 和 clang-tidy，提供 GitHub Action、pre-commit hook 和 Python 包三种用法。
+      zh-cn: 在每个 PR 上自动跑 clang-format 和 clang-tidy，有 GitHub Action、pre-commit hook 和 Python 包三种用法。
 
   - id: keelinfra
     name: Agent8
@@ -27,7 +27,7 @@ projects:
     tags: [jenkins, aix, solaris, java, pipeline]
     text:
       en: A Jenkins agent for build hosts that stop at Java 8, so Solaris, HP-UX and AIX machines keep working with a current Jenkins.
-      zh-cn: 给停在 Java 8 的构建机用的 Jenkins agent，让 Solaris、HP-UX 和 AIX 机器继续接入新版 Jenkins。
+      zh-cn: 给只有 Java 8 的构建机用的 Jenkins agent，让 Solaris、HP-UX 和 AIX 这些机器还能连上新版 Jenkins。
 
   - id: conventional-branch
     name: Conventional Branch
@@ -51,7 +51,7 @@ projects:
     tags: [jira, confluence, atlassian, bitbucket]
     text:
       en: Apps for Jira and Confluence Cloud, including permission audits, recurring tasks, scheduled reports and page approvals.
-      zh-cn: Jira 和 Confluence Cloud 的应用：权限审计、周期任务、定时报表、页面审批等。
+      zh-cn: 给 Jira 和 Confluence Cloud 管理员用的应用，有权限审计、周期任务、定时报表、页面审批等。
 
   - id: keelhaven
     name: Keelhaven
@@ -59,7 +59,7 @@ projects:
     tags: [keelhaven, backup, macos]
     text:
       en: Mac backup to storage you own. A native menu bar app over restic; files are encrypted before they leave your Mac.
-      zh-cn: 把 Mac 备份到你自己的存储。基于 restic 的原生菜单栏应用，文件离开 Mac 前就已加密。
+      zh-cn: 把 Mac 备份到你自己的硬盘、S3 桶或者 NAS。基于 restic 的原生菜单栏应用，加密在本机完成。
 
   - id: gitstats
     name: gitstats
@@ -67,7 +67,7 @@ projects:
     tags: [gitstats, stats]
     text:
       en: Generate an HTML statistics report for any Git repository.
-      zh-cn: 为任意 Git 仓库生成 HTML 统计报告。
+      zh-cn: 给任意一个 Git 仓库生成 HTML 统计报告。
 
 labels:
   en:
