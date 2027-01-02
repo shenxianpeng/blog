@@ -72,3 +72,25 @@ Only by living longer can we reap more rewards from this wave of technology. I r
 As technology and AI continue to advance, many problems and diseases that look unsolvable today may be conquered one by one in the future. Taking good care of your body and keeping yourself steadily in the game matters more than anything else.
 
 (The above is purely a personal record and does not constitute investment advice. In the new year, I hope everyone takes good care of themselves, ponders the future trajectory, and plans their work and life well.)
+
+## Four questions I answer every year
+
+(Added on January 2, 2027)
+
+I did not write a year-end review in 2021. When I tried to make up for it a year later, I could no longer remember that year well. So starting with this one, every year-end review answers the same four questions, and a year later I come back to see what changed.
+
+**1. Which AI tool did I mainly use this year, and what did it cost?**
+
+In the first half I switched between Copilot, Claude Code and Codex. In the second half I stayed on Claude Code, on the six-month subscription from Claude for Open Source, which lists at 200 US dollars a month.
+
+**2. How many repositories use my open source projects?**
+
+On GitHub, 1,097 repositories depend on [cpp-linter-action](https://github.com/cpp-linter/cpp-linter-action/network/dependents), and at least 931 repositories cite the [Conventional Branch](https://conventionalbranch.org/) specification in their own files. GitHub keeps no history of either number, so they cannot be looked up later. I will write them down once a year.
+
+**3. How far along is the goal I set for myself 1000 days out?**
+
+[At the end of last year](/misc/2025-summary/) I set a goal for myself 1000 days out: develop my own "second leg", and have a more flexible and free work and life. The 1000 days end on September 26, 2028. 365 of them have passed.
+
+**4. Which of last year's calls turned out right or wrong?**
+
+This is the first year, so there is nothing from last year to check. Here is one to check next year: at the end of November I wrote [I No Longer Write AGENTS.md for New Projects](/posts/2026/no-more-agents-md/), where I argued that Skills and AGENTS.md will matter less and less. A year from now I will look at whether I still write one for my own new projects.

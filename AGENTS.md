@@ -303,6 +303,24 @@ content/
 ├── about/
 ```
 
+### Year-end reviews
+
+One essay a year in `content/misc/YYYY-summary/`, published in the last days
+of December (2019, 2020, 2022 onwards; 2021 was skipped and the About page
+says so). The text is the author's own: take it from what he writes or
+dictates, and only check facts, names and typos.
+
+Since the 2026 review, each one ends with the same section, 每年回答的四个问题
+(Four questions I answer every year): the main AI tool of the year and what it
+cost; how many repositories depend on cpp-linter-action and cite Conventional
+Branch; how far the 1000-day goal set in the 2025 review has come (it ends on
+2028-09-26); and which of last year's calls turned out right or wrong, plus
+one call to check next year. Keep the wording of the four questions unchanged
+from year to year, because the point is to read the answers side by side.
+Question 2 has to be looked up on the day of writing: GitHub keeps no history
+of either number. `archetypes/summary.md` has the section and where to find
+the numbers (`hugo new content --kind summary misc/YYYY-summary/index.md`).
+
 ### Naming Conventions
 - **Slug:** lowercase, English, hyphens for spaces. Keep it concise and descriptive.
   - Good: `agentic-devops`, `why-open-source`, `devops-trends-2025`
