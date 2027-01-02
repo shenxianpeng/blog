@@ -14,7 +14,7 @@ site_description: >-
   Xianpeng Shen, DevOps and release engineer. Open-source tools that keep software
   shipping, even after upstream moves on: cpp-linter, commit-check and Jenkins tools.
   Writing on AI, DevOps, and open source.
-copyright: Copyright © 2017–2026 Xianpeng Shen. All rights reserved.
+copyright: Copyright © 2017–2027 Xianpeng Shen. All rights reserved.
 repo_url: https://github.com/shenxianpeng/blog
 edit_uri: edit/main/content/
 docs_dir: .mkdocs/docs
